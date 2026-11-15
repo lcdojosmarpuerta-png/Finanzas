@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    --neo-bg: #19202D;
+    --neo-surface: #21293B;
+    --neo-inset: #151B27;
+    --neo-cyan: #00F0D1;
+  }
+
+  html, body {
+    background-color: #19202D;
+    color: #F8FAFC;
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Prevent auto zoom on iOS while typing in inputs */
+  @media screen and (max-width: 768px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Neomorphic Raised Card (Superficie extruida con doble sombra suave) */
+.neo-surface {
+  background: #21293B;
+  box-shadow: 7px 7px 18px rgba(12, 16, 24, 0.75), -6px -6px 16px rgba(45, 57, 80, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Neomorphic Raised Small Card */
+.neo-surface-sm {
+  background: #21293B;
+  box-shadow: 5px 5px 12px rgba(12, 16, 24, 0.7), -4px -4px 10px rgba(45, 57, 80, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Neomorphic Sunken / Inset Well (Superficie hundida / presionado) */
+.neo-inset {
+  background: #151B27;
+  box-shadow: inset 4px 4px 9px rgba(10, 14, 21, 0.85), inset -3px -3px 7px rgba(45, 57, 80, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Neomorphic Circular Action Button */
+.neo-circle {
+  background: #21293B;
+  box-shadow: 5px 5px 12px rgba(12, 16, 24, 0.7), -4px -4px 10px rgba(45, 57, 80, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-circle:hover {
+  transform: translateY(-1px);
+  box-shadow: 6px 6px 14px rgba(12, 16, 24, 0.75), -5px -5px 12px rgba(45, 57, 80, 0.35);
+}
+
+.neo-circle:active, .neo-circle.active {
+  transform: translateY(1px);
+  background: #18202E;
+  box-shadow: inset 3px 3px 6px rgba(10, 14, 21, 0.85), inset -2px -2px 5px rgba(45, 57, 80, 0.22);
+}
+
+/* Luminous Turquoise-Cyan Gradient Card (inspirado en la tarjeta de la imagen) */
+.neo-cyan-card {
+  background: linear-gradient(135deg, #00F0D1 0%, #00C2A8 50%, #0099FF 100%);
+  box-shadow: 0 12px 35px rgba(0, 240, 209, 0.35), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Cyan Glowing Accent */
+.neo-cyan-glow {
+  box-shadow: 0 0 20px rgba(0, 240, 209, 0.45);
+}
+
+/* Custom modern scrollbar for neomorphic theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #19202D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00F0D1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38EFA9;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Cintillo Rotativo Infinito Suave */
+@keyframes marquee-cintillo {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-cintillo {
+  display: flex;
+  width: max-content;
+  animation: marquee-cintillo 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-cintillo-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-cintillo 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-cintillo:hover,
+.animate-cintillo-fast:hover,
+.cintillo-paused {
+  animation-play-state: paused !important;
+}
+
+/* Pulsing aura effects */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(0, 240, 209, 0.4), inset 0 0 15px rgba(0, 240, 209, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(0, 240, 209, 0.7), inset 0 0 25px rgba(0, 240, 209, 0.35);
+  }
+}
+
+.neon-glow-btn {
+  animation: neon-pulse 3s infinite ease-in-out;
+}
