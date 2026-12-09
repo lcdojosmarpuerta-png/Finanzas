@@ -3,26 +3,25 @@ import {
   Landmark,
   Plus,
   Trash2,
-  Edit2,
-  DollarSign,
-  Calendar,
   CheckCircle2,
   Coins,
-  History,
   AlertCircle,
   X,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
-import { DebtItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
+import { UserProfileBar } from '../common/UserProfileBar.tsx';
 
-export const DebtsModule: React.FC = () => {
+interface DebtsModuleProps {
+  onOpenProfile?: () => void;
+}
+
+export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
   const {
     data,
     bcvRate,
     addDebt,
-    updateDebt,
     deleteDebt,
     abonarDebt,
     payDebtFull,
@@ -45,20 +44,13 @@ export const DebtsModule: React.FC = () => {
   const [abonoAmount, setAbonoAmount] = useState('');
   const [abonoDate, setAbonoDate] = useState(new Date().toISOString().split('T')[0]);
   const [abonoNote, setAbonoNote] = useState('');
-  const [registerExpense, setRegisterExpense] = useState(true);
+  const [registerExpense] = useState(true);
 
   // Full Pay Modal
   const [payFullDebtId, setPayFullDebtId] = useState<string | null>(null);
 
-  // Edit states
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDesc, setEditDesc] = useState('');
-  const [editCreditor, setEditCreditor] = useState('');
-  const [editAmount, setEditAmount] = useState('');
-
   // Modals
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
-  const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
   const parsedFormAmount = parseFloat(totalAmountUSD) || 0;
 
@@ -106,84 +98,88 @@ export const DebtsModule: React.FC = () => {
     : 0;
 
   return (
-    <div className="space-y-6">
-      {/* Top KPI Card */}
-      <div className="neo-surface border border-slate-700/80 rounded-3xl p-6 sm:p-7 shadow-[8px_8px_24px_rgba(10,13,20,0.9),-6px_-6px_18px_rgba(45,57,80,0.3)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-5">
+      {onOpenProfile && <UserProfileBar onOpenProfile={onOpenProfile} />}
+
+      {/* Banner Minimalista: Total Deudas Acumuladas */}
+      <div className="neo-surface rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl neo-inset text-[#FF5B68] border border-red-500/20 flex items-center justify-center shrink-0">
-            <Landmark className="w-6 h-6 stroke-[2.5]" />
+          <div className="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">
+            <Landmark className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-              Total Deudas Acumuladas por Pagar
+            <span className="text-xs font-medium text-slate-400 block">
+              Total Deudas por Pagar
             </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl sm:text-4xl font-black text-[#FF5B68] font-mono tabular-nums">
+            <div className="flex items-baseline gap-2 mt-0.5">
+              <span className="text-2xl sm:text-3xl font-semibold text-rose-300 font-mono tabular-nums">
                 {formatUSD(totalDebtsRemainingUSD)}
               </span>
-              <span className="text-xs text-slate-400 font-bold font-mono">USD</span>
+              <span className="text-xs text-slate-400 font-mono">USD</span>
             </div>
-            <div className="text-xs font-mono text-slate-300 mt-0.5 tabular-nums">
-              Equivalente: {formatBs(calcBs(totalDebtsRemainingUSD, bcvRate))}
+            <div className="text-xs font-mono text-slate-400 mt-0.5 tabular-nums">
+              {formatBs(calcBs(totalDebtsRemainingUSD, bcvRate))} · @ Bs. {bcvRate.toFixed(2)}
             </div>
           </div>
         </div>
 
-        {/* Actions group: Registrar Nueva Deuda + Limpiar todo */}
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+        {/* Actions group */}
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#FF5B68] to-red-600 text-white font-black text-xs rounded-xl shadow-[0_0_15px_rgba(255,91,104,0.35)] transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-teal-300/15 hover:bg-teal-300/25 border border-teal-300/30 text-teal-200 font-medium text-xs rounded-xl transition-all cursor-pointer active:scale-95"
           >
-            <Plus className="w-4 h-4 stroke-[3]" />
-            <span>{showForm ? 'Ocultar Formulario' : 'Registrar Nueva Deuda'}</span>
+            <Plus className="w-4 h-4" />
+            <span>{showForm ? 'Ocultar Formulario' : 'Nueva Deuda'}</span>
           </button>
 
-          <button
-            onClick={() => setConfirmClearOpen(true)}
-            disabled={data.debts.length === 0}
-            className="neo-surface flex items-center gap-1.5 px-3 py-2.5 text-xs text-slate-400 hover:text-[#FF5B68] rounded-xl transition-all disabled:opacity-40 cursor-pointer border border-slate-700/60 hover:border-red-500/30"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Limpiar Todo</span>
-          </button>
+          {data.debts.length > 0 && (
+            <button
+              onClick={() => setConfirmClearOpen(true)}
+              className="neo-circle flex items-center gap-1.5 px-3 py-2.5 text-xs text-slate-400 hover:text-rose-300 rounded-xl transition-all cursor-pointer"
+              title="Limpiar todas las deudas"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Limpiar</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Conditional Formulario Agregar Deuda */}
+      {/* Formulario Agregar Deuda Minimalista */}
       {showForm && (
-        <div className="neo-surface border border-red-500/40 rounded-3xl p-6 shadow-[10px_10px_35px_rgba(10,13,20,0.95),-8px_-8px_25px_rgba(45,57,80,0.35)] animate-in fade-in duration-200">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <h3 className="text-sm sm:text-base font-black text-white tracking-tight flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#FF5B68]" />
-              Formulario: Registrar Nueva Deuda
+        <div className="neo-surface rounded-2xl p-5 sm:p-6 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+            <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
+              <Plus className="w-4 h-4 text-teal-300" />
+              Registrar Nueva Deuda
             </h3>
             <button
               onClick={() => setShowForm(false)}
-              className="neo-circle p-1.5 text-slate-400 hover:text-white cursor-pointer"
+              className="neo-circle p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <form onSubmit={handleAddDebt} className="mt-4 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
-                  Acreedor / Entidad / Prestamista *
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  Acreedor / Entidad *
                 </label>
                 <input
                   type="text"
                   required
                   value={creditor}
                   onChange={(e) => setCreditor(e.target.value)}
-                  placeholder="Ej. Banco, Proveedor X, Juan Pérez..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#FF5B68]"
+                  placeholder="Ej. Banco, Proveedor, Persona..."
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Descripción / Concepto *
                 </label>
                 <input
@@ -191,16 +187,16 @@ export const DebtsModule: React.FC = () => {
                   required
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Ej. Compra de inventario a crédito, préstamo personal..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#FF5B68]"
+                  placeholder="Ej. Compra de inventario, préstamo..."
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
-                  Monto Total de la Deuda (USD) *
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  Monto Total (USD) *
                 </label>
                 <input
                   type="number"
@@ -210,12 +206,12 @@ export const DebtsModule: React.FC = () => {
                   value={totalAmountUSD}
                   onChange={(e) => setTotalAmountUSD(e.target.value)}
                   placeholder="0.00"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#FF5B68]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Fecha Adquisición
                 </label>
                 <input
@@ -223,34 +219,34 @@ export const DebtsModule: React.FC = () => {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#FF5B68]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Fecha Vencimiento (opcional)
                 </label>
                 <input
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#FF5B68]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-end gap-3">
+            <div className="pt-2 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="neo-surface px-4 py-2 text-xs font-bold text-slate-400 hover:text-white rounded-xl"
+                className="neo-circle px-4 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-xl cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-black text-white bg-gradient-to-r from-[#FF5B68] to-red-600 rounded-xl shadow-md cursor-pointer"
+                className="px-5 py-2 text-xs font-semibold text-[#13171F] bg-teal-300 hover:bg-teal-200 rounded-xl transition-colors cursor-pointer"
               >
                 Guardar Deuda
               </button>
@@ -259,22 +255,29 @@ export const DebtsModule: React.FC = () => {
         </div>
       )}
 
-      {/* Debts List */}
-      <div className="neo-surface border border-slate-700/80 rounded-3xl p-6 shadow-[8px_8px_24px_rgba(10,13,20,0.9),-6px_-6px_18px_rgba(45,57,80,0.3)]">
-        <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider pb-3 border-b border-slate-800">
-          Listado de Acreedores &amp; Obligaciones Financieras
-        </h3>
+      {/* Listado Minimalista de Deudas */}
+      <div className="neo-surface rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">
+            Obligaciones Financieras &amp; Acreedores
+          </h3>
+          <span className="text-xs font-mono text-slate-400">
+            {data.debts.length} {data.debts.length === 1 ? 'registro' : 'registros'}
+          </span>
+        </div>
 
         {data.debts.length === 0 ? (
-          <div className="py-16 text-center space-y-3">
-            <AlertCircle className="w-8 h-8 text-slate-500 mx-auto" />
-            <p className="text-sm font-medium text-slate-300">No hay deudas registradas</p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              Agrega una deuda para controlar tus obligaciones financieras, abonos y liquidaciones.
+          <div className="py-12 px-4 text-center space-y-2">
+            <AlertCircle className="w-6 h-6 text-slate-500 mx-auto" />
+            <p className="text-xs sm:text-sm font-medium text-slate-300">
+              No hay deudas registradas
+            </p>
+            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              Registra una deuda o envía un egreso pendiente para gestionar abonos y liquidaciones.
             </p>
           </div>
         ) : (
-          <div className="space-y-4 mt-4">
+          <div className="divide-y divide-white/[0.05]">
             {data.debts.map((debt) => {
               const paidSoFar = debt.payments.reduce((acc, p) => acc + p.amountUSD, 0);
               const remainingUSD = Math.max(0, debt.totalAmountUSD - paidSoFar);
@@ -287,39 +290,34 @@ export const DebtsModule: React.FC = () => {
               return (
                 <div
                   key={debt.id}
-                  className={`p-4 rounded-2xl border transition-all ${
-                    isPaid
-                      ? 'neo-inset opacity-75 border-slate-800'
-                      : 'neo-surface border-slate-700/70 hover:border-[#FF5B68]/40'
+                  className={`p-4 sm:p-5 transition-colors ${
+                    isPaid ? 'opacity-65 bg-[#151A23]' : 'hover:bg-white/[0.015]'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-semibold text-slate-100">
                           {debt.creditor}
                         </span>
+                        <span className="text-slate-600">·</span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                            isPaid
-                              ? 'bg-emerald-500/15 text-[#00F0D1] border border-[#00F0D1]/30'
-                              : 'bg-red-500/15 text-[#FF5B68] border border-red-500/30'
+                          className={`text-xs font-medium ${
+                            isPaid ? 'text-teal-300' : 'text-rose-300'
                           }`}
                         >
-                          {isPaid ? 'Liquidada / Pagada' : 'Deuda Activa'}
+                          {isPaid ? 'Liquidada' : 'Activa'}
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-300 mt-1 font-medium">
-                        {debt.description}
-                      </p>
+                      <p className="text-xs text-slate-300 mt-1">{debt.description}</p>
 
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1.5 font-mono">
+                      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1.5 font-mono">
                         <span>Adquirida: {debt.date}</span>
                         {debt.dueDate && (
                           <>
                             <span>·</span>
-                            <span className="text-amber-400">Vence: {debt.dueDate}</span>
+                            <span className="text-amber-300/90">Vence: {debt.dueDate}</span>
                           </>
                         )}
                       </div>
@@ -327,35 +325,32 @@ export const DebtsModule: React.FC = () => {
 
                     {/* Financial Figures */}
                     <div className="text-left sm:text-right shrink-0">
-                      <span className="text-[10px] text-slate-400 block uppercase font-semibold">
-                        Resta por pagar:
-                      </span>
+                      <span className="text-[11px] text-slate-400 block">Resta por pagar</span>
                       <p
-                        className={`text-base font-black font-mono tabular-nums ${
-                          isPaid ? 'text-slate-400 line-through' : 'text-[#FF5B68]'
+                        className={`text-base font-semibold font-mono tabular-nums ${
+                          isPaid ? 'text-slate-400 line-through' : 'text-rose-300'
                         }`}
                       >
-                        {formatUSD(remainingUSD)}
+                        {formatUSD(remainingUSD)} USD
                       </p>
-                      <p className="text-[10px] font-mono text-slate-400 tabular-nums">
-                        {formatBs(calcBs(remainingUSD, bcvRate))}
+                      <p className="text-[11px] font-mono text-slate-400 tabular-nums">
+                        {formatBs(calcBs(remainingUSD, bcvRate))} · Orig: {formatUSD(debt.totalAmountUSD)}
                       </p>
-                      <span className="text-[10px] text-slate-400 font-mono block mt-0.5">
-                        Original: {formatUSD(debt.totalAmountUSD)}
-                      </span>
                     </div>
                   </div>
 
-                  {/* Progress Bar */}
+                  {/* Minimalist Progress Bar */}
                   <div className="mt-3">
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
-                      <span>Abonado: {formatUSD(paidSoFar)} ({percentPaid}%)</span>
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1 font-mono">
+                      <span>
+                        Abonado: {formatUSD(paidSoFar)} ({percentPaid}%)
+                      </span>
                       <span>Total: {formatUSD(debt.totalAmountUSD)}</span>
                     </div>
-                    <div className="w-full h-2 neo-inset rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#11151C] rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
-                          isPaid ? 'bg-[#00F0D1]' : 'bg-[#0099FF]'
+                          isPaid ? 'bg-teal-300' : 'bg-teal-400/80'
                         }`}
                         style={{ width: `${percentPaid}%` }}
                       />
@@ -364,18 +359,20 @@ export const DebtsModule: React.FC = () => {
 
                   {/* Abonos History if any */}
                   {debt.payments.length > 0 && (
-                    <div className="mt-3 pt-3 border-t border-slate-800">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
-                        Historial de Abonos ({debt.payments.length})
+                    <div className="mt-3 pt-2.5 border-t border-white/[0.05]">
+                      <span className="text-[11px] font-medium text-slate-400 block mb-1.5">
+                        Abonos realizados ({debt.payments.length})
                       </span>
                       <div className="space-y-1">
                         {debt.payments.map((p) => (
                           <div
                             key={p.id}
-                            className="flex items-center justify-between text-[11px] neo-inset px-2.5 py-1 rounded-xl text-slate-300 font-mono"
+                            className="flex items-center justify-between text-[11px] bg-[#13171F] px-3 py-1.5 rounded-lg text-slate-300 font-mono"
                           >
-                            <span>{p.date} · {p.note || 'Abono'}</span>
-                            <span className="text-[#00F0D1] font-bold">
+                            <span>
+                              {p.date} · {p.note || 'Abono'}
+                            </span>
+                            <span className="text-teal-300 font-medium">
                               +{formatUSD(p.amountUSD)}
                             </span>
                           </div>
@@ -385,10 +382,10 @@ export const DebtsModule: React.FC = () => {
                   )}
 
                   {/* Actions */}
-                  <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <div className="mt-3.5 pt-2.5 border-t border-white/[0.05] flex items-center justify-between gap-2">
                     <button
                       onClick={() => deleteDebt(debt.id)}
-                      className="neo-circle p-1.5 text-slate-400 hover:text-[#FF5B68] transition-colors cursor-pointer"
+                      className="neo-circle p-2 rounded-lg text-slate-400 hover:text-rose-300 transition-colors cursor-pointer"
                       title="Eliminar deuda"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -399,19 +396,19 @@ export const DebtsModule: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setAbonoDebtId(debt.id)}
-                          className="neo-surface px-3 py-1.5 text-xs font-bold text-[#00F0D1] hover:text-white rounded-xl border border-[#00F0D1]/30 transition-all cursor-pointer"
+                          className="neo-circle px-3 py-1.5 text-xs font-medium text-teal-300 hover:text-white rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
                         >
-                          <Coins className="w-3.5 h-3.5 inline mr-1" />
-                          Abonar
+                          <Coins className="w-3.5 h-3.5" />
+                          <span>Abonar</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setPayFullDebtId(debt.id)}
-                          className="px-3 py-1.5 bg-gradient-to-r from-[#00F0D1] to-[#0099FF] text-[#19202D] text-xs font-black rounded-xl shadow-sm transition-all cursor-pointer"
+                          className="px-3.5 py-1.5 bg-teal-300 hover:bg-teal-200 text-[#13171F] text-xs font-semibold rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 inline mr-1" />
-                          Liquidar Total
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Liquidar Total</span>
                         </button>
                       </div>
                     )}
@@ -427,32 +424,39 @@ export const DebtsModule: React.FC = () => {
       {abonoDebtId && selectedDebtForAbono && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setAbonoDebtId(null)}
           />
 
-          <div className="relative neo-surface border border-slate-700/80 rounded-3xl w-full max-w-md p-6 shadow-[10px_10px_35px_rgba(10,13,20,0.95)] z-10 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-black text-white flex items-center gap-2">
-                <Coins className="w-4 h-4 text-[#00F0D1]" />
+          <div className="relative neo-surface rounded-2xl w-full max-w-md p-5 sm:p-6 z-10 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                <Coins className="w-4 h-4 text-teal-300" />
                 Registrar Abono a Deuda
               </h3>
               <button
                 onClick={() => setAbonoDebtId(null)}
-                className="neo-circle p-1 text-slate-400 hover:text-white"
+                className="neo-circle p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="neo-inset p-3 rounded-2xl text-xs space-y-1">
-              <p className="text-slate-400">Acreedor: <strong className="text-white">{selectedDebtForAbono.creditor}</strong></p>
-              <p className="text-slate-400">Resta actual: <strong className="text-[#FF5B68] font-mono">{formatUSD(abonoDebtRemaining)}</strong></p>
+            <div className="neo-inset p-3.5 rounded-xl text-xs space-y-1">
+              <p className="text-slate-400">
+                Acreedor: <strong className="text-slate-100">{selectedDebtForAbono.creditor}</strong>
+              </p>
+              <p className="text-slate-400">
+                Resta actual:{' '}
+                <strong className="text-rose-300 font-mono">
+                  {formatUSD(abonoDebtRemaining)} USD
+                </strong>
+              </p>
             </div>
 
-            <form onSubmit={handleAbonoSubmit} className="space-y-3">
+            <form onSubmit={handleAbonoSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Monto del Abono (USD) *
                 </label>
                 <input
@@ -464,12 +468,12 @@ export const DebtsModule: React.FC = () => {
                   value={abonoAmount}
                   onChange={(e) => setAbonoAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-300/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Fecha del Abono
                 </label>
                 <input
@@ -477,20 +481,20 @@ export const DebtsModule: React.FC = () => {
                   required
                   value={abonoDate}
                   onChange={(e) => setAbonoDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-300 mb-1">
                   Nota o Referencia
                 </label>
                 <input
                   type="text"
                   value={abonoNote}
                   onChange={(e) => setAbonoNote(e.target.value)}
-                  placeholder="Ej. Transferencia Banesco, Pago Móvil..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+                  placeholder="Ej. Transferencia, Pago Móvil..."
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
                 />
               </div>
 
@@ -498,13 +502,13 @@ export const DebtsModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAbonoDebtId(null)}
-                  className="neo-surface px-3 py-1.5 text-xs text-slate-400 hover:text-white rounded-xl"
+                  className="neo-circle px-3.5 py-2 text-xs text-slate-300 hover:text-white rounded-xl cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-black text-[#19202D] bg-gradient-to-r from-[#00F0D1] to-[#0099FF] rounded-xl shadow-md cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#13171F] bg-teal-300 hover:bg-teal-200 rounded-xl cursor-pointer"
                 >
                   Registrar Abono
                 </button>

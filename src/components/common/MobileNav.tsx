@@ -37,7 +37,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({
     icon: React.ElementType;
     badge?: number;
   }[] = [
-    { id: 'inicio', label: 'Inicio', icon: LayoutDashboard },
     { id: 'ingresos', label: 'Ingresos', icon: TrendingUp },
     { id: 'egresos', label: 'Egresos', icon: TrendingDown },
     { id: 'deudas', label: 'Deudas', icon: Landmark },
@@ -50,7 +49,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({
     icon: React.ElementType;
     badge?: number;
   }[] = [
-    { id: 'inicio', label: 'Inicio (Dashboard General)', icon: LayoutDashboard },
     { id: 'ingresos', label: 'Ingresos Acumulados', icon: TrendingUp },
     { id: 'egresos', label: 'Egresos y Gastos', icon: TrendingDown },
     { id: 'deudas', label: 'Control de Deudas', icon: Landmark },

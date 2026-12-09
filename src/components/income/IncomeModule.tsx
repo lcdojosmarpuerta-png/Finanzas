@@ -20,14 +20,19 @@ import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { IncomeItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
+import { UserProfileBar } from '../common/UserProfileBar.tsx';
 
 interface IncomeModuleProps {
   onOpenCategories: () => void;
+  onOpenProfile: () => void;
 }
 
 const PRESET_AMOUNTS = [10, 25, 50, 100, 250, 500];
 
-export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) => {
+export const IncomeModule: React.FC<IncomeModuleProps> = ({
+  onOpenCategories,
+  onOpenProfile,
+}) => {
   const {
     data,
     bcvRate,
@@ -222,25 +227,21 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
     return sortedIncomes.filter((i) => i.status === 'pendiente');
   }, [sortedIncomes]);
 
-  // Ingresos depositados (debajo del cintillo de ingresos por depositar)
-  const depositedIncomes = useMemo(() => {
-    return sortedIncomes.filter(
-      (i) => i.status === 'depositado' || (!i.status && i.status !== 'pendiente')
-    );
-  }, [sortedIncomes]);
-
   return (
     <div className="space-y-6">
+      {/* Opción de usuario en la parte superior del módulo conservando las mismas funciones */}
+      <UserProfileBar onOpenProfile={onOpenProfile} />
+
       {/* 1. Al principio del módulo: Formulario al desplegarse, o botón de Nuevo Ingreso */}
       {isFormOpen ? (
-        <div className="bg-[#0F172A]/95 border-2 border-emerald-500/50 rounded-3xl p-5 sm:p-7 shadow-[0_14px_40px_rgba(0,0,0,0.8),0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-800 relative z-10">
+        <div className="neo-surface rounded-2xl p-5 sm:p-6 relative overflow-hidden animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.06]">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
+              <span className="text-[11px] text-teal-300 font-medium block">
                 Nuevo Registro
               </span>
-              <h3 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2 mt-0.5">
-                <Plus className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-semibold text-slate-100 tracking-tight flex items-center gap-2 mt-0.5">
+                <Plus className="w-4 h-4 text-teal-300" />
                 Registrar Ingreso
               </h3>
             </div>
@@ -248,18 +249,18 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
               <button
                 type="button"
                 onClick={onOpenCategories}
-                className="text-xs text-slate-300 hover:text-white font-bold flex items-center gap-1 cursor-pointer bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-700"
+                className="text-xs text-slate-300 hover:text-white font-medium flex items-center gap-1.5 cursor-pointer neo-circle px-3 py-1.5 rounded-xl"
               >
-                <Tag className="w-3.5 h-3.5 text-emerald-400" />
+                <Tag className="w-3.5 h-3.5 text-teal-300" />
                 <span>Categorías</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 title="Cerrar formulario"
-                className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-white neo-circle rounded-xl transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -444,56 +445,53 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
-                className="py-3 px-5 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl transition-all cursor-pointer border border-slate-800"
+                className="py-2.5 px-4 neo-circle text-slate-300 hover:text-white font-medium text-xs rounded-xl transition-all cursor-pointer"
               >
-                Cerrar Formulario
+                Cerrar
               </button>
               <button
                 type="submit"
-                className="flex-1 py-3 px-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl shadow-[0_0_20px_rgba(52,211,153,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-2.5 px-5 bg-teal-300 hover:bg-teal-200 text-[#13171F] font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <Plus className="w-4 h-4" />
                 <span>Guardar Ingreso</span>
               </button>
             </div>
 
             {showSuccessBadge && (
-              <div className="p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs text-center font-bold flex items-center justify-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span>¡Ingreso registrado exitosamente!</span>
+              <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-300 text-xs text-center font-medium flex items-center justify-center gap-1.5">
+                <Check className="w-4 h-4 text-teal-300" />
+                <span>Ingreso registrado exitosamente</span>
               </div>
             )}
           </form>
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          {/* Botones de acción: Nuevo Ingreso + Botón de Ordenar Ascendente & Descendente */}
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div className="flex items-center justify-between gap-2.5 flex-wrap">
+          {/* Botones de acción minimalistas: Nuevo Ingreso + Ordenar */}
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => setIsFormOpen(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-[#19202D] font-black text-xs sm:text-sm shadow-[0_4px_18px_rgba(0,240,209,0.35)] transition-all cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-300 hover:bg-teal-200 text-[#13171F] font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
             >
-              <Plus className="w-5 h-5 stroke-[2.8]" />
+              <Plus className="w-4 h-4" />
               <span>Nuevo Ingreso</span>
             </button>
 
-            {/* Botón de acción para ordenar Ascendente & Descendente */}
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-              className="flex items-center gap-1.5 px-4 py-3 rounded-2xl neo-circle text-slate-200 hover:text-white font-bold text-xs transition-all cursor-pointer active:scale-95"
-              title={`Cambiar orden cronológico. Actual: ${
-                sortOrder === 'asc' ? 'Ascendente (más antiguo primero)' : 'Descendente (más reciente primero)'
-              }`}
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl neo-circle text-slate-300 hover:text-white font-medium text-xs transition-all cursor-pointer"
+              title={`Cambiar orden cronológico (${sortOrder === 'asc' ? 'Ascendente' : 'Descendente'})`}
             >
               {sortOrder === 'asc' ? (
-                <ArrowUp className="w-4 h-4 text-[#00F0D1] stroke-[2.5]" />
+                <ArrowUp className="w-3.5 h-3.5 text-teal-300" />
               ) : (
-                <ArrowDown className="w-4 h-4 text-[#00F0D1] stroke-[2.5]" />
+                <ArrowDown className="w-3.5 h-3.5 text-teal-300" />
               )}
               <span>
-                Ordenar: <strong className="text-[#00F0D1] uppercase font-mono">{sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}</strong>
+                Orden: <strong className="text-teal-300 font-mono">{sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}</strong>
               </span>
             </button>
           </div>
@@ -502,7 +500,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="p-3 text-slate-400 hover:text-red-400 neo-circle rounded-2xl transition-all cursor-pointer shrink-0"
+              className="p-2.5 text-slate-400 hover:text-rose-300 neo-circle rounded-xl transition-all cursor-pointer shrink-0"
               title="Limpiar todos los ingresos"
             >
               <Trash2 className="w-4 h-4" />
@@ -511,66 +509,48 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
         </div>
       )}
 
-      {/* Alerta de Éxito */}
+      {/* Alerta de Éxito Minimalista */}
       {depositSuccessMsg && (
-        <div className="p-4 bg-[#0F172A] border-2 border-emerald-500 rounded-2xl text-white text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <p className="font-bold text-white text-sm">{depositSuccessMsg}</p>
+        <div className="p-3.5 neo-surface border border-teal-500/25 rounded-2xl text-slate-100 text-xs sm:text-sm flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
+            <p className="font-medium text-slate-200 text-xs sm:text-sm">{depositSuccessMsg}</p>
           </div>
           <button
             onClick={() => setDepositSuccessMsg(null)}
-            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+            className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* 
-        =========================================================
-        2. LISTADO SEPARADO POR LÍNEAS (TEMA OSCURO CON ALTO CONTRASTE)
-        - SOLO EL NÚMERO DE LA FECHA DEL DÍA TIENE TAMAÑO Y COLOR DOMINANTE
-          Y ESTÁ UBICADO EN LA PARTE IZQUIERDA
-        - EL BOTÓN DE ACCIÓN ESTÁ IDENTIFICADO SOLO CON UN ICONO
-        - ORDEN ASCENDENTE
-        =========================================================
-      */}
-      {/* 
-        =========================================================
-        2. LISTADO SUPERIOR: INGRESOS PENDIENTES POR DEPOSITAR (ARRIBA)
-        - SOLO EL NÚMERO DE LA FECHA DEL DÍA TIENE TAMAÑO Y COLOR DOMINANTE EN LA IZQUIERDA
-        - BOTÓN DE ACCIÓN IDENTIFICADO SOLO CON UN ICONO
-        - ORDEN SEGÚN EL BOTÓN DE ORDENAR
-        =========================================================
-      */}
-      <div className="w-full neo-surface rounded-3xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-700/50 flex items-center justify-between bg-slate-900/30">
+      {/* 2. LISTADO MINIMALISTA: INGRESOS PENDIENTES POR DEPOSITAR */}
+      <div className="w-full neo-surface rounded-2xl overflow-hidden">
+        <div className="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-400" />
-            <h4 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
+            <Clock className="w-4 h-4 text-teal-300" />
+            <h4 className="text-xs sm:text-sm font-semibold text-slate-200">
               Ingresos Pendientes por Depositar
             </h4>
           </div>
-          <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-500/40">
-            {pendingIncomes.length} pendientes
+          <span className="text-xs font-mono text-slate-400">
+            {pendingIncomes.length} {pendingIncomes.length === 1 ? 'pendiente' : 'pendientes'}
           </span>
         </div>
 
         {pendingIncomes.length === 0 ? (
-          <div className="p-8 text-center space-y-2">
-            <CheckCircle2 className="w-7 h-7 text-emerald-500 mx-auto" />
-            <p className="text-xs sm:text-sm font-bold text-slate-300">
-              No tienes ingresos pendientes por depositar actualmente
+          <div className="p-8 text-center space-y-1.5">
+            <CheckCircle2 className="w-6 h-6 text-teal-300/80 mx-auto" />
+            <p className="text-xs sm:text-sm font-medium text-slate-300">
+              No tienes ingresos pendientes por depositar
             </p>
             <p className="text-[11px] text-slate-500">
-              Todos tus ingresos han sido confirmados y depositados en cuenta.
+              Registra un nuevo ingreso para visualizarlo en esta lista.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-800/90">
+          <div className="divide-y divide-white/[0.05]">
             {pendingIncomes.map((item) => {
               const category = getCategoryById(item.categoryId);
               const { dayNumber, monthStr } = getDayInfo(item.date);
@@ -578,41 +558,34 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
               return (
                 <div
                   key={item.id}
-                  className="p-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 hover:bg-slate-800/40 transition-colors"
+                  className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors"
                 >
-                  {/* LADO IZQUIERDO: Número del día dominante */}
-                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className="shrink-0 w-11 sm:w-14 text-center">
-                      <span className="block text-2xl sm:text-3xl font-black font-mono text-[#00F0D1] leading-none tabular-nums drop-shadow-[0_0_12px_rgba(0,240,209,0.35)]">
+                  {/* LADO IZQUIERDO: Número del día con tamaño y color dominante suave */}
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="shrink-0 w-11 sm:w-12 text-center">
+                      <span className="block text-2xl sm:text-3xl font-bold font-mono text-teal-300 leading-none tabular-nums">
                         {dayNumber}
                       </span>
                       {monthStr && (
-                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 mt-1 leading-none tracking-wider font-mono">
+                        <span className="block text-[10px] font-medium uppercase text-slate-500 mt-1 leading-none font-mono">
                           {monthStr}
                         </span>
                       )}
                     </div>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-xs sm:text-sm font-extrabold text-white truncate">
-                          {item.description}
-                        </p>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-950/80 text-red-300 border border-red-500/40">
-                          <Clock className="w-3 h-3 text-red-400" />
-                          <span>Pendiente</span>
-                        </span>
-                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+                        {item.description}
+                      </p>
 
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5 flex-wrap">
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
                         <span>{category?.name || 'General'}</span>
+                        <span>·</span>
+                        <span className="text-amber-300/90">Pendiente</span>
                         {item.bankAccount && (
                           <>
                             <span>·</span>
-                            <span className="inline-flex items-center gap-1 font-semibold text-slate-200">
-                              <Building2 className="w-3 h-3 text-emerald-500" />
-                              {item.bankAccount}
-                            </span>
+                            <span className="text-slate-300">{item.bankAccount}</span>
                           </>
                         )}
                         <span>·</span>
@@ -622,9 +595,9 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
                   </div>
 
                   {/* LADO DERECHO: Monto y Botón con SOLO UN ICONO */}
-                  <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+                  <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
                     <div className="text-right">
-                      <p className="text-xs sm:text-base font-black font-mono tabular-nums text-emerald-400">
+                      <p className="text-xs sm:text-sm font-semibold font-mono tabular-nums text-teal-300">
                         +{formatUSD(item.amountUSD)} USD
                       </p>
                       <p className="text-[10px] font-mono text-slate-400 tabular-nums">
@@ -632,15 +605,14 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
                       </p>
                     </div>
 
-                    {/* Botón de acción con SOLO UN ICONO */}
                     <button
                       type="button"
                       onClick={() => handleOpenIncomeModal(item)}
-                      className="p-2 sm:p-2.5 rounded-xl neo-circle text-[#00F0D1] hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
+                      className="p-2 rounded-xl neo-circle text-slate-300 hover:text-teal-300 transition-all cursor-pointer shrink-0"
                       title="Gestionar ingreso"
                       aria-label="Gestionar ingreso"
                     >
-                      <SlidersHorizontal className="w-4 h-4 stroke-[2.4]" />
+                      <SlidersHorizontal className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -650,32 +622,22 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
         )}
       </div>
 
-      {/* 
-        =========================================================
-        3. CINTILLO INTERMEDIO: INDICADOR DE INGRESOS POR DEPOSITAR
-        =========================================================
-      */}
-      <div className="neo-surface rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl neo-inset text-[#00F0D1] flex items-center justify-center shrink-0 shadow-xs">
-            <Clock className="w-6 h-6 stroke-[2.2]" />
+      {/* 3. CINTILLO MINIMALISTA: INDICADOR DE INGRESOS POR DEPOSITAR */}
+      <div className="neo-surface rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+            <Clock className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-                Ingresos por Depositar
-              </span>
-              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-[#19202D]">
-                {totalIncomesPendingCount}
-              </span>
-            </div>
-            <p className="text-sm sm:text-base font-mono text-slate-400 mt-1">
-              Total pendiente:{' '}
-              <strong className="text-[#00F0D1] font-black tabular-nums">
+            <span className="text-xs font-medium text-slate-400 block">
+              Ingresos por Depositar ({totalIncomesPendingCount})
+            </span>
+            <p className="text-sm sm:text-base font-mono text-slate-300 mt-0.5">
+              <strong className="text-teal-300 font-semibold tabular-nums">
                 +{formatUSD(totalIncomePendingUSD)} USD
               </strong>{' '}
-              <span className="text-xs font-bold text-slate-300 tabular-nums">
-                ({formatBs(calcBs(totalIncomePendingUSD, bcvRate))})
+              <span className="text-xs text-slate-400 tabular-nums">
+                · {formatBs(calcBs(totalIncomePendingUSD, bcvRate))}
               </span>
             </p>
           </div>
@@ -685,124 +647,12 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({ onOpenCategories }) 
           <button
             type="button"
             onClick={() => setConfirmBulkAllOpen(true)}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-[#19202D] text-xs font-black rounded-xl shadow-[0_4px_16px_rgba(0,240,209,0.35)] active:scale-95 transition-all cursor-pointer shrink-0"
-            title="Depositar todos los ingresos pendientes a la vez"
+            className="flex items-center justify-center gap-1.5 px-4 py-2 bg-teal-300/15 hover:bg-teal-300/25 border border-teal-300/30 text-teal-200 text-xs font-medium rounded-xl transition-all cursor-pointer shrink-0"
+            title="Depositar todos los ingresos pendientes"
           >
-            <Zap className="w-4 h-4 fill-current" />
-            <span>Depositar Todos (+{formatUSD(totalIncomePendingUSD)} USD)</span>
+            <Zap className="w-3.5 h-3.5" />
+            <span>Depositar Todos (+{formatUSD(totalIncomePendingUSD)})</span>
           </button>
-        )}
-      </div>
-
-      {/* 
-        =========================================================
-        4. LISTADO INFERIOR: INGRESOS DEPOSITADOS EN CUENTA (POR DEBAJO DEL CINTILLO)
-        - SOLO EL NÚMERO DE LA FECHA DEL DÍA TIENE TAMAÑO Y COLOR DOMINANTE EN LA IZQUIERDA
-        - BOTÓN DE ACCIÓN IDENTIFICADO SOLO CON UN ICONO
-        - ORDEN SEGÚN EL BOTÓN DE ORDENAR
-        =========================================================
-      */}
-      <div className="w-full neo-surface rounded-3xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-700/50 flex items-center justify-between bg-slate-900/30">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#00F0D1]" />
-            <h4 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-              Ingresos Depositados en Cuenta
-            </h4>
-          </div>
-          <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full neo-inset text-[#00F0D1]">
-            {depositedIncomes.length} depositados
-          </span>
-        </div>
-
-        {depositedIncomes.length === 0 ? (
-          <div className="p-8 text-center space-y-2">
-            <AlertCircle className="w-7 h-7 text-slate-500 mx-auto" />
-            <p className="text-xs sm:text-sm font-bold text-slate-300">
-              No hay ingresos depositados registrados
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Los ingresos que marques como depositados se listarán en esta sección.
-            </p>
-          </div>
-        ) : (
-          <div className="divide-y divide-slate-800/90">
-            {depositedIncomes.map((item) => {
-              const category = getCategoryById(item.categoryId);
-              const { dayNumber, monthStr } = getDayInfo(item.date);
-
-              return (
-                <div
-                  key={item.id}
-                  className="p-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 hover:bg-slate-800/40 transition-colors"
-                >
-                  {/* LADO IZQUIERDO: Número del día dominante */}
-                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className="shrink-0 w-11 sm:w-14 text-center">
-                      <span className="block text-2xl sm:text-3xl font-black font-mono text-emerald-400 leading-none tabular-nums drop-shadow-[0_0_12px_rgba(5,150,105,0.3)]">
-                        {dayNumber}
-                      </span>
-                      {monthStr && (
-                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 mt-1 leading-none tracking-wider font-mono">
-                          {monthStr}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-xs sm:text-sm font-extrabold text-white truncate">
-                          {item.description}
-                        </p>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                          <span>Depositado</span>
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5 flex-wrap">
-                        <span>{category?.name || 'General'}</span>
-                        {item.bankAccount && (
-                          <>
-                            <span>·</span>
-                            <span className="inline-flex items-center gap-1 font-semibold text-slate-200">
-                              <Building2 className="w-3 h-3 text-emerald-500" />
-                              {item.bankAccount}
-                            </span>
-                          </>
-                        )}
-                        <span>·</span>
-                        <span className="font-mono text-slate-500 text-[10px]">{item.date}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* LADO DERECHO: Monto y Botón con SOLO UN ICONO */}
-                  <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-                    <div className="text-right">
-                      <p className="text-xs sm:text-base font-black font-mono tabular-nums text-emerald-400">
-                        +{formatUSD(item.amountUSD)} USD
-                      </p>
-                      <p className="text-[10px] font-mono text-slate-400 tabular-nums">
-                        {formatBs(calcBs(item.amountUSD, bcvRate))}
-                      </p>
-                    </div>
-
-                    {/* Botón de acción con SOLO UN ICONO */}
-                    <button
-                      type="button"
-                      onClick={() => handleOpenIncomeModal(item)}
-                      className="p-2 sm:p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 hover:text-emerald-300 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0 border border-slate-700/80"
-                      title="Gestionar ingreso"
-                      aria-label="Gestionar ingreso"
-                    >
-                      <SlidersHorizontal className="w-4 h-4 stroke-[2.4]" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         )}
       </div>
 

@@ -75,7 +75,7 @@ export interface UserProfile {
   createdAt?: string;
 }
 
-export type ActiveModule = 'inicio' | 'ingresos' | 'egresos' | 'deudas' | 'cobrar' | 'calendario';
+export type ActiveModule = 'ingresos' | 'egresos' | 'deudas' | 'cobrar' | 'calendario';
 
 export interface FinanceData {
   bcvRate: number;

@@ -383,7 +383,7 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
     return INITIAL_DATA;
   });
 
-  const [activeModule, setActiveModule] = useState<ActiveModule>('inicio');
+  const [activeModule, setActiveModule] = useState<ActiveModule>('ingresos');
   const [isSyncingBcv, setIsSyncingBcv] = useState<boolean>(false);
   const [bcvStatusMessage, setBcvStatusMessage] = useState<string | null>(null);
 

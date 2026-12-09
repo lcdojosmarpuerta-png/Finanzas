@@ -5,15 +5,15 @@
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
     color-scheme: dark;
-    --neo-bg: #19202D;
-    --neo-surface: #21293B;
-    --neo-inset: #151B27;
-    --neo-cyan: #00F0D1;
+    --bg-canvas: #13171F;
+    --bg-surface: #1A202B;
+    --bg-inset: #11151C;
+    --accent-soft: #5EEAD4;
   }
 
   html, body {
-    background-color: #19202D;
-    color: #F8FAFC;
+    background-color: #13171F;
+    color: #E2E8F0;
     overflow-x: hidden;
     width: 100%;
     min-height: 100%;
@@ -28,74 +28,70 @@
   }
 }
 
-/* Neomorphic Raised Card (Superficie extruida con doble sombra suave) */
+/* Minimalist Soft Surface Card */
 .neo-surface {
-  background: #21293B;
-  box-shadow: 7px 7px 18px rgba(12, 16, 24, 0.75), -6px -6px 16px rgba(45, 57, 80, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: #1A202B;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Neomorphic Raised Small Card */
+/* Minimalist Small Surface */
 .neo-surface-sm {
-  background: #21293B;
-  box-shadow: 5px 5px 12px rgba(12, 16, 24, 0.7), -4px -4px 10px rgba(45, 57, 80, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: #1D2430;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Neomorphic Sunken / Inset Well (Superficie hundida / presionado) */
+/* Minimalist Subtle Inset / Input Surface */
 .neo-inset {
-  background: #151B27;
-  box-shadow: inset 4px 4px 9px rgba(10, 14, 21, 0.85), inset -3px -3px 7px rgba(45, 57, 80, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  background: #13171F;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Neomorphic Circular Action Button */
+/* Minimalist Icon / Action Button */
 .neo-circle {
-  background: #21293B;
-  box-shadow: 5px 5px 12px rgba(12, 16, 24, 0.7), -4px -4px 10px rgba(45, 57, 80, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neo-circle:hover {
-  transform: translateY(-1px);
-  box-shadow: 6px 6px 14px rgba(12, 16, 24, 0.75), -5px -5px 12px rgba(45, 57, 80, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .neo-circle:active, .neo-circle.active {
-  transform: translateY(1px);
-  background: #18202E;
-  box-shadow: inset 3px 3px 6px rgba(10, 14, 21, 0.85), inset -2px -2px 5px rgba(45, 57, 80, 0.22);
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.05);
 }
 
-/* Luminous Turquoise-Cyan Gradient Card (inspirado en la tarjeta de la imagen) */
+/* Soft Minimalist Accent Card */
 .neo-cyan-card {
-  background: linear-gradient(135deg, #00F0D1 0%, #00C2A8 50%, #0099FF 100%);
-  box-shadow: 0 12px 35px rgba(0, 240, 209, 0.35), 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: #1E293B;
+  border: 1px solid rgba(94, 234, 212, 0.2);
 }
 
-/* Cyan Glowing Accent */
 .neo-cyan-glow {
-  box-shadow: 0 0 20px rgba(0, 240, 209, 0.45);
+  box-shadow: 0 2px 10px rgba(94, 234, 212, 0.12);
 }
 
-/* Custom modern scrollbar for neomorphic theme */
+/* Minimalist thin scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #19202D;
+  background: #13171F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00F0D1;
+  background: #334155;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38EFA9;
+  background: #475569;
 }
 
 .tabular-nums {
@@ -116,14 +112,14 @@
 .animate-cintillo {
   display: flex;
   width: max-content;
-  animation: marquee-cintillo 35s linear infinite;
+  animation: marquee-cintillo 38s linear infinite;
   will-change: transform;
 }
 
 .animate-cintillo-fast {
   display: flex;
   width: max-content;
-  animation: marquee-cintillo 22s linear infinite;
+  animation: marquee-cintillo 24s linear infinite;
   will-change: transform;
 }
 
@@ -131,18 +127,4 @@
 .animate-cintillo-fast:hover,
 .cintillo-paused {
   animation-play-state: paused !important;
-}
-
-/* Pulsing aura effects */
-@keyframes neon-pulse {
-  0%, 100% {
-    box-shadow: 0 0 25px rgba(0, 240, 209, 0.4), inset 0 0 15px rgba(0, 240, 209, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 45px rgba(0, 240, 209, 0.7), inset 0 0 25px rgba(0, 240, 209, 0.35);
-  }
-}
-
-.neon-glow-btn {
-  animation: neon-pulse 3s infinite ease-in-out;
 }

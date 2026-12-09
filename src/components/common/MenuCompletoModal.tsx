@@ -71,15 +71,6 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
     bgColor: string;
   }[] = [
     {
-      id: 'inicio',
-      title: 'Inicio (Dashboard General)',
-      description: 'Vista principal, saldo neto, perfil y movimientos',
-      icon: LayoutDashboard,
-      stat: `Saldo: ${formatUSD(netAvailableBalanceUSD)}`,
-      color: 'text-[#00F0D1]',
-      bgColor: 'bg-[#00F0D1]/10 border-[#00F0D1]/30',
-    },
-    {
       id: 'ingresos',
       title: 'Ingresos',
       description: 'Control y registro de ingresos y honorarios',

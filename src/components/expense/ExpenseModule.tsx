@@ -20,14 +20,19 @@ import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { ExpenseItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
+import { UserProfileBar } from '../common/UserProfileBar.tsx';
 
 interface ExpenseModuleProps {
   onOpenCategories: () => void;
+  onOpenProfile: () => void;
 }
 
 const PRESET_EXPENSE_AMOUNTS = [10, 25, 50, 100, 200, 500];
 
-export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }) => {
+export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
+  onOpenCategories,
+  onOpenProfile,
+}) => {
   const {
     data,
     bcvRate,
@@ -55,7 +60,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
   // Ventana emergente para filtros
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'pagado' | 'pendiente'>('all');
   const [pendingSortOrder, setPendingSortOrder] = useState<'asc' | 'desc'>('asc');
 
   // Pantalla emergente de detalle y gestión de un egreso seleccionado (botón con solo icono)
@@ -105,14 +109,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
     return pendingExpensesForIndicator.reduce((acc, item) => acc + item.amountUSD, 0);
   }, [pendingExpensesForIndicator]);
 
-  const totalPaidCount = useMemo(() => {
-    return categoryBaseExpenses.filter((e) => e.status === 'pagado').length;
-  }, [categoryBaseExpenses]);
-
   const totalPendingCount = pendingExpensesForIndicator.length;
 
-  const activeFiltersCount =
-    (categoryFilter !== 'all' ? 1 : 0) + (statusFilter !== 'all' ? 1 : 0);
+  const activeFiltersCount = categoryFilter !== 'all' ? 1 : 0;
 
   // Helper para extraer información del día: solo el número del día tiene tamaño y color dominante
   const getDayInfo = (dateStr?: string) => {
@@ -158,11 +157,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
     const items = categoryBaseExpenses.filter((e) => e.status === 'pendiente');
     return sortExpenses(items, pendingSortOrder);
   }, [categoryBaseExpenses, pendingSortOrder]);
-
-  const sortedPaidExpenses = useMemo(() => {
-    const items = categoryBaseExpenses.filter((e) => e.status === 'pagado');
-    return sortExpenses(items, 'asc');
-  }, [categoryBaseExpenses]);
 
   const parsedFormAmount = parseFloat(amountUSD) || 0;
   const convertedBs = calcBs(parsedFormAmount, bcvRate);
@@ -297,10 +291,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
     setTimeout(() => setActionFeedbackMsg(null), 5000);
   };
 
-  // Helper de renderizado de lista separada por líneas en tema oscuro neomórfico
+  // Helper de renderizado de lista separada por líneas en estilo minimalista suave
   const renderExpenseList = (items: ExpenseItem[]) => {
     return (
-      <div className="w-full neo-surface rounded-3xl overflow-hidden divide-y divide-slate-800/80">
+      <div className="w-full neo-surface rounded-2xl overflow-hidden divide-y divide-white/[0.05]">
         {items.map((item) => {
           const category = getCategoryById(item.categoryId);
           const isPaid = item.status === 'pagado';
@@ -309,58 +303,36 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
           return (
             <div
               key={item.id}
-              className="p-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 hover:bg-slate-800/30 transition-colors"
+              className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors"
             >
-              {/* 
-                LADO IZQUIERDO:
-                Solo el número de la fecha del día tiene tamaño dominante (text-2xl / text-3xl font-black font-mono)
-                y color dominante cian (#00F0D1).
-              */}
-              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                <div className="shrink-0 w-11 sm:w-14 text-center">
-                  <span className="block text-2xl sm:text-3xl font-black font-mono text-[#00F0D1] leading-none tabular-nums drop-shadow-[0_0_12px_rgba(0,240,209,0.35)]">
+              {/* LADO IZQUIERDO: Número de la fecha del día dominante con tono suave */}
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="shrink-0 w-11 sm:w-12 text-center">
+                  <span className="block text-2xl sm:text-3xl font-bold font-mono text-rose-300 leading-none tabular-nums">
                     {dayNumber}
                   </span>
                   {monthStr && (
-                    <span className="block text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 mt-1 leading-none tracking-wider font-mono">
+                    <span className="block text-[10px] font-medium uppercase text-slate-500 mt-1 leading-none font-mono">
                       {monthStr}
                     </span>
                   )}
                 </div>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-xs sm:text-sm font-extrabold text-white truncate">
-                      {item.description}
-                    </p>
+                  <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+                    {item.description}
+                  </p>
 
-                    <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        isPaid
-                          ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-red-950/80 text-red-300 border border-red-500/40'
-                      }`}
-                    >
-                      {isPaid ? (
-                        <>
-                          <CheckCircle2 className="w-3 h-3 text-[#00F0D1]" />
-                          <span>Pagado</span>
-                        </>
-                      ) : (
-                        <>
-                          <Clock className="w-3 h-3 text-red-400" />
-                          <span>Pendiente</span>
-                        </>
-                      )}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
                     <span>{category?.name || 'General'}</span>
+                    <span>·</span>
+                    <span className={isPaid ? 'text-teal-300' : 'text-rose-300'}>
+                      {isPaid ? 'Pagado' : 'Pendiente'}
+                    </span>
                     {!isPaid && item.dueDate && (
                       <>
                         <span>·</span>
-                        <span className="font-mono text-red-400 font-semibold">
+                        <span className="font-mono text-amber-300/90">
                           Vence: {item.dueDate}
                         </span>
                       </>
@@ -372,11 +344,11 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
               </div>
 
               {/* LADO DERECHO: Monto y Botón de Acción con SOLO UN ICONO */}
-              <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
                 <div className="text-right">
                   <p
-                    className={`text-xs sm:text-base font-black font-mono tabular-nums ${
-                      isPaid ? 'text-slate-200' : 'text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.3)]'
+                    className={`text-xs sm:text-sm font-semibold font-mono tabular-nums ${
+                      isPaid ? 'text-slate-300' : 'text-rose-300'
                     }`}
                   >
                     -{formatUSD(item.amountUSD)} USD
@@ -386,15 +358,14 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
                   </p>
                 </div>
 
-                {/* Botón de acción identificado SOLO CON UN ICONO */}
                 <button
                   type="button"
                   onClick={() => handleOpenExpenseModal(item)}
-                  className="p-2 sm:p-2.5 rounded-xl neo-circle text-[#00F0D1] hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
+                  className="p-2 rounded-xl neo-circle text-slate-300 hover:text-teal-300 transition-all cursor-pointer shrink-0"
                   title="Gestionar egreso"
                   aria-label="Gestionar egreso"
                 >
-                  <SlidersHorizontal className="w-4 h-4 stroke-[2.4]" />
+                  <SlidersHorizontal className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -406,6 +377,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
 
   return (
     <div className="space-y-6">
+      {/* Opción de usuario en la parte superior del módulo conservando las mismas funciones */}
+      <UserProfileBar onOpenProfile={onOpenProfile} />
+
       {/* 1. Al principio del módulo: Formulario al desplegarse, o barra con Nuevo Egreso y Botón Filtros */}
       {isFormOpen ? (
         <div className="bg-[#0F172A]/95 border-2 border-emerald-500/50 rounded-3xl p-5 sm:p-7 shadow-[0_14px_40px_rgba(0,0,0,0.8),0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
@@ -612,28 +586,27 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
         </div>
       ) : (
         <div className="flex items-center justify-between gap-2.5 flex-wrap">
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => setIsFormOpen(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-[#19202D] font-black text-sm shadow-[0_4px_18px_rgba(0,240,209,0.35)] transition-all cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-300 hover:bg-teal-200 text-[#13171F] font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
             >
-              <Plus className="w-5 h-5 stroke-[2.8]" />
+              <Plus className="w-4 h-4" />
               <span>Nuevo Egreso</span>
             </button>
 
-            {/* Botón de acción "Filtros" que abre la ventana emergente */}
             <button
               type="button"
               onClick={() => setIsFilterModalOpen(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl neo-circle text-white font-extrabold text-sm transition-all cursor-pointer active:scale-95"
-              title="Abrir ventana para seleccionar filtros de egresos"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl neo-circle text-slate-200 hover:text-white font-medium text-xs sm:text-sm transition-all cursor-pointer"
+              title="Filtrar por categoría"
             >
-              <Filter className="w-4 h-4 text-[#00F0D1]" />
+              <Filter className="w-3.5 h-3.5 text-teal-300" />
               <span>Filtros</span>
               {activeFiltersCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#00F0D1] text-[#19202D] text-[11px] font-mono font-black">
-                  {activeFiltersCount}
+                <span className="text-teal-300 font-mono font-semibold">
+                  ({activeFiltersCount})
                 </span>
               )}
             </button>
@@ -643,8 +616,8 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="p-3 text-slate-400 hover:text-red-400 neo-circle rounded-2xl transition-all cursor-pointer shrink-0"
-              title="Limpiar todos los egresos registrados"
+              className="p-2.5 text-slate-400 hover:text-rose-300 neo-circle rounded-xl transition-all cursor-pointer shrink-0"
+              title="Limpiar todos los egresos"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -652,205 +625,100 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
         </div>
       )}
 
-      {/* Alerta de confirmación de acción */}
+      {/* Alerta de confirmación de acción minimalista */}
       {actionFeedbackMsg && (
-        <div className="p-4 neo-surface rounded-2xl text-white text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-[0_0_25px_rgba(0,240,209,0.25)] border border-[#00F0D1]/40">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl neo-circle text-[#00F0D1] flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <p className="font-bold text-white text-sm">{actionFeedbackMsg}</p>
+        <div className="p-3.5 neo-surface rounded-2xl text-slate-100 text-xs sm:text-sm flex items-center justify-between gap-3 border border-teal-500/25">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
+            <p className="font-medium text-slate-200 text-xs sm:text-sm">{actionFeedbackMsg}</p>
           </div>
           <button
             onClick={() => setActionFeedbackMsg(null)}
-            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+            className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* 
-        =========================================================
-        2. HERO ÁREA: TOTAL DE EGRESOS (NEOMÓRFICO CON ALTO CONTRASTE)
-        Muestra SOLAMENTE la sumatoria de egresos pendientes
-        =========================================================
-      */}
-      <div className="relative neo-surface rounded-[32px] p-6 sm:p-8 text-center overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-96 h-80 sm:h-96 pointer-events-none rounded-full blur-3xl opacity-10 bg-red-600" />
-
-        <div className="relative z-10 space-y-3">
-          <div className="flex items-center justify-center gap-2">
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-slate-400 block">
-              Total de Egresos
-            </span>
-            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full neo-inset text-red-400 font-bold">
-              {pendingExpensesForIndicator.length}{' '}
-              {pendingExpensesForIndicator.length === 1 ? 'pendiente' : 'pendientes'}
-            </span>
-          </div>
-
-          <div className="flex items-baseline justify-center gap-2">
-            <span className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl font-black tracking-tight tabular-nums font-mono text-red-400 drop-shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+      {/* 2. BANNER MINIMALISTA: TOTAL DE EGRESOS PENDIENTES */}
+      <div className="neo-surface rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-xs font-medium text-slate-400 block">
+            Total de Egresos Pendientes ({pendingExpensesForIndicator.length})
+          </span>
+          <div className="flex items-baseline gap-2 mt-1">
+            <span className="text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums font-mono text-rose-300">
               {formatUSD(pendingTotalUSD)}
             </span>
-            <span className="text-sm sm:text-base font-bold text-slate-400 font-mono">USD</span>
+            <span className="text-xs font-mono text-slate-400">USD</span>
           </div>
-
-          <div className="pt-1">
-            <p className="text-xl sm:text-2xl font-black text-[#00F0D1] neo-inset inline-block px-6 py-2 rounded-2xl font-mono tabular-nums shadow-inner">
-              {formatBs(calcBs(pendingTotalUSD, bcvRate))}
-            </p>
-            <p className="text-[11px] sm:text-xs text-slate-400 font-sans mt-2 font-medium">
-              Al cambio oficial BCV (@ Bs. {bcvRate.toFixed(2)}) · Egresos Pendientes
-            </p>
-          </div>
-
-          {(categoryFilter !== 'all' || statusFilter !== 'all') && (
-            <div className="flex items-center justify-center gap-2 pt-2 flex-wrap">
-              {categoryFilter !== 'all' && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-300 border border-slate-700">
-                  Categoría: <strong>{selectedCategory?.name || 'Seleccionada'}</strong>
-                </span>
-              )}
-              {statusFilter !== 'all' && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-300 border border-slate-700">
-                  Estado: <strong className="capitalize">{statusFilter}</strong>
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  setCategoryFilter('all');
-                  setStatusFilter('all');
-                }}
-                className="text-[11px] text-emerald-400 hover:underline cursor-pointer ml-1 font-bold"
-              >
-                Quitar filtros
-              </button>
-            </div>
-          )}
+          <p className="text-xs font-mono text-slate-400 mt-1 tabular-nums">
+            {formatBs(calcBs(pendingTotalUSD, bcvRate))} · Tasa BCV: Bs. {bcvRate.toFixed(2)}
+          </p>
         </div>
+
+        {categoryFilter !== 'all' && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-300">
+              Categoría: <strong>{selectedCategory?.name || 'Seleccionada'}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter('all')}
+              className="text-xs text-teal-300 hover:underline cursor-pointer font-medium"
+            >
+              Quitar filtro
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* 
-        =========================================================
-        3. LISTADOS SEPARADOS POR LÍNEAS (TEMA OSCURO CON ALTO CONTRASTE)
-        - SOLO EL NÚMERO DE LA FECHA DEL DÍA TIENE TAMAÑO Y COLOR DOMINANTE
-          Y ESTÁ UBICADO EN LA PARTE IZQUIERDA
-        - EL BOTÓN DE ACCIÓN ESTÁ IDENTIFICADO SOLO CON UN ICONO
-        - ORDEN ASCENDENTE (PENDIENTES PRIMERO, PAGADOS AL FINAL)
-        =========================================================
-      */}
-      <div className="w-full space-y-8">
-        {categoryBaseExpenses.length === 0 ? (
-          <div className="bg-[#0F172A]/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-12 text-center space-y-3 shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
-            <AlertCircle className="w-8 h-8 text-slate-500 mx-auto" />
-            <p className="text-sm font-bold text-white">
-              {data.expenses.length === 0
-                ? 'No hay egresos registrados'
-                : 'No hay egresos en la categoría seleccionada'}
-            </p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              {data.expenses.length === 0
-                ? 'Aún no has registrado ningún egreso. Comienza agregando tu primer gasto.'
-                : 'Cambia los filtros desde el botón "Filtros" o agrega un nuevo egreso.'}
-            </p>
-            {!isFormOpen && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsFormOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black rounded-xl shadow-[0_0_20px_rgba(52,211,153,0.35)] cursor-pointer transition-all active:scale-95"
-                >
-                  <Plus className="w-4 h-4 stroke-[3]" />
-                  <span>Agregar Egreso</span>
-                </button>
+      {/* 3. LISTADO MINIMALISTA SEPARADO POR LÍNEAS */}
+      <div className="w-full space-y-6">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] px-1 flex-wrap gap-2">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-rose-300" />
+                <h3 className="text-xs sm:text-sm font-semibold text-slate-200">
+                  Egresos Pendientes ({totalPendingCount})
+                </h3>
               </div>
-            )}
+
+              <button
+                type="button"
+                onClick={() => setPendingSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg neo-circle text-slate-300 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+                title={`Alternar ordenamiento: cambiar a ${pendingSortOrder === 'asc' ? 'Descendente' : 'Ascendente'}`}
+              >
+                {pendingSortOrder === 'asc' ? (
+                  <>
+                    <ArrowUp className="w-3.5 h-3.5 text-teal-300" />
+                    <span>Ascendente</span>
+                  </>
+                ) : (
+                  <>
+                    <ArrowDown className="w-3.5 h-3.5 text-teal-300" />
+                    <span>Descendente</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
+              {pendingSortOrder === 'asc' ? 'Más antiguos primero' : 'Más recientes primero'}
+            </span>
           </div>
-        ) : (
-          <>
-            {/* BLOQUE SUPERIOR: EGRESOS PENDIENTES (Orden Ascendente) */}
-            {(statusFilter === 'all' || statusFilter === 'pendiente') && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-800 px-1 flex-wrap gap-2">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-red-950/80 text-red-400 border border-red-500/40 flex items-center justify-center shrink-0 shadow-xs">
-                        <Clock className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-                        Egresos Pendientes ({totalPendingCount})
-                      </h3>
-                    </div>
 
-                    {/* Botón de acción para alternar orden Ascendente / Descendente inmediatamente a la derecha del título */}
-                    <button
-                      type="button"
-                      onClick={() => setPendingSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl neo-circle text-[#00F0D1] hover:text-white text-xs font-mono font-bold transition-all cursor-pointer active:scale-95"
-                      title={`Alternar ordenamiento: cambiar a ${pendingSortOrder === 'asc' ? 'Descendente' : 'Ascendente'}`}
-                    >
-                      {pendingSortOrder === 'asc' ? (
-                        <>
-                          <ArrowUp className="w-3.5 h-3.5 text-[#00F0D1] stroke-[2.5]" />
-                          <span>Ascendente</span>
-                        </>
-                      ) : (
-                        <>
-                          <ArrowDown className="w-3.5 h-3.5 text-[#00F0D1] stroke-[2.5]" />
-                          <span>Descendente</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
-                    {pendingSortOrder === 'asc' ? 'Orden: Más antiguos primero' : 'Orden: Más recientes primero'}
-                  </span>
-                </div>
-
-                {sortedPendingExpenses.length === 0 ? (
-                  <div className="p-6 bg-[#0F172A]/90 border border-slate-800 rounded-2xl text-center text-xs font-semibold text-slate-400">
-                    ✓ No hay egresos pendientes en esta selección.
-                  </div>
-                ) : (
-                  renderExpenseList(sortedPendingExpenses)
-                )}
-              </div>
-            )}
-
-            {/* BLOQUE FINAL: EGRESOS PAGADOS (Orden Ascendente) */}
-            {(statusFilter === 'all' || statusFilter === 'pagado') && (
-              <div className="space-y-3 pt-4 border-t border-slate-800">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-800 px-1">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-xl bg-slate-900 text-emerald-400 border border-slate-700 flex items-center justify-center shrink-0 shadow-xs">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-                      Egresos Pagados ({totalPaidCount})
-                    </h3>
-                  </div>
-
-                  <span className="text-[11px] font-mono font-bold text-emerald-400 bg-slate-900/90 px-2.5 py-1 rounded-xl border border-slate-800 flex items-center gap-1 shadow-sm">
-                    <ArrowUp className="w-3 h-3 text-emerald-400" />
-                    <span>Fecha Ascendente</span>
-                  </span>
-                </div>
-
-                {sortedPaidExpenses.length === 0 ? (
-                  <div className="p-6 bg-[#0F172A]/90 border border-slate-800 rounded-2xl text-center text-xs font-semibold text-slate-400">
-                    No hay egresos pagados en esta selección.
-                  </div>
-                ) : (
-                  renderExpenseList(sortedPaidExpenses)
-                )}
-              </div>
-            )}
-          </>
-        )}
+          {sortedPendingExpenses.length === 0 ? (
+            <div className="p-6 neo-surface rounded-2xl text-center text-xs text-slate-400">
+              No hay egresos pendientes registrados en esta selección.
+            </div>
+          ) : (
+            renderExpenseList(sortedPendingExpenses)
+          )}
+        </div>
       </div>
 
       {/* 
@@ -884,48 +752,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
             </div>
 
             <div className="p-5 sm:p-6 space-y-5">
-              {/* Filtro por Estado */}
-              <div>
-                <label className="text-xs font-black text-slate-300 uppercase tracking-wider block mb-2">
-                  Estado del Egreso
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setStatusFilter('all')}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-black transition-all cursor-pointer border ${
-                      statusFilter === 'all'
-                        ? 'bg-slate-800 text-white border-slate-600 shadow-sm'
-                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
-                    }`}
-                  >
-                    Todos ({totalPaidCount + totalPendingCount})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStatusFilter('pendiente')}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-black transition-all cursor-pointer border ${
-                      statusFilter === 'pendiente'
-                        ? 'bg-red-600 text-white border-red-500 shadow-sm'
-                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
-                    }`}
-                  >
-                    Pendientes ({totalPendingCount})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStatusFilter('pagado')}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-black transition-all cursor-pointer border ${
-                      statusFilter === 'pagado'
-                        ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-sm'
-                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
-                    }`}
-                  >
-                    Pagados ({totalPaidCount})
-                  </button>
-                </div>
-              </div>
-
               {/* Filtro por Categoría */}
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -979,10 +805,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({ onOpenCategories }
               <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
                 <button
                   type="button"
-                  onClick={() => {
-                    setCategoryFilter('all');
-                    setStatusFilter('all');
-                  }}
+                  onClick={() => setCategoryFilter('all')}
                   className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-300 cursor-pointer border border-slate-700"
                 >
                   Restablecer

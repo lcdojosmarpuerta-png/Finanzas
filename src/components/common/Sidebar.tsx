@@ -35,12 +35,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCategories }) => {
     activeColor?: string;
   }[] = [
     {
-      id: 'inicio',
-      label: 'Inicio (Dashboard)',
-      icon: LayoutDashboard,
-      activeColor: 'text-[#FFD700]',
-    },
-    {
       id: 'ingresos',
       label: 'Ingresos',
       icon: TrendingUp,

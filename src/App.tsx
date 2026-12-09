@@ -15,7 +15,6 @@ import { ArrowLeft } from 'lucide-react';
 
 // Modules
 import { WelcomePortal } from './components/welcome/WelcomePortal.tsx';
-import { DashboardModule } from './components/dashboard/DashboardModule.tsx';
 import { IncomeModule } from './components/income/IncomeModule.tsx';
 import { ExpenseModule } from './components/expense/ExpenseModule.tsx';
 import { DebtsModule } from './components/debts/DebtsModule.tsx';
@@ -48,38 +47,37 @@ const AppContent: React.FC = () => {
       case 'calendario':
         return 'Calendario';
       default:
-        return 'Inicio (Dashboard General)';
+        return 'Módulo de Ingresos';
     }
   };
 
   const renderActiveModule = () => {
     switch (activeModule) {
-      case 'inicio':
+      case 'ingresos':
         return (
-          <DashboardModule
+          <IncomeModule
+            onOpenCategories={() => setCategoryModalOpen(true)}
             onOpenProfile={() => setProfileModalOpen(true)}
-            onOpenResetModal={() => setResetModalOpen(true)}
-            onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
-            onOpenReport={() => setReportModalOpen(true)}
           />
         );
-      case 'ingresos':
-        return <IncomeModule onOpenCategories={() => setCategoryModalOpen(true)} />;
       case 'egresos':
-        return <ExpenseModule onOpenCategories={() => setCategoryModalOpen(true)} />;
+        return (
+          <ExpenseModule
+            onOpenCategories={() => setCategoryModalOpen(true)}
+            onOpenProfile={() => setProfileModalOpen(true)}
+          />
+        );
       case 'deudas':
-        return <DebtsModule />;
+        return <DebtsModule onOpenProfile={() => setProfileModalOpen(true)} />;
       case 'cobrar':
         return <ReceivablesModule />;
       case 'calendario':
         return <CalendarModule />;
       default:
         return (
-          <DashboardModule
+          <IncomeModule
+            onOpenCategories={() => setCategoryModalOpen(true)}
             onOpenProfile={() => setProfileModalOpen(true)}
-            onOpenResetModal={() => setResetModalOpen(true)}
-            onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
-            onOpenReport={() => setReportModalOpen(true)}
           />
         );
     }
@@ -90,12 +88,14 @@ const AppContent: React.FC = () => {
     return <WelcomePortal onEnterApp={() => setHasEnteredApp(true)} />;
   }
 
+  const activeDebtsCount = data.debts.filter((d) => d.status === 'activa').length;
+
   return (
-    <div className="neomorphic-fintech-theme min-h-screen bg-[#19202D] text-slate-100 flex flex-col selection:bg-[#00F0D1] selection:text-[#19202D] font-sans">
-      {/* Header corporativo con logo */}
+    <div className="min-h-screen bg-[#13171F] text-slate-100 flex flex-col selection:bg-teal-300 selection:text-[#13171F] font-sans">
+      {/* Header corporativo minimalista */}
       <Header
         onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
-        onGoToInicio={() => setActiveModule('inicio')}
+        onGoToInicio={() => setActiveModule('ingresos')}
         onReturnToPortal={() => setHasEnteredApp(false)}
       />
 
@@ -104,25 +104,23 @@ const AppContent: React.FC = () => {
 
       {/* Main Content Layout */}
       <div className="flex-1 flex flex-col w-full">
-        <main className="flex-1 p-2.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-28 sm:pb-32">
-          {/* Submodule Header with Return to Inicio button (oculto en inicio, ingresos, egresos y control de deudas) */}
-          {activeModule !== 'inicio' &&
-            activeModule !== 'ingresos' &&
+        <main className="flex-1 p-3 sm:p-6 max-w-5xl w-full mx-auto pb-28 sm:pb-32">
+          {/* Submodule Header minimalista (oculto en ingresos, egresos y control de deudas) */}
+          {activeModule !== 'ingresos' &&
             activeModule !== 'egresos' &&
             activeModule !== 'deudas' && (
-              <div className="mb-4 sm:mb-6 flex items-center justify-between gap-2 sm:gap-3 neo-surface rounded-3xl p-3 sm:p-4 sm:px-6">
-                <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <div className="mb-4 sm:mb-6 flex items-center justify-between gap-3 neo-surface rounded-2xl px-4 py-2.5">
+                <div className="flex items-center gap-3 min-w-0">
                   <button
-                    onClick={() => setActiveModule('inicio')}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl neo-circle text-white text-xs font-bold transition-all cursor-pointer active:scale-95 shrink-0"
-                    title="Regresar a la pantalla de Inicio"
+                    onClick={() => setActiveModule('ingresos')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl neo-circle text-slate-200 hover:text-white text-xs font-medium transition-all cursor-pointer shrink-0"
+                    title="Regresar a Ingresos"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#00F0D1]" />
-                    <span className="hidden xs:inline">Volver a Inicio</span>
-                    <span className="xs:hidden">Inicio</span>
+                    <ArrowLeft className="w-3.5 h-3.5 text-teal-300" />
+                    <span>Volver</span>
                   </button>
-                  <div className="h-5 w-px bg-slate-700/60 hidden sm:block" />
-                  <span className="text-xs sm:text-base font-extrabold text-white tracking-tight truncate">
+                  <div className="h-4 w-px bg-white/10 hidden sm:block" />
+                  <span className="text-xs sm:text-sm font-semibold text-slate-100 tracking-tight truncate">
                     {getModuleTitle()}
                   </span>
                 </div>
@@ -133,12 +131,11 @@ const AppContent: React.FC = () => {
         </main>
       </div>
 
-      {/* Barra de Navegación Inferior Flotante */}
+      {/* Barra de Navegación Inferior Flotante (Ingresos, Botón Central Deudas, Egresos) */}
       <MobileBottomNav
         activeModule={activeModule}
         onChangeModule={setActiveModule}
-        onOpenMenu={() => setMenuCompletoOpen(true)}
-        pendingCount={data.expenses.filter((e) => e.status === 'pendiente').length}
+        activeDebtsCount={activeDebtsCount}
       />
 
       {/* Shared Modals */}
