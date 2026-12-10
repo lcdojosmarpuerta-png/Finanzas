@@ -91,7 +91,7 @@ const AppContent: React.FC = () => {
   const activeDebtsCount = data.debts.filter((d) => d.status === 'activa').length;
 
   return (
-    <div className="min-h-screen bg-[#EDF2FA] text-[#2F2E2E] flex flex-col selection:bg-[#7B5BF2] selection:text-white font-sans">
+    <div className="min-h-screen bg-[#EDF2FA] text-[#2F2E2E] flex flex-col selection:bg-[#0066FF] selection:text-white font-sans">
       {/* Header corporativo con color Menu (#09184D) */}
       <Header
         onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
@@ -113,7 +113,7 @@ const AppContent: React.FC = () => {
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     onClick={() => setActiveModule('ingresos')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
                     title="Regresar a Ingresos"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />

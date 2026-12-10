@@ -27,7 +27,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             onClick={() => onChangeModule('ingresos')}
             className={`relative flex flex-col items-center justify-center py-2 rounded-xl transition-all cursor-pointer group ${
               activeModule === 'ingresos'
-                ? 'bg-[#7B5BF2] text-white font-semibold shadow-sm'
+                ? 'bg-[#0066FF] text-white font-semibold shadow-sm'
                 : 'text-[#EDF2FA]/75 hover:text-white hover:bg-white/10'
             }`}
             title="Módulo de Ingresos"
@@ -36,15 +36,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <span className="text-[11px] tracking-tight">Ingresos</span>
           </button>
 
-          {/* 2. Botón Flotante Central: Módulo Deudas (#7B5BF2) */}
+          {/* 2. Botón Flotante Central: Módulo Deudas (#0066FF) */}
           <div className="relative flex flex-col items-center justify-center">
             <button
               type="button"
               onClick={() => onChangeModule('deudas')}
               className={`relative -mt-5 w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg active:scale-95 ring-4 ring-[#EDF2FA] ${
                 activeModule === 'deudas'
-                  ? 'bg-[#7B5BF2] text-white'
-                  : 'bg-[#7B5BF2] hover:bg-[#6846E8] text-white'
+                  ? 'bg-[#0066FF] text-white'
+                  : 'bg-[#0066FF] hover:bg-[#0052CC] text-white'
               }`}
               title="Ir a Control de Deudas"
               aria-label="Ir a Control de Deudas"
@@ -73,7 +73,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             onClick={() => onChangeModule('egresos')}
             className={`relative flex flex-col items-center justify-center py-2 rounded-xl transition-all cursor-pointer group ${
               activeModule === 'egresos'
-                ? 'bg-[#7B5BF2] text-white font-semibold shadow-sm'
+                ? 'bg-[#0066FF] text-white font-semibold shadow-sm'
                 : 'text-[#EDF2FA]/75 hover:text-white hover:bg-white/10'
             }`}
             title="Módulo de Egresos"

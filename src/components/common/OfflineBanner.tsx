@@ -42,7 +42,7 @@ export const OfflineBanner: React.FC = () => {
             onClick={() => setOfflineBannerDismissed(false)}
             className="flex items-center gap-2 font-medium hover:text-white transition-colors cursor-pointer text-left"
           >
-            <WifiOff className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
+            <WifiOff className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
             <span>
               Modo Offline · {storageStats.totalRecords} registros locales
             </span>
@@ -51,7 +51,7 @@ export const OfflineBanner: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsOfflineStatusModalOpen(true)}
-              className="text-[11px] text-[#7B5BF2] font-semibold hover:underline cursor-pointer"
+              className="text-[11px] text-[#0066FF] font-semibold hover:underline cursor-pointer"
             >
               Ver Estado
             </button>
@@ -75,7 +75,7 @@ export const OfflineBanner: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#7B5BF2] text-white flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0">
             <WifiOff className="w-4 h-4" />
           </div>
 
@@ -84,7 +84,7 @@ export const OfflineBanner: React.FC = () => {
               <span className="font-semibold text-white">Modo Sin Conexión</span>
               <span className="text-white/40">·</span>
               <span className="font-mono text-[#EDF2FA]/80 flex items-center gap-1">
-                <HardDrive className="w-3 h-3 text-[#7B5BF2]" />
+                <HardDrive className="w-3 h-3 text-[#0066FF]" />
                 {storageStats.totalRecords} registros locales
               </span>
               <span className="text-white/40">·</span>
@@ -104,13 +104,13 @@ export const OfflineBanner: React.FC = () => {
             disabled={isChecking}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-all cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin text-[#7B5BF2]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin text-[#0066FF]' : ''}`} />
             <span>{isChecking ? 'Comprobando...' : 'Reintentar'}</span>
           </button>
 
           <button
             onClick={() => setIsOfflineStatusModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold transition-all cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-all cursor-pointer"
           >
             Almacenamiento
           </button>

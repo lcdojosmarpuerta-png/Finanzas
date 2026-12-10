@@ -63,7 +63,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
   };
 
   return (
-    <div className="min-h-screen w-full relative flex flex-col justify-between overflow-x-hidden bg-[#EDF2FA] text-[#2F2E2E] selection:bg-[#7B5BF2] selection:text-white">
+    <div className="min-h-screen w-full relative flex flex-col justify-between overflow-x-hidden bg-[#EDF2FA] text-[#2F2E2E] selection:bg-[#0066FF] selection:text-white">
       {/* Fondo dinámico con imágenes adjuntadas y velo suave en tono #09184D */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         {BACKGROUND_IMAGES.map((imgSrc, index) => (
@@ -90,7 +90,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
               {/* Bloque 1 */}
               <div className="flex items-center gap-5 shrink-0">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                   <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                   <span className="text-white/40">·</span>
                   <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
@@ -100,7 +100,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
 
                 <div className="flex items-center gap-1.5">
                   <span className="text-[#EDF2FA]/80">Tasa BCV:</span>
-                  <span className="font-mono font-bold text-white bg-[#7B5BF2] px-2 py-0.5 rounded-md tabular-nums">
+                  <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
                     Bs. {bcvRate.toFixed(2)} / USD
                   </span>
                 </div>
@@ -117,7 +117,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
               {/* Bloque 2 */}
               <div className="flex items-center gap-5 shrink-0" aria-hidden="true">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                   <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                   <span className="text-white/40">·</span>
                   <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
@@ -127,7 +127,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
 
                 <div className="flex items-center gap-1.5">
                   <span className="text-[#EDF2FA]/80">Tasa BCV:</span>
-                  <span className="font-mono font-bold text-white bg-[#7B5BF2] px-2 py-0.5 rounded-md tabular-nums">
+                  <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
                     Bs. {bcvRate.toFixed(2)} / USD
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
             <button
               type="button"
               onClick={handleManualRateRefresh}
-              className="w-7 h-7 rounded-lg bg-[#7B5BF2] hover:bg-[#6846E8] flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="w-7 h-7 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] flex items-center justify-center text-white cursor-pointer transition-colors"
               title="Actualizar tasa BCV"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingRate ? 'animate-spin' : ''}`} />
@@ -153,7 +153,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
             <button
               type="button"
               onClick={() => setIsCintilloPaused(!isCintilloPaused)}
-              className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#7B5BF2] flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#0066FF] flex items-center justify-center text-white cursor-pointer transition-colors"
               title={isCintilloPaused ? 'Reanudar' : 'Pausar'}
             >
               {isCintilloPaused ? (
@@ -166,12 +166,12 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
         </div>
       </header>
 
-      {/* 2. BOTÓN DE INGRESO CON COLOR BUTTONS (#7B5BF2) */}
+      {/* 2. BOTÓN DE INGRESO CON COLOR BUTTONS (#0066FF) */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8">
         <button
           type="button"
           onClick={onEnterApp}
-          className="group relative inline-flex items-center gap-4 px-6 sm:px-8 py-4 rounded-2xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white transition-all duration-200 active:scale-[0.99] cursor-pointer shadow-[0_12px_32px_rgba(123,91,242,0.4)]"
+          className="group relative inline-flex items-center gap-4 px-6 sm:px-8 py-4 rounded-2xl bg-[#0066FF] hover:bg-[#0052CC] text-white transition-all duration-200 active:scale-[0.99] cursor-pointer shadow-[0_12px_32px_rgba(0,102,255,0.4)]"
         >
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-white/25 bg-[#09184D] p-0.5 shrink-0">
             <img
@@ -205,7 +205,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
               onClick={() => setCurrentBgIndex(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                 currentBgIndex === idx
-                  ? 'w-6 bg-[#7B5BF2]'
+                  ? 'w-6 bg-[#0066FF]'
                   : 'w-1.5 bg-white/40 hover:bg-white/70'
               }`}
               aria-label={`Ver fondo ${idx + 1}`}
@@ -232,9 +232,9 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
           <div className="flex items-center gap-3 shrink-0 font-mono">
             <a
               href="tel:04245104245"
-              className="inline-flex items-center gap-1 text-white hover:text-[#7B5BF2] transition-colors"
+              className="inline-flex items-center gap-1 text-white hover:text-[#0066FF] transition-colors"
             >
-              <Phone className="w-3 h-3 text-[#7B5BF2]" />
+              <Phone className="w-3 h-3 text-[#0066FF]" />
               <span>0424-5104245</span>
             </a>
             <span className="text-white/40">·</span>

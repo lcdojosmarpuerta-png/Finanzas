@@ -46,7 +46,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
               isDestructive
                 ? 'bg-rose-500/10 text-rose-600 border border-rose-500/25'
-                : 'bg-[#7B5BF2]/12 text-[#7B5BF2] border border-[#7B5BF2]/25'
+                : 'bg-[#0066FF]/12 text-[#0066FF] border border-[#0066FF]/25'
             }`}
           >
             <AlertTriangle className="w-5 h-5" />
@@ -75,7 +75,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             className={`px-5 py-2 text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer ${
               isDestructive
                 ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                : 'bg-[#7B5BF2] hover:bg-[#6846E8] text-white'
+                : 'bg-[#0066FF] hover:bg-[#0052CC] text-white'
             }`}
           >
             {confirmText}

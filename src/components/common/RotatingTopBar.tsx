@@ -51,7 +51,7 @@ export const RotatingTopBar: React.FC = () => {
             {/* Bloque 1 */}
             <div className="flex items-center gap-5 shrink-0">
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                 <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                 <span className="text-white/40">·</span>
                 <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
@@ -61,7 +61,7 @@ export const RotatingTopBar: React.FC = () => {
 
               <div className="flex items-center gap-1.5">
                 <span className="text-[#EDF2FA]/80">Tasa Oficial BCV:</span>
-                <span className="font-mono font-bold text-white bg-[#7B5BF2] px-2 py-0.5 rounded-md tabular-nums">
+                <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
                   Bs. {bcvRate.toFixed(2)} / USD
                 </span>
               </div>
@@ -78,7 +78,7 @@ export const RotatingTopBar: React.FC = () => {
             {/* Bloque 2 (Duplicado para rotación continua) */}
             <div className="flex items-center gap-5 shrink-0" aria-hidden="true">
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                 <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                 <span className="text-white/40">·</span>
                 <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
@@ -88,7 +88,7 @@ export const RotatingTopBar: React.FC = () => {
 
               <div className="flex items-center gap-1.5">
                 <span className="text-[#EDF2FA]/80">Tasa Oficial BCV:</span>
-                <span className="font-mono font-bold text-white bg-[#7B5BF2] px-2 py-0.5 rounded-md tabular-nums">
+                <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
                   Bs. {bcvRate.toFixed(2)} / USD
                 </span>
               </div>
@@ -102,12 +102,12 @@ export const RotatingTopBar: React.FC = () => {
           </div>
         </div>
 
-        {/* Controles minimalistas del cintillo (#7B5BF2) */}
+        {/* Controles minimalistas del cintillo (#0066FF) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={handleRefreshRate}
-            className="w-6 h-6 rounded-md bg-[#7B5BF2] hover:bg-[#6846E8] flex items-center justify-center text-white cursor-pointer transition-colors"
+            className="w-6 h-6 rounded-md bg-[#0066FF] hover:bg-[#0052CC] flex items-center justify-center text-white cursor-pointer transition-colors"
             title="Actualizar tasa BCV"
             aria-label="Actualizar tasa BCV"
           >
@@ -116,7 +116,7 @@ export const RotatingTopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPaused(!isPaused)}
-            className="w-6 h-6 rounded-md bg-white/10 hover:bg-[#7B5BF2] flex items-center justify-center text-white cursor-pointer transition-colors"
+            className="w-6 h-6 rounded-md bg-white/10 hover:bg-[#0066FF] flex items-center justify-center text-white cursor-pointer transition-colors"
             title={isPaused ? 'Reanudar cintillo' : 'Pausar cintillo'}
             aria-label={isPaused ? 'Reanudar cintillo' : 'Pausar cintillo'}
           >

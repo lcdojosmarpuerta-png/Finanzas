@@ -22,7 +22,7 @@ export const AppInfoModal: React.FC<AppInfoModalProps> = ({ isOpen, onClose }) =
         {/* Header con color Menu #09184D */}
         <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#7B5BF2] text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#0066FF] text-white flex items-center justify-center">
               <Info className="w-4 h-4" />
             </div>
             <div>
@@ -60,7 +60,7 @@ export const AppInfoModal: React.FC<AppInfoModalProps> = ({ isOpen, onClose }) =
             <h3 className="text-base font-bold text-[#2F2E2E] tracking-tight">
               Finanzas S&amp;S
             </h3>
-            <p className="text-xs text-[#7B5BF2] font-medium italic">
+            <p className="text-xs text-[#0066FF] font-medium italic">
               &ldquo;Ideas que conectan tu negocio al mundo.&rdquo;
             </p>
             <p className="text-[11px] text-[#808085]">
@@ -72,7 +72,7 @@ export const AppInfoModal: React.FC<AppInfoModalProps> = ({ isOpen, onClose }) =
           <div className="neo-inset rounded-xl p-4 space-y-3 mb-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#2F2E2E] flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                <Phone className="w-3.5 h-3.5 text-[#0066FF]" />
                 Contacto Directo
               </span>
               <span className="text-xs font-mono font-bold text-[#2F2E2E]">0424-5104245</span>
@@ -81,16 +81,16 @@ export const AppInfoModal: React.FC<AppInfoModalProps> = ({ isOpen, onClose }) =
             <div className="grid grid-cols-2 gap-2 pt-1">
               <a
                 href="tel:04245104245"
-                className="bg-white border border-[#09184D]/10 flex items-center justify-center gap-1.5 py-2 px-3 text-[#2F2E2E] hover:border-[#7B5BF2]/40 rounded-xl text-xs font-semibold transition-colors"
+                className="bg-white border border-[#09184D]/10 flex items-center justify-center gap-1.5 py-2 px-3 text-[#2F2E2E] hover:border-[#0066FF]/40 rounded-xl text-xs font-semibold transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                <Phone className="w-3.5 h-3.5 text-[#0066FF]" />
                 <span>Llamar</span>
               </a>
               <a
                 href="https://wa.me/584245104245"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2 px-3 bg-[#7B5BF2] hover:bg-[#6846E8] text-white rounded-xl text-xs font-semibold transition-all shadow-xs"
+                className="flex items-center justify-center gap-1.5 py-2 px-3 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-xl text-xs font-semibold transition-all shadow-xs"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -101,10 +101,10 @@ export const AppInfoModal: React.FC<AppInfoModalProps> = ({ isOpen, onClose }) =
           {/* Versión y Certificación */}
           <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl neo-inset text-xs">
             <div className="flex items-center gap-2 text-[#2F2E2E] font-medium">
-              <ShieldCheck className="w-4 h-4 text-[#7B5BF2] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#0066FF] shrink-0" />
               <span>Control Financiero BCV</span>
             </div>
-            <span className="font-mono text-[11px] text-[#7B5BF2] font-bold">
+            <span className="font-mono text-[11px] text-[#0066FF] font-bold">
               v2.5.0
             </span>
           </div>

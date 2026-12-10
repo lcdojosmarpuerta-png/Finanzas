@@ -104,7 +104,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
       {/* Banner Minimalista: Total Deudas Acumuladas */}
       <div className="neo-surface rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#7B5BF2]/12 border border-[#7B5BF2]/25 text-[#7B5BF2] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#0066FF]/12 border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
             <Landmark className="w-5 h-5" />
           </div>
           <div>
@@ -127,7 +127,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
         <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-[#7B5BF2] hover:bg-[#6846E8] text-white font-semibold text-xs rounded-xl transition-all cursor-pointer active:scale-95 shadow-sm"
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs rounded-xl transition-all cursor-pointer active:scale-95 shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>{showForm ? 'Ocultar Formulario' : 'Nueva Deuda'}</span>
@@ -151,7 +151,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
         <div className="neo-surface rounded-2xl p-5 sm:p-6 animate-in fade-in duration-150">
           <div className="flex items-center justify-between pb-3 border-b border-[#09184D]/10">
             <h3 className="text-sm font-bold text-[#2F2E2E] flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#7B5BF2]" />
+              <Plus className="w-4 h-4 text-[#0066FF]" />
               Registrar Nueva Deuda
             </h3>
             <button
@@ -174,7 +174,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   value={creditor}
                   onChange={(e) => setCreditor(e.target.value)}
                   placeholder="Ej. Banco, Proveedor, Persona..."
-                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -188,7 +188,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ej. Compra de inventario, préstamo..."
-                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
             </div>
@@ -206,7 +206,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   value={totalAmountUSD}
                   onChange={(e) => setTotalAmountUSD(e.target.value)}
                   placeholder="0.00"
-                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -219,7 +219,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -231,7 +231,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#7B5BF2] hover:bg-[#6846E8] rounded-xl transition-colors cursor-pointer shadow-sm"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl transition-colors cursor-pointer shadow-sm"
               >
                 Guardar Deuda
               </button>
@@ -303,7 +303,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                         <span className="text-[#808085]">·</span>
                         <span
                           className={`text-xs font-semibold ${
-                            isPaid ? 'text-[#09184D]' : 'text-[#7B5BF2]'
+                            isPaid ? 'text-[#09184D]' : 'text-[#0066FF]'
                           }`}
                         >
                           {isPaid ? 'Liquidada' : 'Activa'}
@@ -317,7 +317,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                         {debt.dueDate && (
                           <>
                             <span>·</span>
-                            <span className="text-[#7B5BF2] font-semibold">Vence: {debt.dueDate}</span>
+                            <span className="text-[#0066FF] font-semibold">Vence: {debt.dueDate}</span>
                           </>
                         )}
                       </div>
@@ -350,7 +350,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                     <div className="w-full h-1.5 bg-[#EDF2FA] rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
-                          isPaid ? 'bg-[#09184D]' : 'bg-[#7B5BF2]'
+                          isPaid ? 'bg-[#09184D]' : 'bg-[#0066FF]'
                         }`}
                         style={{ width: `${percentPaid}%` }}
                       />
@@ -372,7 +372,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                             <span>
                               {p.date} · {p.note || 'Abono'}
                             </span>
-                            <span className="text-[#7B5BF2] font-bold">
+                            <span className="text-[#0066FF] font-bold">
                               +{formatUSD(p.amountUSD)}
                             </span>
                           </div>
@@ -396,7 +396,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                         <button
                           type="button"
                           onClick={() => setAbonoDebtId(debt.id)}
-                          className="neo-circle px-3 py-1.5 text-xs font-semibold text-[#7B5BF2] hover:bg-[#7B5BF2] hover:text-white rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
+                          className="neo-circle px-3 py-1.5 text-xs font-semibold text-[#0066FF] hover:bg-[#0066FF] hover:text-white rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <Coins className="w-3.5 h-3.5" />
                           <span>Abonar</span>
@@ -405,7 +405,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                         <button
                           type="button"
                           onClick={() => setPayFullDebtId(debt.id)}
-                          className="px-3.5 py-1.5 bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
+                          className="px-3.5 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Liquidar Total</span>
@@ -431,7 +431,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
           <div className="relative bg-white rounded-3xl w-full max-w-md z-10 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150">
             <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Coins className="w-4 h-4 text-[#7B5BF2]" />
+                <Coins className="w-4 h-4 text-[#0066FF]" />
                 Registrar Abono a Deuda
               </h3>
               <button
@@ -449,7 +449,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                 </p>
                 <p className="text-[#808085]">
                   Resta actual:{' '}
-                  <strong className="text-[#7B5BF2] font-mono">
+                  <strong className="text-[#0066FF] font-mono">
                     {formatUSD(abonoDebtRemaining)} USD
                   </strong>
                 </p>
@@ -469,7 +469,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                     value={abonoAmount}
                     onChange={(e) => setAbonoAmount(e.target.value)}
                     placeholder="0.00"
-                    className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                    className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-semibold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                   />
                 </div>
 
@@ -509,7 +509,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#7B5BF2] hover:bg-[#6846E8] rounded-xl cursor-pointer shadow-xs"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl cursor-pointer shadow-xs"
                   >
                     Registrar Abono
                   </button>

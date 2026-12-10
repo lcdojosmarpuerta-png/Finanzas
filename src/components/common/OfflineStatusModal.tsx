@@ -75,7 +75,7 @@ export const OfflineStatusModal: React.FC = () => {
         {/* Header con color Menu #09184D */}
         <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#7B5BF2] text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#0066FF] text-white flex items-center justify-center shrink-0">
               {effectiveIsOnline ? (
                 <Wifi className="w-5 h-5" />
               ) : (
@@ -104,7 +104,7 @@ export const OfflineStatusModal: React.FC = () => {
           <div className="p-4 rounded-2xl neo-inset flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#7B5BF2]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0066FF]" />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#2F2E2E]">
                   {effectiveIsOnline ? 'Conexión a Internet Activa' : 'Modo Sin Conexión (Offline)'}
                 </span>
@@ -119,7 +119,7 @@ export const OfflineStatusModal: React.FC = () => {
             <button
               onClick={handleTestConnection}
               disabled={isTesting}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold shrink-0 transition-colors disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold shrink-0 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isTesting ? 'animate-spin' : ''}`} />
               <span>{isTesting ? 'Probando...' : 'Probar'}</span>
@@ -136,12 +136,12 @@ export const OfflineStatusModal: React.FC = () => {
           <div className="neo-inset rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10">
               <div className="flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-[#7B5BF2]" />
+                <HardDrive className="w-4 h-4 text-[#0066FF]" />
                 <span className="text-xs font-bold text-[#2F2E2E] uppercase tracking-wider">
                   Persistencia LocalStorage
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-[#7B5BF2] font-bold flex items-center gap-1 bg-white px-2 py-0.5 rounded-lg">
+              <span className="text-[11px] font-mono text-[#0066FF] font-bold flex items-center gap-1 bg-white px-2 py-0.5 rounded-lg">
                 <CheckCircle2 className="w-3 h-3" />
                 {storageStats.isLocalStorageSupported ? '100% Operativo' : 'No disponible'}
               </span>
@@ -161,7 +161,7 @@ export const OfflineStatusModal: React.FC = () => {
                 <span className="text-[10px] text-[#808085] uppercase font-semibold block">
                   Memoria Usada
                 </span>
-                <span className="text-base font-bold text-[#7B5BF2] font-mono">
+                <span className="text-base font-bold text-[#0066FF] font-mono">
                   ~{storageStats.storageSizeKB} KB
                 </span>
               </div>
@@ -170,7 +170,7 @@ export const OfflineStatusModal: React.FC = () => {
                 <span className="text-[10px] text-[#808085] uppercase font-semibold block">
                   Tasa en Caché
                 </span>
-                <span className="text-base font-bold text-[#7B5BF2] font-mono">
+                <span className="text-base font-bold text-[#0066FF] font-mono">
                   Bs. {bcvRate.toFixed(2)}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export const OfflineStatusModal: React.FC = () => {
             <div className="mt-2 pt-2 border-t border-[#09184D]/10 space-y-1.5 text-xs text-[#2F2E2E]">
               <div className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-white">
                 <span className="flex items-center gap-1.5">
-                  <TrendingUp className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                  <TrendingUp className="w-3.5 h-3.5 text-[#0066FF]" />
                   Ingresos registrados
                 </span>
                 <span className="font-mono font-bold text-[#2F2E2E]">{storageStats.incomesCount}</span>
@@ -204,7 +204,7 @@ export const OfflineStatusModal: React.FC = () => {
 
               <div className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-white">
                 <span className="flex items-center gap-1.5">
-                  <Landmark className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                  <Landmark className="w-3.5 h-3.5 text-[#0066FF]" />
                   Deudas &amp; Compromisos
                 </span>
                 <span className="font-mono font-bold text-[#2F2E2E]">{storageStats.debtsCount}</span>
@@ -212,7 +212,7 @@ export const OfflineStatusModal: React.FC = () => {
 
               <div className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-white">
                 <span className="flex items-center gap-1.5">
-                  <HandCoins className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                  <HandCoins className="w-3.5 h-3.5 text-[#0066FF]" />
                   Cuentas por Cobrar
                 </span>
                 <span className="font-mono font-bold text-[#2F2E2E]">{storageStats.receivablesCount}</span>
@@ -220,7 +220,7 @@ export const OfflineStatusModal: React.FC = () => {
 
               <div className="flex items-center justify-between py-1.5 px-3 rounded-lg bg-white">
                 <span className="flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-[#7B5BF2]" />
+                  <Tag className="w-3.5 h-3.5 text-[#0066FF]" />
                   Categorías configuradas
                 </span>
                 <span className="font-mono font-bold text-[#2F2E2E]">{storageStats.categoriesCount}</span>
@@ -239,7 +239,7 @@ export const OfflineStatusModal: React.FC = () => {
                   setIsOfflineStatusModalOpen(false);
                   setIsBackupModalOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 <FileJson className="w-3.5 h-3.5" />
                 <span>Copia de Seguridad (JSON)</span>
@@ -249,7 +249,7 @@ export const OfflineStatusModal: React.FC = () => {
 
           <div className="p-3.5 rounded-2xl neo-inset text-[#808085] text-xs leading-relaxed space-y-1">
             <div className="flex items-center gap-1.5 text-[#2F2E2E] font-bold text-xs">
-              <ShieldCheck className="w-4 h-4 text-[#7B5BF2]" />
+              <ShieldCheck className="w-4 h-4 text-[#0066FF]" />
               <span>Garantía de Persistencia Local</span>
             </div>
             <p>
@@ -271,7 +271,7 @@ export const OfflineStatusModal: React.FC = () => {
               onClick={toggleSimulateOffline}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                 isSimulatingOffline
-                  ? 'bg-[#7B5BF2] text-white'
+                  ? 'bg-[#0066FF] text-white'
                   : 'bg-white text-[#2F2E2E] border border-[#09184D]/15'
               }`}
             >
@@ -294,7 +294,7 @@ export const OfflineStatusModal: React.FC = () => {
         <div className="px-5 py-3.5 border-t border-[#09184D]/10 flex items-center justify-end bg-white">
           <button
             onClick={() => setIsOfflineStatusModalOpen(false)}
-            className="px-5 py-2 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+            className="px-5 py-2 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
           >
             Entendido
           </button>

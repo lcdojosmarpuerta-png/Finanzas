@@ -36,7 +36,7 @@ const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-inc-1', name: 'Salario / Nómina', type: 'income', color: '#2ECC71' },
   { id: 'cat-inc-2', name: 'Ventas de Negocio', type: 'income', color: '#FFD700' },
   { id: 'cat-inc-3', name: 'Servicios Profesionales', type: 'income', color: '#3498DB' },
-  { id: 'cat-inc-4', name: 'Inversiones y Dividendos', type: 'income', color: '#9B59B6' },
+  { id: 'cat-inc-4', name: 'Inversiones y Dividendos', type: 'income', color: '#0066FF' },
   { id: 'cat-inc-5', name: 'Otros Ingresos', type: 'income', color: '#1ABC9C' },
   // Expense categories
   { id: 'cat-exp-1', name: 'Alimentación y Supermercado', type: 'expense', color: '#E67E22' },
@@ -45,7 +45,7 @@ const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-exp-4', name: 'Transporte y Combustible', type: 'expense', color: '#F39C12' },
   { id: 'cat-exp-5', name: 'Salud y Farmacia', type: 'expense', color: '#16A085' },
   { id: 'cat-exp-6', name: 'Educación y Capacitación', type: 'expense', color: '#2980B9' },
-  { id: 'cat-exp-7', name: 'Proveedores e Inventario', type: 'expense', color: '#8E44AD' },
+  { id: 'cat-exp-7', name: 'Proveedores e Inventario', type: 'expense', color: '#0052CC' },
   { id: 'cat-exp-8', name: 'Otros Gastos', type: 'expense', color: '#7F8C8D' },
 ];
 

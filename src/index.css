@@ -6,7 +6,7 @@
     -webkit-tap-highlight-color: transparent;
     color-scheme: light;
     --color-menu: #09184D;
-    --color-buttons: #7B5BF2;
+    --color-buttons: #0066FF;
     --color-title: #2F2E2E;
     --color-info: #808085;
     --color-background: #EDF2FA;
@@ -56,30 +56,30 @@
 .neo-circle {
   background: #EDF2FA;
   color: #2F2E2E;
-  border: 1px solid rgba(123, 91, 242, 0.18);
+  border: 1px solid rgba(0, 102, 255, 0.18);
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neo-circle:hover {
-  background: rgba(123, 91, 242, 0.12);
-  border-color: rgba(123, 91, 242, 0.35);
-  color: #7B5BF2;
+  background: rgba(0, 102, 255, 0.12);
+  border-color: rgba(0, 102, 255, 0.35);
+  color: #0066FF;
 }
 
 .neo-circle:active, .neo-circle.active {
   transform: scale(0.97);
-  background: rgba(123, 91, 242, 0.18);
+  background: rgba(0, 102, 255, 0.18);
 }
 
-/* Primary Button Utility (#7B5BF2) */
+/* Primary Button Utility (#0066FF) */
 .btn-primary-palette {
-  background-color: #7B5BF2;
+  background-color: #0066FF;
   color: #FFFFFF;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-primary-palette:hover {
-  background-color: #6846E8;
+  background-color: #0052CC;
 }
 
 /* Minimalist thin scrollbar */
@@ -93,7 +93,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7B5BF2;
+  background: #0066FF;
   border-radius: 9999px;
 }
 

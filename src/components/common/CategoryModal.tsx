@@ -8,12 +8,12 @@ interface CategoryModalProps {
 }
 
 const PRESET_COLORS = [
-  '#7B5BF2',
+  '#0066FF',
   '#09184D',
   '#10B981',
   '#F59E0B',
   '#EF4444',
-  '#A855F7',
+  '#00A3FF',
   '#EC4899',
   '#808085',
 ];
@@ -22,7 +22,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
   const { data, addCategory, deleteCategory } = useFinance();
   const [activeTab, setActiveTab] = useState<'income' | 'expense'>('income');
   const [name, setName] = useState('');
-  const [color, setColor] = useState('#7B5BF2');
+  const [color, setColor] = useState('#0066FF');
   const [imageUrl, setImageUrl] = useState('');
 
   if (!isOpen) return null;
@@ -56,7 +56,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
         <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              <Tag className="w-4 h-4 text-[#7B5BF2]" />
+              <Tag className="w-4 h-4 text-[#0066FF]" />
               Administrar Categorías
             </h3>
             <p className="text-xs text-[#EDF2FA]/75 mt-0.5">
@@ -78,11 +78,11 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
               type="button"
               onClick={() => {
                 setActiveTab('income');
-                setColor('#7B5BF2');
+                setColor('#0066FF');
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 activeTab === 'income'
-                  ? 'bg-[#7B5BF2] text-white shadow-sm'
+                  ? 'bg-[#0066FF] text-white shadow-sm'
                   : 'text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
@@ -96,7 +96,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 activeTab === 'expense'
-                  ? 'bg-[#7B5BF2] text-white shadow-sm'
+                  ? 'bg-[#0066FF] text-white shadow-sm'
                   : 'text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
@@ -113,11 +113,11 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={`Nueva categoría de ${activeTab === 'income' ? 'ingreso' : 'egreso'}...`}
-                className="flex-1 bg-white border border-[#09184D]/12 rounded-xl px-3 py-1.5 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                className="flex-1 bg-white border border-[#09184D]/12 rounded-xl px-3 py-1.5 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
               />
               <button
                 type="submit"
-                className="flex items-center gap-1 px-4 py-1.5 bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-4 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar</span>
@@ -197,7 +197,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ isOpen, onClose })
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 text-xs font-bold bg-[#7B5BF2] hover:bg-[#6846E8] text-white rounded-xl cursor-pointer shadow-xs"
+              className="px-5 py-2 text-xs font-bold bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-xl cursor-pointer shadow-xs"
             >
               Listo
             </button>

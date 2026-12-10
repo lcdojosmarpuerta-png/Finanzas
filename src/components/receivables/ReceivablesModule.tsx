@@ -122,7 +122,7 @@ export const ReceivablesModule: React.FC = () => {
       {/* Top KPI Card */}
       <div className="neo-surface rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#7B5BF2]/12 text-[#7B5BF2] flex items-center justify-center shrink-0 border border-[#7B5BF2]/25">
+          <div className="w-12 h-12 rounded-2xl bg-[#0066FF]/12 text-[#0066FF] flex items-center justify-center shrink-0 border border-[#0066FF]/25">
             <HandCoins className="w-6 h-6" />
           </div>
           <div>
@@ -145,7 +145,7 @@ export const ReceivablesModule: React.FC = () => {
         <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#7B5BF2] hover:bg-[#6846E8] text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-2 px-4 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span>{showForm ? 'Ocultar Formulario' : 'Cuenta por Cobrar'}</span>
@@ -167,7 +167,7 @@ export const ReceivablesModule: React.FC = () => {
         <div className="neo-surface rounded-2xl p-6 animate-in fade-in duration-200">
           <div className="flex items-center justify-between pb-3 border-b border-[#09184D]/10">
             <h3 className="text-sm sm:text-base font-bold text-[#2F2E2E] tracking-tight flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#7B5BF2]" />
+              <Plus className="w-4 h-4 text-[#0066FF]" />
               Registrar Cuenta por Cobrar
             </h3>
             <button
@@ -190,7 +190,7 @@ export const ReceivablesModule: React.FC = () => {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ej. Empresa ABC, Carlos Méndez..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -204,7 +204,7 @@ export const ReceivablesModule: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ej. Diseño de catálogo, venta de mercancía..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export const ReceivablesModule: React.FC = () => {
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Ej. +58 412 1234567"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -235,7 +235,7 @@ export const ReceivablesModule: React.FC = () => {
                   value={amountUSD}
                   onChange={(e) => setAmountUSD(e.target.value)}
                   placeholder="0.00"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono font-bold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono font-bold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
 
@@ -248,7 +248,7 @@ export const ReceivablesModule: React.FC = () => {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
+                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#0066FF]"
                 />
               </div>
             </div>
@@ -263,7 +263,7 @@ export const ReceivablesModule: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#7B5BF2] hover:bg-[#6846E8] rounded-xl shadow-sm cursor-pointer"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm cursor-pointer"
               >
                 Guardar Cuenta por Cobrar
               </button>
@@ -344,7 +344,7 @@ export const ReceivablesModule: React.FC = () => {
                       </button>
                       <button
                         type="submit"
-                        className="px-4 py-1.5 bg-[#7B5BF2] text-white text-xs font-bold rounded-xl cursor-pointer"
+                        className="px-4 py-1.5 bg-[#0066FF] text-white text-xs font-bold rounded-xl cursor-pointer"
                       >
                         Guardar
                       </button>
@@ -359,7 +359,7 @@ export const ReceivablesModule: React.FC = () => {
                   className={`p-4 rounded-2xl border transition-all ${
                     isPaid
                       ? 'bg-[#EDF2FA]/70 opacity-75 border-[#09184D]/10'
-                      : 'bg-white border-[#09184D]/10 hover:border-[#7B5BF2]/40'
+                      : 'bg-white border-[#09184D]/10 hover:border-[#0066FF]/40'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -372,7 +372,7 @@ export const ReceivablesModule: React.FC = () => {
                           className={`text-[10px] px-2 py-0.5 rounded-lg font-bold ${
                             isPaid
                               ? 'bg-[#09184D]/10 text-[#09184D]'
-                              : 'bg-[#7B5BF2]/12 text-[#7B5BF2]'
+                              : 'bg-[#0066FF]/12 text-[#0066FF]'
                           }`}
                         >
                           {isPaid ? 'Cobrado / Liquidado' : 'Pendiente de Cobro'}
@@ -388,7 +388,7 @@ export const ReceivablesModule: React.FC = () => {
                         {item.dueDate && (
                           <>
                             <span>·</span>
-                            <span className="text-[#7B5BF2] font-semibold">Vence: {item.dueDate}</span>
+                            <span className="text-[#0066FF] font-semibold">Vence: {item.dueDate}</span>
                           </>
                         )}
                         {item.clientPhone && (
@@ -420,7 +420,7 @@ export const ReceivablesModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleShareWhatsApp(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>Recordar por WhatsApp</span>

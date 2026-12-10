@@ -142,7 +142,7 @@ export const BackupModal: React.FC = () => {
         {/* Header Menu #09184D */}
         <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#7B5BF2] text-white font-bold flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#0066FF] text-white font-bold flex items-center justify-center shrink-0">
               <FileJson className="w-5 h-5" />
             </div>
             <div>
@@ -173,7 +173,7 @@ export const BackupModal: React.FC = () => {
               }}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'export'
-                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  ? 'bg-[#0066FF] text-white shadow-xs'
                   : 'text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
@@ -188,7 +188,7 @@ export const BackupModal: React.FC = () => {
               }}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'import'
-                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  ? 'bg-[#0066FF] text-white shadow-xs'
                   : 'text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
@@ -204,10 +204,10 @@ export const BackupModal: React.FC = () => {
                 <div className="neo-inset rounded-2xl p-4 space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10">
                     <span className="text-xs font-bold text-[#2F2E2E] uppercase tracking-wider flex items-center gap-2">
-                      <HardDrive className="w-4 h-4 text-[#7B5BF2]" />
+                      <HardDrive className="w-4 h-4 text-[#0066FF]" />
                       Resumen de Datos Actuales a Respaldar
                     </span>
-                    <span className="text-[11px] font-mono text-[#7B5BF2] bg-[#7B5BF2]/12 px-2 py-0.5 rounded-lg font-bold">
+                    <span className="text-[11px] font-mono text-[#0066FF] bg-[#0066FF]/12 px-2 py-0.5 rounded-lg font-bold">
                       {storageStats.totalRecords} Registros
                     </span>
                   </div>
@@ -252,7 +252,7 @@ export const BackupModal: React.FC = () => {
 
                   <div className="flex items-center justify-between text-xs text-[#808085] pt-1 font-mono flex-wrap gap-2">
                     <span>Usuario: <strong className="text-[#2F2E2E]">{data.profile.name || 'Josmar Puerta'}</strong></span>
-                    <span>Tasa BCV: <strong className="text-[#7B5BF2]">Bs. {bcvRate.toFixed(2)}</strong></span>
+                    <span>Tasa BCV: <strong className="text-[#0066FF]">Bs. {bcvRate.toFixed(2)}</strong></span>
                     <span>Saldo Neto: <strong className="text-[#2F2E2E]">{formatUSD(netAvailableBalanceUSD)}</strong></span>
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export const BackupModal: React.FC = () => {
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <button
                     onClick={downloadBackupFile}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Descargar Archivo de Respaldo (.json)</span>
@@ -273,7 +273,7 @@ export const BackupModal: React.FC = () => {
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4 h-4 text-[#7B5BF2]" />
+                        <Check className="w-4 h-4 text-[#0066FF]" />
                         <span>¡JSON Copiado!</span>
                       </>
                     ) : (
@@ -287,7 +287,7 @@ export const BackupModal: React.FC = () => {
 
                 <div className="p-4 rounded-2xl neo-inset text-[#808085] text-xs leading-relaxed space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[#2F2E2E] font-bold">
-                    <ShieldCheck className="w-4 h-4 text-[#7B5BF2]" />
+                    <ShieldCheck className="w-4 h-4 text-[#0066FF]" />
                     <span>¿Por qué descargar una copia de seguridad?</span>
                   </div>
                   <p>
@@ -300,10 +300,10 @@ export const BackupModal: React.FC = () => {
             {activeTab === 'import' && (
               <div className="space-y-4 animate-in fade-in duration-200">
                 {restoreSuccessMsg && (
-                  <div className="p-4 rounded-2xl bg-[#7B5BF2]/10 border border-[#7B5BF2]/30 text-[#2F2E2E] flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#7B5BF2] shrink-0 mt-0.5" />
+                  <div className="p-4 rounded-2xl bg-[#0066FF]/10 border border-[#0066FF]/30 text-[#2F2E2E] flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
                     <div className="text-xs">
-                      <strong className="block text-[#7B5BF2] text-sm font-bold mb-0.5">
+                      <strong className="block text-[#0066FF] text-sm font-bold mb-0.5">
                         ¡Restauración Completada!
                       </strong>
                       {restoreSuccessMsg}
@@ -313,7 +313,7 @@ export const BackupModal: React.FC = () => {
 
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#09184D]/20 hover:border-[#7B5BF2] bg-[#EDF2FA] rounded-2xl p-6 text-center transition-all cursor-pointer group"
+                  className="border-2 border-dashed border-[#09184D]/20 hover:border-[#0066FF] bg-[#EDF2FA] rounded-2xl p-6 text-center transition-all cursor-pointer group"
                 >
                   <input
                     ref={fileInputRef}
@@ -323,7 +323,7 @@ export const BackupModal: React.FC = () => {
                     className="hidden"
                   />
 
-                  <div className="w-12 h-12 rounded-2xl bg-[#7B5BF2]/12 text-[#7B5BF2] flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0066FF]/12 text-[#0066FF] flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
                     <Upload className="w-6 h-6" />
                   </div>
 
@@ -352,14 +352,14 @@ export const BackupModal: React.FC = () => {
                     onChange={(e) => handleTextInputChange(e.target.value)}
                     placeholder='{"version": "1.0", "appName": "FinanzasBCV", "data": { ... }}'
                     rows={3}
-                    className="w-full neo-inset rounded-xl p-3 text-xs font-mono text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2] resize-none"
+                    className="w-full neo-inset rounded-xl p-3 text-xs font-mono text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF] resize-none"
                   />
                 </div>
 
                 {parseResult && parseResult.success && parseResult.preview && (
                   <div className="p-4 rounded-2xl neo-inset space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10">
-                      <span className="text-xs font-bold text-[#7B5BF2] flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#0066FF] flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4" />
                         Archivo Válido para Restaurar
                       </span>
@@ -395,7 +395,7 @@ export const BackupModal: React.FC = () => {
                         <label
                           className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
                             restoreMode === 'replace'
-                              ? 'bg-white border-[#7B5BF2] text-[#2F2E2E]'
+                              ? 'bg-white border-[#0066FF] text-[#2F2E2E]'
                               : 'bg-white/60 border-[#09184D]/10 text-[#808085]'
                           }`}
                         >
@@ -405,7 +405,7 @@ export const BackupModal: React.FC = () => {
                             value="replace"
                             checked={restoreMode === 'replace'}
                             onChange={() => setRestoreMode('replace')}
-                            className="mt-0.5 accent-[#7B5BF2]"
+                            className="mt-0.5 accent-[#0066FF]"
                           />
                           <div>
                             <strong className="text-xs block text-[#2F2E2E]">Reemplazar todo</strong>
@@ -418,7 +418,7 @@ export const BackupModal: React.FC = () => {
                         <label
                           className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
                             restoreMode === 'merge'
-                              ? 'bg-white border-[#7B5BF2] text-[#2F2E2E]'
+                              ? 'bg-white border-[#0066FF] text-[#2F2E2E]'
                               : 'bg-white/60 border-[#09184D]/10 text-[#808085]'
                           }`}
                         >
@@ -428,7 +428,7 @@ export const BackupModal: React.FC = () => {
                             value="merge"
                             checked={restoreMode === 'merge'}
                             onChange={() => setRestoreMode('merge')}
-                            className="mt-0.5 accent-[#7B5BF2]"
+                            className="mt-0.5 accent-[#0066FF]"
                           />
                           <div>
                             <strong className="text-xs block text-[#2F2E2E]">Fusionar con datos actuales</strong>
@@ -443,7 +443,7 @@ export const BackupModal: React.FC = () => {
                     <button
                       onClick={handleExecuteRestore}
                       disabled={isProcessing}
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 mt-2"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 mt-2"
                     >
                       <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
                       <span>{isProcessing ? 'Restaurando...' : 'Confirmar & Restaurar Respaldo Ahora'}</span>
@@ -467,7 +467,7 @@ export const BackupModal: React.FC = () => {
           {/* Footer */}
           <div className="mt-4 pt-3 border-t border-[#09184D]/10 flex items-center justify-between text-xs text-[#808085]">
             <span className="flex items-center gap-1.5 text-[11px]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#7B5BF2]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0066FF]" />
               Compatibilidad con LocalStorage &amp; Offline
             </span>
             <button
