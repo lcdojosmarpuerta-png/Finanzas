@@ -35,14 +35,14 @@ export const OfflineBanner: React.FC = () => {
     return (
       <aside
         aria-label="Aviso compacto de modo sin conexión"
-        className="w-full bg-[#1A202B] border-b border-white/[0.06] px-4 py-1.5 flex items-center justify-between text-xs text-slate-300"
+        className="w-full bg-[#09184D] border-b border-white/10 px-4 py-1.5 flex items-center justify-between text-xs text-[#EDF2FA]"
       >
         <div className="max-w-6xl mx-auto w-full flex items-center justify-between gap-3">
           <button
             onClick={() => setOfflineBannerDismissed(false)}
             className="flex items-center gap-2 font-medium hover:text-white transition-colors cursor-pointer text-left"
           >
-            <WifiOff className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <WifiOff className="w-3.5 h-3.5 text-[#7B5BF2] shrink-0" />
             <span>
               Modo Offline · {storageStats.totalRecords} registros locales
             </span>
@@ -51,13 +51,13 @@ export const OfflineBanner: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsOfflineStatusModalOpen(true)}
-              className="text-[11px] text-teal-300 hover:underline cursor-pointer"
+              className="text-[11px] text-[#7B5BF2] font-semibold hover:underline cursor-pointer"
             >
               Ver Estado
             </button>
             <button
               onClick={() => setOfflineBannerDismissed(false)}
-              className="p-1 rounded text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded text-[#EDF2FA]/70 hover:text-white transition-colors cursor-pointer"
               title="Expandir aviso"
             >
               <ChevronDown className="w-4 h-4" />
@@ -71,29 +71,29 @@ export const OfflineBanner: React.FC = () => {
   return (
     <aside
       aria-label="Aviso de modo sin conexión"
-      className="w-full bg-[#1A202B] border-b border-white/[0.06] px-4 sm:px-6 py-2.5 relative z-25"
+      className="w-full bg-[#09184D] border-b border-white/10 px-4 sm:px-6 py-2.5 relative z-25"
     >
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#7B5BF2] text-white flex items-center justify-center shrink-0">
             <WifiOff className="w-4 h-4" />
           </div>
 
           <div className="text-xs">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-semibold text-slate-100">Modo Sin Conexión</span>
-              <span className="text-slate-500">·</span>
-              <span className="font-mono text-slate-400 flex items-center gap-1">
-                <HardDrive className="w-3 h-3 text-teal-300" />
+              <span className="font-semibold text-white">Modo Sin Conexión</span>
+              <span className="text-white/40">·</span>
+              <span className="font-mono text-[#EDF2FA]/80 flex items-center gap-1">
+                <HardDrive className="w-3 h-3 text-[#7B5BF2]" />
                 {storageStats.totalRecords} registros locales
               </span>
-              <span className="text-slate-500">·</span>
-              <span className="font-mono text-slate-400">
+              <span className="text-white/40">·</span>
+              <span className="font-mono text-[#EDF2FA]/80">
                 BCV: Bs. {bcvRate.toFixed(2)}
               </span>
             </div>
             {feedback && (
-              <p className="text-[11px] text-amber-300 mt-0.5">{feedback}</p>
+              <p className="text-[11px] text-[#EDF2FA] mt-0.5">{feedback}</p>
             )}
           </div>
         </div>
@@ -102,22 +102,22 @@ export const OfflineBanner: React.FC = () => {
           <button
             onClick={handleCheckConnection}
             disabled={isChecking}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg neo-circle text-slate-200 hover:text-white text-xs font-medium transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-all cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin text-teal-300' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin text-[#7B5BF2]' : ''}`} />
             <span>{isChecking ? 'Comprobando...' : 'Reintentar'}</span>
           </button>
 
           <button
             onClick={() => setIsOfflineStatusModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-teal-300/15 hover:bg-teal-300/25 border border-teal-300/30 text-teal-200 text-xs font-medium transition-all cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold transition-all cursor-pointer"
           >
             Almacenamiento
           </button>
 
           <button
             onClick={() => setOfflineBannerDismissed(true)}
-            className="p-1.5 rounded-lg neo-circle text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             title="Minimizar aviso"
           >
             <ChevronUp className="w-4 h-4" />

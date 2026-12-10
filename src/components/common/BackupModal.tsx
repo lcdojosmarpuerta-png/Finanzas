@@ -9,13 +9,8 @@ import {
   Check,
   ShieldCheck,
   X,
-  FileText,
   HardDrive,
   RefreshCw,
-  Info,
-  Calendar,
-  Layers,
-  ArrowRight,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD } from '../../services/bcvService.ts';
@@ -38,7 +33,6 @@ export const BackupModal: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'export' | 'import'>('export');
   const [copied, setCopied] = useState(false);
 
-  // Import State
   const [rawJsonInput, setRawJsonInput] = useState('');
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const [parsedBackup, setParsedBackup] = useState<BackupFileStructure | null>(null);
@@ -139,25 +133,23 @@ export const BackupModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#09184D]/60 backdrop-blur-xs transition-opacity"
         onClick={() => setIsBackupModalOpen(false)}
       />
 
-      {/* Modal Dialog */}
-      <div className="relative neo-surface border border-slate-700/80 rounded-2xl sm:rounded-3xl w-full max-w-2xl p-5 sm:p-7 shadow-[10px_10px_35px_rgba(10,13,20,0.95),-8px_-8px_25px_rgba(45,57,80,0.35)] z-10 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200 overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+      <div className="relative bg-white border border-[#09184D]/15 rounded-3xl w-full max-w-2xl shadow-2xl z-10 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200 overflow-hidden">
+        {/* Header Menu #09184D */}
+        <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00F0D1] to-[#0099FF] text-[#19202D] font-bold flex items-center justify-center shadow-lg shadow-[#00F0D1]/20 shrink-0">
-              <FileJson className="w-6 h-6 stroke-[2.2]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#7B5BF2] text-white font-bold flex items-center justify-center shrink-0">
+              <FileJson className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                 Copia de Seguridad &amp; Restauración
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#EDF2FA]/75">
                 Exporta tus datos en formato JSON o restáuralos en cualquier dispositivo
               </p>
             </div>
@@ -165,345 +157,326 @@ export const BackupModal: React.FC = () => {
 
           <button
             onClick={() => setIsBackupModalOpen(false)}
-            className="neo-circle w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex items-center gap-2 mt-4 p-1 neo-inset rounded-2xl">
-          <button
-            onClick={() => {
-              setActiveTab('export');
-              setRestoreSuccessMsg(null);
-            }}
-            className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeTab === 'export'
-                ? 'bg-gradient-to-r from-[#00F0D1] to-[#0099FF] text-[#19202D] font-black shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Crear Copia de Seguridad</span>
-          </button>
+        <div className="p-5 sm:p-6 flex-1 overflow-y-auto flex flex-col">
+          {/* Tab Navigation */}
+          <div className="flex items-center gap-2 p-1 neo-inset rounded-2xl">
+            <button
+              onClick={() => {
+                setActiveTab('export');
+                setRestoreSuccessMsg(null);
+              }}
+              className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                activeTab === 'export'
+                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  : 'text-[#808085] hover:text-[#2F2E2E]'
+              }`}
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Crear Copia de Seguridad</span>
+            </button>
 
-          <button
-            onClick={() => {
-              setActiveTab('import');
-              setRestoreSuccessMsg(null);
-            }}
-            className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeTab === 'import'
-                ? 'bg-gradient-to-r from-[#00F0D1] to-[#0099FF] text-[#19202D] font-black shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Upload className="w-3.5 h-3.5" />
-            <span>Restaurar Copia (.json)</span>
-          </button>
-        </div>
+            <button
+              onClick={() => {
+                setActiveTab('import');
+                setRestoreSuccessMsg(null);
+              }}
+              className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                activeTab === 'import'
+                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  : 'text-[#808085] hover:text-[#2F2E2E]'
+              }`}
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>Restaurar Copia (.json)</span>
+            </button>
+          </div>
 
-        {/* Tab Content Container */}
-        <div className="mt-4 flex-1 overflow-y-auto space-y-4 pr-1">
-          {/* ========================================================
-              TAB 1: EXPORT BACKUP
-             ======================================================== */}
-          {activeTab === 'export' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              {/* Current Storage Summary Card */}
-              <div className="bg-[#1F1F1F] border border-neutral-800 rounded-2xl p-4.5 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-neutral-800/80">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <HardDrive className="w-4 h-4 text-[#FFD700]" />
-                    Resumen de Datos Actuales a Respaldar
-                  </span>
-                  <span className="text-[11px] font-mono text-[#FFD700] bg-yellow-500/10 border border-yellow-500/30 px-2 py-0.5 rounded font-semibold">
-                    {storageStats.totalRecords} Registros
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <div className="bg-[#141414] p-2.5 rounded-xl border border-neutral-800/90 text-center">
-                    <span className="text-[10px] text-neutral-400 uppercase font-semibold block">
-                      Ingresos
+          {/* Tab Content Container */}
+          <div className="mt-4 flex-1 overflow-y-auto space-y-4 pr-1">
+            {activeTab === 'export' && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                <div className="neo-inset rounded-2xl p-4 space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10">
+                    <span className="text-xs font-bold text-[#2F2E2E] uppercase tracking-wider flex items-center gap-2">
+                      <HardDrive className="w-4 h-4 text-[#7B5BF2]" />
+                      Resumen de Datos Actuales a Respaldar
                     </span>
-                    <span className="text-base font-extrabold text-[#2ECC71] font-mono">
-                      {storageStats.incomesCount}
+                    <span className="text-[11px] font-mono text-[#7B5BF2] bg-[#7B5BF2]/12 px-2 py-0.5 rounded-lg font-bold">
+                      {storageStats.totalRecords} Registros
                     </span>
                   </div>
 
-                  <div className="bg-[#141414] p-2.5 rounded-xl border border-neutral-800/90 text-center">
-                    <span className="text-[10px] text-neutral-400 uppercase font-semibold block">
-                      Egresos
-                    </span>
-                    <span className="text-base font-extrabold text-[#E74C3C] font-mono">
-                      {storageStats.expensesCount}
-                    </span>
-                  </div>
-
-                  <div className="bg-[#141414] p-2.5 rounded-xl border border-neutral-800/90 text-center">
-                    <span className="text-[10px] text-neutral-400 uppercase font-semibold block">
-                      Deudas / Acreed.
-                    </span>
-                    <span className="text-base font-extrabold text-amber-400 font-mono">
-                      {storageStats.debtsCount}
-                    </span>
-                  </div>
-
-                  <div className="bg-[#141414] p-2.5 rounded-xl border border-neutral-800/90 text-center">
-                    <span className="text-[10px] text-neutral-400 uppercase font-semibold block">
-                      Por Cobrar
-                    </span>
-                    <span className="text-base font-extrabold text-emerald-400 font-mono">
-                      {storageStats.receivablesCount}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-neutral-300 pt-1 font-mono">
-                  <span>Usuario: <strong className="text-white">{data.profile.name || 'Josmar Puerta'}</strong></span>
-                  <span>Tasa BCV: <strong className="text-[#FFD700]">Bs. {bcvRate.toFixed(2)}</strong></span>
-                  <span>Saldo Neto: <strong className="text-white">{formatUSD(netAvailableBalanceUSD)}</strong></span>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={downloadBackupFile}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#FFD700] to-[#E6B800] hover:from-yellow-400 hover:to-yellow-500 text-black text-xs sm:text-sm font-extrabold shadow-[0_4px_20px_rgba(255,215,0,0.25)] hover:shadow-[0_6px_25px_rgba(255,215,0,0.35)] transition-all cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Descargar Archivo de Respaldo (.json)</span>
-                </button>
-
-                <button
-                  onClick={handleCopyJSON}
-                  className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-100 text-xs font-bold border border-neutral-700 transition-colors cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-400">¡JSON Copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-neutral-300" />
-                      <span>Copiar al Portapapeles</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Guidance Box */}
-              <div className="p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 text-neutral-300 text-xs leading-relaxed space-y-2">
-                <div className="flex items-center gap-1.5 text-white font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#FFD700]" />
-                  <span>¿Por qué descargar una copia de seguridad?</span>
-                </div>
-                <p>
-                  El archivo `.json` generado contiene una copia íntegra de todos tus registros financieros y categorías personalizadas. Puedes guardarlo en tu Google Drive, enviártelo por correo o guardarlo en una memoria USB para restaurarlo en otro navegador, teléfono o computadora cuando lo desees.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* ========================================================
-              TAB 2: IMPORT / RESTORE BACKUP
-             ======================================================== */}
-          {activeTab === 'import' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              {/* Success Alert */}
-              {restoreSuccessMsg && (
-                <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/50 text-emerald-200 flex items-start gap-3 shadow-lg">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="block text-emerald-300 text-sm font-bold mb-0.5">
-                      ¡Restauración Completada!
-                    </strong>
-                    {restoreSuccessMsg}
-                  </div>
-                </div>
-              )}
-
-              {/* Upload Drop Zone / Selector */}
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-neutral-700 hover:border-[#FFD700] bg-[#141414] hover:bg-neutral-900/60 rounded-2xl p-6 text-center transition-all cursor-pointer group"
-              >
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".json,application/json"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-
-                <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-[#FFD700] flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Upload className="w-6 h-6 stroke-[2]" />
-                </div>
-
-                <h4 className="text-xs sm:text-sm font-bold text-white">
-                  {selectedFileName ? selectedFileName : 'Haz clic para seleccionar tu archivo de respaldo (.json)'}
-                </h4>
-                <p className="text-[11px] text-neutral-400 mt-1">
-                  Formatos compatibles: respaldos generados por FinanzasBCV (.json)
-                </p>
-              </div>
-
-              {/* Or paste directly */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-neutral-400 px-1">
-                  <span>O pega el contenido JSON aquí:</span>
-                  {rawJsonInput && (
-                    <button
-                      onClick={handleResetImport}
-                      className="text-[11px] text-[#E74C3C] hover:underline"
-                    >
-                      Limpiar campo
-                    </button>
-                  )}
-                </div>
-                <textarea
-                  value={rawJsonInput}
-                  onChange={(e) => handleTextInputChange(e.target.value)}
-                  placeholder='{"version": "1.0", "appName": "FinanzasBCV", "data": { ... }}'
-                  rows={3}
-                  className="w-full bg-[#121212] border border-neutral-800 rounded-xl p-3 text-xs font-mono text-neutral-200 placeholder-neutral-600 focus:outline-none focus:border-[#FFD700] resize-none"
-                />
-              </div>
-
-              {/* Validation Result / Preview Card */}
-              {parseResult && parseResult.success && parseResult.preview && (
-                <div className="p-4 rounded-2xl bg-[#1C1C1C] border border-emerald-500/40 space-y-3 shadow-lg">
-                  <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
-                    <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4" />
-                      Archivo Válido para Restaurar
-                    </span>
-                    <span className="text-[11px] font-mono text-neutral-400">
-                      {parseResult.recordsCount} registros encontrados
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                    <div className="bg-[#121212] p-2 rounded-xl border border-neutral-800">
-                      <span className="text-[10px] text-neutral-400 uppercase block">Ingresos</span>
-                      <strong className="text-white font-mono">{parseResult.preview.incomesCount}</strong>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div className="bg-white p-2.5 rounded-xl border border-[#09184D]/10 text-center">
+                      <span className="text-[10px] text-[#808085] uppercase font-semibold block">
+                        Ingresos
+                      </span>
+                      <span className="text-base font-bold text-[#2F2E2E] font-mono">
+                        {storageStats.incomesCount}
+                      </span>
                     </div>
-                    <div className="bg-[#121212] p-2 rounded-xl border border-neutral-800">
-                      <span className="text-[10px] text-neutral-400 uppercase block">Egresos</span>
-                      <strong className="text-white font-mono">{parseResult.preview.expensesCount}</strong>
+
+                    <div className="bg-white p-2.5 rounded-xl border border-[#09184D]/10 text-center">
+                      <span className="text-[10px] text-[#808085] uppercase font-semibold block">
+                        Egresos
+                      </span>
+                      <span className="text-base font-bold text-[#2F2E2E] font-mono">
+                        {storageStats.expensesCount}
+                      </span>
                     </div>
-                    <div className="bg-[#121212] p-2 rounded-xl border border-neutral-800">
-                      <span className="text-[10px] text-neutral-400 uppercase block">Deudas</span>
-                      <strong className="text-white font-mono">{parseResult.preview.debtsCount}</strong>
+
+                    <div className="bg-white p-2.5 rounded-xl border border-[#09184D]/10 text-center">
+                      <span className="text-[10px] text-[#808085] uppercase font-semibold block">
+                        Deudas
+                      </span>
+                      <span className="text-base font-bold text-[#2F2E2E] font-mono">
+                        {storageStats.debtsCount}
+                      </span>
                     </div>
-                    <div className="bg-[#121212] p-2 rounded-xl border border-neutral-800">
-                      <span className="text-[10px] text-neutral-400 uppercase block">Por Cobrar</span>
-                      <strong className="text-white font-mono">{parseResult.preview.receivablesCount}</strong>
+
+                    <div className="bg-white p-2.5 rounded-xl border border-[#09184D]/10 text-center">
+                      <span className="text-[10px] text-[#808085] uppercase font-semibold block">
+                        Por Cobrar
+                      </span>
+                      <span className="text-base font-bold text-[#2F2E2E] font-mono">
+                        {storageStats.receivablesCount}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-neutral-300 pt-1 font-mono">
-                    <span>Usuario: <strong>{parseResult.preview.profileName}</strong></span>
-                    <span>Tasa BCV: <strong>Bs. {parseResult.preview.bcvRate.toFixed(2)}</strong></span>
-                    <span>Saldo: <strong>{formatUSD(parseResult.preview.netBalanceUSD)}</strong></span>
+                  <div className="flex items-center justify-between text-xs text-[#808085] pt-1 font-mono flex-wrap gap-2">
+                    <span>Usuario: <strong className="text-[#2F2E2E]">{data.profile.name || 'Josmar Puerta'}</strong></span>
+                    <span>Tasa BCV: <strong className="text-[#7B5BF2]">Bs. {bcvRate.toFixed(2)}</strong></span>
+                    <span>Saldo Neto: <strong className="text-[#2F2E2E]">{formatUSD(netAvailableBalanceUSD)}</strong></span>
                   </div>
+                </div>
 
-                  {/* Mode Selector */}
-                  <div className="pt-2 border-t border-neutral-800/80 space-y-2">
-                    <span className="text-xs font-semibold text-white block">
-                      Selecciona el modo de restauración:
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <label
-                        className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
-                          restoreMode === 'replace'
-                            ? 'bg-yellow-500/10 border-[#FFD700] text-white'
-                            : 'bg-[#141414] border-neutral-800 text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="restoreMode"
-                          value="replace"
-                          checked={restoreMode === 'replace'}
-                          onChange={() => setRestoreMode('replace')}
-                          className="mt-0.5 text-[#FFD700] focus:ring-0"
-                        />
-                        <div>
-                          <strong className="text-xs block text-white">Reemplazar todo (Recomendado)</strong>
-                          <span className="text-[11px] text-neutral-400">
-                            Sustituye la base de datos actual con este respaldo.
-                          </span>
-                        </div>
-                      </label>
-
-                      <label
-                        className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
-                          restoreMode === 'merge'
-                            ? 'bg-yellow-500/10 border-[#FFD700] text-white'
-                            : 'bg-[#141414] border-neutral-800 text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="restoreMode"
-                          value="merge"
-                          checked={restoreMode === 'merge'}
-                          onChange={() => setRestoreMode('merge')}
-                          className="mt-0.5 text-[#FFD700] focus:ring-0"
-                        />
-                        <div>
-                          <strong className="text-xs block text-white">Fusionar con datos actuales</strong>
-                          <span className="text-[11px] text-neutral-400">
-                            Agrega los registros sin borrar lo que ya tienes.
-                          </span>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Action Button */}
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row gap-2.5">
                   <button
-                    onClick={handleExecuteRestore}
-                    disabled={isProcessing}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-black text-xs sm:text-sm font-extrabold shadow-[0_4px_20px_rgba(46,204,113,0.3)] transition-all cursor-pointer disabled:opacity-50 mt-2"
+                    onClick={downloadBackupFile}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
                   >
-                    <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
-                    <span>{isProcessing ? 'Restaurando...' : 'Confirmar & Restaurar Respaldo Ahora'}</span>
+                    <Download className="w-4 h-4" />
+                    <span>Descargar Archivo de Respaldo (.json)</span>
+                  </button>
+
+                  <button
+                    onClick={handleCopyJSON}
+                    className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl neo-circle text-[#2F2E2E] hover:bg-[#09184D] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#7B5BF2]" />
+                        <span>¡JSON Copiado!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copiar al Portapapeles</span>
+                      </>
+                    )}
                   </button>
                 </div>
-              )}
 
-              {/* Error Alert */}
-              {parseResult && !parseResult.success && (
-                <div className="p-3.5 rounded-xl bg-red-950/30 border border-red-500/50 text-red-200 text-xs flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-red-300 font-bold mb-0.5">Archivo No Válido</strong>
-                    {parseResult.message}
+                <div className="p-4 rounded-2xl neo-inset text-[#808085] text-xs leading-relaxed space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[#2F2E2E] font-bold">
+                    <ShieldCheck className="w-4 h-4 text-[#7B5BF2]" />
+                    <span>¿Por qué descargar una copia de seguridad?</span>
                   </div>
+                  <p>
+                    El archivo `.json` generado contiene una copia íntegra de todos tus registros financieros y categorías personalizadas para restaurarlos en cualquier dispositivo.
+                  </p>
                 </div>
-              )}
-            </div>
-          )}
-        </div>
+              </div>
+            )}
 
-        {/* Footer */}
-        <div className="mt-4 pt-3 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-          <span className="flex items-center gap-1.5 text-[11px]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FFD700]" />
-            Compatibilidad con LocalStorage & Offline
-          </span>
-          <button
-            onClick={() => setIsBackupModalOpen(false)}
-            className="px-4 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
-          >
-            Cerrar
-          </button>
+            {activeTab === 'import' && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                {restoreSuccessMsg && (
+                  <div className="p-4 rounded-2xl bg-[#7B5BF2]/10 border border-[#7B5BF2]/30 text-[#2F2E2E] flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#7B5BF2] shrink-0 mt-0.5" />
+                    <div className="text-xs">
+                      <strong className="block text-[#7B5BF2] text-sm font-bold mb-0.5">
+                        ¡Restauración Completada!
+                      </strong>
+                      {restoreSuccessMsg}
+                    </div>
+                  </div>
+                )}
+
+                <div
+                  onClick={() => fileInputRef.current?.click()}
+                  className="border-2 border-dashed border-[#09184D]/20 hover:border-[#7B5BF2] bg-[#EDF2FA] rounded-2xl p-6 text-center transition-all cursor-pointer group"
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+
+                  <div className="w-12 h-12 rounded-2xl bg-[#7B5BF2]/12 text-[#7B5BF2] flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
+                    <Upload className="w-6 h-6" />
+                  </div>
+
+                  <h4 className="text-xs sm:text-sm font-bold text-[#2F2E2E]">
+                    {selectedFileName ? selectedFileName : 'Haz clic para seleccionar tu archivo de respaldo (.json)'}
+                  </h4>
+                  <p className="text-[11px] text-[#808085] mt-1">
+                    Formatos compatibles: respaldos generados por Finanzas S&amp;S (.json)
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs text-[#808085] px-1">
+                    <span>O pega el contenido JSON aquí:</span>
+                    {rawJsonInput && (
+                      <button
+                        onClick={handleResetImport}
+                        className="text-[11px] text-rose-600 hover:underline cursor-pointer"
+                      >
+                        Limpiar campo
+                      </button>
+                    )}
+                  </div>
+                  <textarea
+                    value={rawJsonInput}
+                    onChange={(e) => handleTextInputChange(e.target.value)}
+                    placeholder='{"version": "1.0", "appName": "FinanzasBCV", "data": { ... }}'
+                    rows={3}
+                    className="w-full neo-inset rounded-xl p-3 text-xs font-mono text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2] resize-none"
+                  />
+                </div>
+
+                {parseResult && parseResult.success && parseResult.preview && (
+                  <div className="p-4 rounded-2xl neo-inset space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10">
+                      <span className="text-xs font-bold text-[#7B5BF2] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4" />
+                        Archivo Válido para Restaurar
+                      </span>
+                      <span className="text-[11px] font-mono text-[#808085]">
+                        {parseResult.recordsCount} registros encontrados
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                      <div className="bg-white p-2 rounded-xl border border-[#09184D]/10">
+                        <span className="text-[10px] text-[#808085] uppercase block">Ingresos</span>
+                        <strong className="text-[#2F2E2E] font-mono">{parseResult.preview.incomesCount}</strong>
+                      </div>
+                      <div className="bg-white p-2 rounded-xl border border-[#09184D]/10">
+                        <span className="text-[10px] text-[#808085] uppercase block">Egresos</span>
+                        <strong className="text-[#2F2E2E] font-mono">{parseResult.preview.expensesCount}</strong>
+                      </div>
+                      <div className="bg-white p-2 rounded-xl border border-[#09184D]/10">
+                        <span className="text-[10px] text-[#808085] uppercase block">Deudas</span>
+                        <strong className="text-[#2F2E2E] font-mono">{parseResult.preview.debtsCount}</strong>
+                      </div>
+                      <div className="bg-white p-2 rounded-xl border border-[#09184D]/10">
+                        <span className="text-[10px] text-[#808085] uppercase block">Por Cobrar</span>
+                        <strong className="text-[#2F2E2E] font-mono">{parseResult.preview.receivablesCount}</strong>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#09184D]/10 space-y-2">
+                      <span className="text-xs font-bold text-[#2F2E2E] block">
+                        Selecciona el modo de restauración:
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label
+                          className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+                            restoreMode === 'replace'
+                              ? 'bg-white border-[#7B5BF2] text-[#2F2E2E]'
+                              : 'bg-white/60 border-[#09184D]/10 text-[#808085]'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="restoreMode"
+                            value="replace"
+                            checked={restoreMode === 'replace'}
+                            onChange={() => setRestoreMode('replace')}
+                            className="mt-0.5 accent-[#7B5BF2]"
+                          />
+                          <div>
+                            <strong className="text-xs block text-[#2F2E2E]">Reemplazar todo</strong>
+                            <span className="text-[11px] text-[#808085]">
+                              Sustituye la base de datos actual con este respaldo.
+                            </span>
+                          </div>
+                        </label>
+
+                        <label
+                          className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+                            restoreMode === 'merge'
+                              ? 'bg-white border-[#7B5BF2] text-[#2F2E2E]'
+                              : 'bg-white/60 border-[#09184D]/10 text-[#808085]'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="restoreMode"
+                            value="merge"
+                            checked={restoreMode === 'merge'}
+                            onChange={() => setRestoreMode('merge')}
+                            className="mt-0.5 accent-[#7B5BF2]"
+                          />
+                          <div>
+                            <strong className="text-xs block text-[#2F2E2E]">Fusionar con datos actuales</strong>
+                            <span className="text-[11px] text-[#808085]">
+                              Agrega los registros sin borrar lo que ya tienes.
+                            </span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={handleExecuteRestore}
+                      disabled={isProcessing}
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 mt-2"
+                    >
+                      <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+                      <span>{isProcessing ? 'Restaurando...' : 'Confirmar & Restaurar Respaldo Ahora'}</span>
+                    </button>
+                  </div>
+                )}
+
+                {parseResult && !parseResult.success && (
+                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block font-bold mb-0.5">Archivo No Válido</strong>
+                      {parseResult.message}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Footer */}
+          <div className="mt-4 pt-3 border-t border-[#09184D]/10 flex items-center justify-between text-xs text-[#808085]">
+            <span className="flex items-center gap-1.5 text-[11px]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#7B5BF2]" />
+              Compatibilidad con LocalStorage &amp; Offline
+            </span>
+            <button
+              onClick={() => setIsBackupModalOpen(false)}
+              className="px-4 py-1.5 bg-[#09184D] hover:bg-[#0c2169] text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Cerrar
+            </button>
+          </div>
         </div>
       </div>
     </div>

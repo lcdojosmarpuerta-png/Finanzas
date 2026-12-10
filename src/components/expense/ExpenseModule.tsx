@@ -5,7 +5,6 @@ import {
   Edit2,
   CheckCircle2,
   Clock,
-  AlertCircle,
   Tag,
   Check,
   X,
@@ -47,7 +46,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     getCategoryById,
   } = useFinance();
 
-  // Modern Form states
+  // Form states
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [description, setDescription] = useState('');
   const [amountUSD, setAmountUSD] = useState('');
@@ -62,7 +61,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [pendingSortOrder, setPendingSortOrder] = useState<'asc' | 'desc'>('asc');
 
-  // Pantalla emergente de detalle y gestión de un egreso seleccionado (botón con solo icono)
+  // Pantalla emergente de detalle y gestión de un egreso seleccionado
   const [selectedExpenseId, setSelectedExpenseId] = useState<string | null>(null);
   const [isEditingInModal, setIsEditingInModal] = useState(false);
   const [isAbonandoInModal, setIsAbonandoInModal] = useState(false);
@@ -94,13 +93,11 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     return getCategoryById(categoryFilter);
   }, [categoryFilter, getCategoryById]);
 
-  // Egresos base según la categoría activa
   const categoryBaseExpenses = useMemo(() => {
     if (categoryFilter === 'all') return data.expenses;
     return data.expenses.filter((e) => e.categoryId === categoryFilter);
   }, [data.expenses, categoryFilter]);
 
-  // 1. SOLAMENTE la sumatoria de egresos pendientes para el indicador "Total de Egresos"
   const pendingExpensesForIndicator = useMemo(() => {
     return categoryBaseExpenses.filter((e) => e.status === 'pendiente');
   }, [categoryBaseExpenses]);
@@ -113,7 +110,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
 
   const activeFiltersCount = categoryFilter !== 'all' ? 1 : 0;
 
-  // Helper para extraer información del día: solo el número del día tiene tamaño y color dominante
   const getDayInfo = (dateStr?: string) => {
     if (!dateStr || dateStr === 'Sin fecha') {
       return { dayNumber: '--', monthStr: '' };
@@ -129,7 +125,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     return { dayNumber: '01', monthStr: '' };
   };
 
-  // Helper para ordenar egresos según dirección ('asc' o 'desc')
   const sortExpenses = (itemsList: ExpenseItem[], order: 'asc' | 'desc' = 'asc') => {
     const parseDateMs = (dStr?: string) => {
       if (!dStr || dStr === 'Sin fecha') return 0;
@@ -291,10 +286,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     setTimeout(() => setActionFeedbackMsg(null), 5000);
   };
 
-  // Helper de renderizado de lista separada por líneas en estilo minimalista suave
   const renderExpenseList = (items: ExpenseItem[]) => {
     return (
-      <div className="w-full neo-surface rounded-2xl overflow-hidden divide-y divide-white/[0.05]">
+      <div className="w-full neo-surface rounded-2xl overflow-hidden divide-y divide-[#09184D]/8">
         {items.map((item) => {
           const category = getCategoryById(item.categoryId);
           const isPaid = item.status === 'pagado';
@@ -303,42 +297,42 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
           return (
             <div
               key={item.id}
-              className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors"
+              className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-[#EDF2FA]/60 transition-colors"
             >
-              {/* LADO IZQUIERDO: Número de la fecha del día dominante con tono suave */}
+              {/* LADO IZQUIERDO: Número de la fecha del día dominante */}
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="shrink-0 w-11 sm:w-12 text-center">
-                  <span className="block text-2xl sm:text-3xl font-bold font-mono text-rose-300 leading-none tabular-nums">
+                  <span className="block text-2xl sm:text-3xl font-bold font-mono text-[#7B5BF2] leading-none tabular-nums">
                     {dayNumber}
                   </span>
                   {monthStr && (
-                    <span className="block text-[10px] font-medium uppercase text-slate-500 mt-1 leading-none font-mono">
+                    <span className="block text-[10px] font-semibold uppercase text-[#808085] mt-1 leading-none font-mono">
                       {monthStr}
                     </span>
                   )}
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+                  <p className="text-xs sm:text-sm font-semibold text-[#2F2E2E] truncate">
                     {item.description}
                   </p>
 
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#808085] mt-0.5 flex-wrap">
                     <span>{category?.name || 'General'}</span>
                     <span>·</span>
-                    <span className={isPaid ? 'text-teal-300' : 'text-rose-300'}>
+                    <span className={isPaid ? 'text-[#09184D] font-medium' : 'text-[#7B5BF2] font-semibold'}>
                       {isPaid ? 'Pagado' : 'Pendiente'}
                     </span>
                     {!isPaid && item.dueDate && (
                       <>
                         <span>·</span>
-                        <span className="font-mono text-amber-300/90">
+                        <span className="font-mono text-[#2F2E2E] font-medium">
                           Vence: {item.dueDate}
                         </span>
                       </>
                     )}
                     <span>·</span>
-                    <span className="font-mono text-slate-500 text-[10px]">{item.date}</span>
+                    <span className="font-mono text-[#808085] text-[10px]">{item.date}</span>
                   </div>
                 </div>
               </div>
@@ -346,14 +340,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               {/* LADO DERECHO: Monto y Botón de Acción con SOLO UN ICONO */}
               <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
                 <div className="text-right">
-                  <p
-                    className={`text-xs sm:text-sm font-semibold font-mono tabular-nums ${
-                      isPaid ? 'text-slate-300' : 'text-rose-300'
-                    }`}
-                  >
+                  <p className="text-xs sm:text-sm font-bold font-mono tabular-nums text-[#2F2E2E]">
                     -{formatUSD(item.amountUSD)} USD
                   </p>
-                  <p className="text-[10px] font-mono text-slate-400 tabular-nums">
+                  <p className="text-[10px] font-mono text-[#808085] tabular-nums">
                     {formatBs(calcBs(item.amountUSD, bcvRate))}
                   </p>
                 </div>
@@ -361,7 +351,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOpenExpenseModal(item)}
-                  className="p-2 rounded-xl neo-circle text-slate-300 hover:text-teal-300 transition-all cursor-pointer shrink-0"
+                  className="p-2 rounded-xl neo-circle text-[#2F2E2E] hover:bg-[#7B5BF2] hover:text-white transition-all cursor-pointer shrink-0"
                   title="Gestionar egreso"
                   aria-label="Gestionar egreso"
                 >
@@ -377,19 +367,18 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Opción de usuario en la parte superior del módulo conservando las mismas funciones */}
       <UserProfileBar onOpenProfile={onOpenProfile} />
 
-      {/* 1. Al principio del módulo: Formulario al desplegarse, o barra con Nuevo Egreso y Botón Filtros */}
+      {/* 1. Formulario o barra con Nuevo Egreso y Botón Filtros */}
       {isFormOpen ? (
-        <div className="bg-[#0F172A]/95 border-2 border-emerald-500/50 rounded-3xl p-5 sm:p-7 shadow-[0_14px_40px_rgba(0,0,0,0.8),0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-800 relative z-10">
+        <div className="neo-surface rounded-2xl p-5 sm:p-6 relative overflow-hidden animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-3.5 border-b border-[#09184D]/10">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
+              <span className="text-[11px] font-semibold text-[#7B5BF2] block">
                 Nuevo Registro
               </span>
-              <h3 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2 mt-0.5">
-                <Plus className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-bold text-[#2F2E2E] tracking-tight flex items-center gap-2 mt-0.5">
+                <Plus className="w-4 h-4 text-[#7B5BF2]" />
                 Registrar Egreso
               </h3>
             </div>
@@ -398,9 +387,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCategories}
-                  className="text-xs text-slate-300 hover:text-white font-bold flex items-center gap-1 cursor-pointer bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-700"
+                  className="text-xs text-[#2F2E2E] hover:text-[#7B5BF2] font-semibold flex items-center gap-1 cursor-pointer neo-circle px-3 py-1.5 rounded-xl"
                 >
-                  <Tag className="w-3.5 h-3.5 text-emerald-400" />
+                  <Tag className="w-3.5 h-3.5 text-[#7B5BF2]" />
                   <span>Categorías</span>
                 </button>
               )}
@@ -408,20 +397,20 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 title="Cerrar formulario"
-                className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 text-[#808085] hover:text-[#2F2E2E] neo-circle rounded-xl transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4 relative z-10">
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#2F2E2E] mb-1.5">
                 Monto del Gasto (USD $) *
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-3 text-slate-500 text-sm font-mono font-bold">$</span>
+                <span className="absolute left-3.5 top-3 text-[#808085] text-sm font-mono font-bold">$</span>
                 <input
                   type="number"
                   step="0.01"
@@ -430,40 +419,40 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   value={amountUSD}
                   onChange={(e) => setAmountUSD(e.target.value)}
                   placeholder="0.00"
-                  className="w-full bg-slate-950 border-2 border-slate-800 focus:border-emerald-400 rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-white placeholder-slate-600 focus:outline-none shadow-inner transition-colors"
+                  className="w-full neo-inset focus:border-[#7B5BF2] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#2F2E2E] placeholder-[#808085] focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                <span className="text-[10px] text-slate-500 font-mono">Montos rápidos:</span>
+                <span className="text-[10px] text-[#808085] font-mono">Montos rápidos:</span>
                 {PRESET_EXPENSE_AMOUNTS.map((amt) => (
                   <button
                     key={amt}
                     type="button"
                     onClick={() => handlePresetClick(amt)}
-                    className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-lg bg-slate-900 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 border border-slate-800 transition-colors cursor-pointer"
+                    className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-lg bg-[#EDF2FA] text-[#7B5BF2] hover:bg-[#7B5BF2] hover:text-white border border-[#7B5BF2]/25 transition-colors cursor-pointer"
                   >
                     ${amt}
                   </button>
                 ))}
               </div>
 
-              <div className="mt-2.5 p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs font-mono shadow-inner">
+              <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Reconversión BCV:</span>
-                  <span className="text-sm font-black text-red-400 tabular-nums">
+                  <span className="text-[10px] text-[#808085] block">Reconversión BCV:</span>
+                  <span className="text-sm font-bold text-[#7B5BF2] tabular-nums">
                     {formatBs(convertedBs)}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 block">Tasa BCV:</span>
-                  <span className="text-xs font-bold text-white">Bs. {bcvRate.toFixed(2)}</span>
+                  <span className="text-[10px] text-[#808085] block">Tasa BCV:</span>
+                  <span className="text-xs font-bold text-[#2F2E2E]">Bs. {bcvRate.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
                 Categoría del Egreso *
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -474,18 +463,18 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     onClick={() => setCategoryId(cat.id)}
                     className={`p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
                       activeCategoryId === cat.id
-                        ? 'border-emerald-500 bg-emerald-950/60 text-white font-black shadow-[0_0_12px_rgba(16,185,129,0.3)]'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-white'
+                        ? 'border-[#7B5BF2] bg-[#7B5BF2] text-white font-bold shadow-xs'
+                        : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
                     }`}
                   >
-                    <span className="text-xs font-bold truncate">{cat.name}</span>
+                    <span className="text-xs font-semibold truncate">{cat.name}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
                 Concepto / Motivo del Egreso *
               </label>
               <input
@@ -494,26 +483,26 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Ej: Mercado mensual, Alquiler, Repuestos..."
-                className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none shadow-inner"
+                className="w-full neo-inset focus:border-[#7B5BF2] rounded-xl px-3.5 py-2.5 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1 flex items-center justify-between">
+              <label className="block text-xs font-bold text-[#2F2E2E] mb-1 flex items-center justify-between">
                 <span>Fecha del Egreso *</span>
-                <span className="text-[10px] text-slate-500">Por defecto: Hoy</span>
+                <span className="text-[10px] text-[#808085]">Por defecto: Hoy</span>
               </label>
               <input
                 type="date"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none shadow-inner"
+                className="w-full neo-inset focus:border-[#7B5BF2] rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#2F2E2E] mb-1.5">
                 Estado de Liquidación *
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -522,8 +511,8 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   onClick={() => setInitialStatus('pagado')}
                   className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     initialStatus === 'pagado'
-                      ? 'bg-emerald-950/80 border border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.3)]'
-                      : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'
+                      ? 'bg-[#09184D] border border-[#09184D] text-white shadow-xs'
+                      : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -534,8 +523,8 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   onClick={() => setInitialStatus('pendiente')}
                   className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     initialStatus === 'pendiente'
-                      ? 'bg-red-950/80 border border-red-500 text-red-300 shadow-[0_0_12px_rgba(239,68,68,0.3)]'
-                      : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-white'
+                      ? 'bg-[#7B5BF2] border border-[#7B5BF2] text-white shadow-xs'
+                      : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
                   }`}
                 >
                   <Clock className="w-3.5 h-3.5" />
@@ -544,16 +533,16 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               </div>
 
               {initialStatus === 'pendiente' && (
-                <div className="mt-3 p-3 bg-red-950/40 border border-red-500/40 rounded-xl space-y-1 animate-in fade-in duration-200">
-                  <label className="block text-xs font-bold text-red-400 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
+                <div className="mt-3 p-3 bg-[#7B5BF2]/10 border border-[#7B5BF2]/25 rounded-xl space-y-1.5 animate-in fade-in duration-200">
+                  <label className="block text-xs font-bold text-[#2F2E2E] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#7B5BF2]" />
                     <span>Fecha Límite / Vencimiento *</span>
                   </label>
                   <input
                     type="date"
                     value={dueDate || date}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full bg-slate-950 border border-red-500/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-white border border-[#7B5BF2]/30 rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none"
                   />
                 </div>
               )}
@@ -563,22 +552,22 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
-                className="py-3 px-5 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl transition-all cursor-pointer border border-slate-800"
+                className="py-2.5 px-4 neo-circle text-[#808085] hover:text-[#2F2E2E] font-semibold text-xs rounded-xl transition-all cursor-pointer"
               >
                 Cerrar
               </button>
               <button
                 type="submit"
-                className="flex-1 py-3 px-5 bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer border border-emerald-600/50"
+                className="flex-1 py-2.5 px-5 bg-[#7B5BF2] hover:bg-[#6846E8] text-white font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <Plus className="w-4 h-4" />
                 <span>Guardar Egreso</span>
               </button>
             </div>
 
             {showSuccessBadge && (
-              <div className="p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-700/60 text-emerald-300 text-xs text-center font-bold flex items-center justify-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-400" />
+              <div className="p-2.5 rounded-xl bg-[#7B5BF2]/10 border border-[#7B5BF2]/25 text-[#7B5BF2] text-xs text-center font-semibold flex items-center justify-center gap-1.5">
+                <Check className="w-4 h-4 text-[#7B5BF2]" />
                 <span>¡Egreso registrado exitosamente!</span>
               </div>
             )}
@@ -590,7 +579,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
             <button
               type="button"
               onClick={() => setIsFormOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-300 hover:bg-teal-200 text-[#13171F] font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>Nuevo Egreso</span>
@@ -599,13 +588,13 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
             <button
               type="button"
               onClick={() => setIsFilterModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl neo-circle text-slate-200 hover:text-white font-medium text-xs sm:text-sm transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#09184D]/10 text-[#2F2E2E] hover:border-[#7B5BF2]/40 font-medium text-xs sm:text-sm transition-all cursor-pointer shadow-xs"
               title="Filtrar por categoría"
             >
-              <Filter className="w-3.5 h-3.5 text-teal-300" />
+              <Filter className="w-3.5 h-3.5 text-[#7B5BF2]" />
               <span>Filtros</span>
               {activeFiltersCount > 0 && (
-                <span className="text-teal-300 font-mono font-semibold">
+                <span className="text-[#7B5BF2] font-mono font-bold">
                   ({activeFiltersCount})
                 </span>
               )}
@@ -616,7 +605,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="p-2.5 text-slate-400 hover:text-rose-300 neo-circle rounded-xl transition-all cursor-pointer shrink-0"
+              className="p-2.5 text-[#808085] hover:text-rose-600 bg-white border border-[#09184D]/10 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
               title="Limpiar todos los egresos"
             >
               <Trash2 className="w-4 h-4" />
@@ -627,14 +616,14 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
 
       {/* Alerta de confirmación de acción minimalista */}
       {actionFeedbackMsg && (
-        <div className="p-3.5 neo-surface rounded-2xl text-slate-100 text-xs sm:text-sm flex items-center justify-between gap-3 border border-teal-500/25">
+        <div className="p-3.5 neo-surface rounded-2xl text-[#2F2E2E] text-xs sm:text-sm flex items-center justify-between gap-3 border border-[#7B5BF2]/30">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-            <p className="font-medium text-slate-200 text-xs sm:text-sm">{actionFeedbackMsg}</p>
+            <CheckCircle2 className="w-4 h-4 text-[#7B5BF2] shrink-0" />
+            <p className="font-medium text-[#2F2E2E] text-xs sm:text-sm">{actionFeedbackMsg}</p>
           </div>
           <button
             onClick={() => setActionFeedbackMsg(null)}
-            className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+            className="text-[#808085] hover:text-[#2F2E2E] p-1 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -644,29 +633,29 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
       {/* 2. BANNER MINIMALISTA: TOTAL DE EGRESOS PENDIENTES */}
       <div className="neo-surface rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-medium text-slate-400 block">
+          <span className="text-xs font-medium text-[#808085] block">
             Total de Egresos Pendientes ({pendingExpensesForIndicator.length})
           </span>
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums font-mono text-rose-300">
+            <span className="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums font-mono text-[#2F2E2E]">
               {formatUSD(pendingTotalUSD)}
             </span>
-            <span className="text-xs font-mono text-slate-400">USD</span>
+            <span className="text-xs font-mono text-[#808085]">USD</span>
           </div>
-          <p className="text-xs font-mono text-slate-400 mt-1 tabular-nums">
+          <p className="text-xs font-mono text-[#808085] mt-1 tabular-nums">
             {formatBs(calcBs(pendingTotalUSD, bcvRate))} · Tasa BCV: Bs. {bcvRate.toFixed(2)}
           </p>
         </div>
 
         {categoryFilter !== 'all' && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-300">
-              Categoría: <strong>{selectedCategory?.name || 'Seleccionada'}</strong>
+            <span className="text-xs text-[#808085]">
+              Categoría: <strong className="text-[#2F2E2E]">{selectedCategory?.name || 'Seleccionada'}</strong>
             </span>
             <button
               type="button"
               onClick={() => setCategoryFilter('all')}
-              className="text-xs text-teal-300 hover:underline cursor-pointer font-medium"
+              className="text-xs text-[#7B5BF2] hover:underline cursor-pointer font-semibold"
             >
               Quitar filtro
             </button>
@@ -677,11 +666,11 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
       {/* 3. LISTADO MINIMALISTA SEPARADO POR LÍNEAS */}
       <div className="w-full space-y-6">
         <div className="space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] px-1 flex-wrap gap-2">
+          <div className="flex items-center justify-between pb-2 border-b border-[#09184D]/10 px-1 flex-wrap gap-2">
             <div className="flex items-center gap-2.5 flex-wrap">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-rose-300" />
-                <h3 className="text-xs sm:text-sm font-semibold text-slate-200">
+                <Clock className="w-4 h-4 text-[#7B5BF2]" />
+                <h3 className="text-xs sm:text-sm font-bold text-[#2F2E2E]">
                   Egresos Pendientes ({totalPendingCount})
                 </h3>
               </div>
@@ -689,30 +678,30 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setPendingSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg neo-circle text-slate-300 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-[#09184D]/10 text-[#2F2E2E] hover:border-[#7B5BF2]/40 text-xs font-mono font-medium transition-all cursor-pointer shadow-xs"
                 title={`Alternar ordenamiento: cambiar a ${pendingSortOrder === 'asc' ? 'Descendente' : 'Ascendente'}`}
               >
                 {pendingSortOrder === 'asc' ? (
                   <>
-                    <ArrowUp className="w-3.5 h-3.5 text-teal-300" />
+                    <ArrowUp className="w-3.5 h-3.5 text-[#7B5BF2]" />
                     <span>Ascendente</span>
                   </>
                 ) : (
                   <>
-                    <ArrowDown className="w-3.5 h-3.5 text-teal-300" />
+                    <ArrowDown className="w-3.5 h-3.5 text-[#7B5BF2]" />
                     <span>Descendente</span>
                   </>
                 )}
               </button>
             </div>
 
-            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
+            <span className="text-[11px] font-mono text-[#808085] hidden sm:inline">
               {pendingSortOrder === 'asc' ? 'Más antiguos primero' : 'Más recientes primero'}
             </span>
           </div>
 
           {sortedPendingExpenses.length === 0 ? (
-            <div className="p-6 neo-surface rounded-2xl text-center text-xs text-slate-400">
+            <div className="p-6 neo-surface rounded-2xl text-center text-xs text-[#808085]">
               No hay egresos pendientes registrados en esta selección.
             </div>
           ) : (
@@ -721,41 +710,36 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
         </div>
       </div>
 
-      {/* 
-        =========================================================
-        VENTANA EMERGENTE DE FILTROS (TEMA OSCURO CON ALTO CONTRASTE)
-        =========================================================
-      */}
+      {/* VENTANA EMERGENTE DE FILTROS */}
       {isFilterModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#070B12]/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-[#09184D]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setIsFilterModalOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-[#0F172A] border-2 border-emerald-500/60 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_40px_rgba(16,185,129,0.2)] overflow-hidden"
+            className="w-full max-w-md bg-white border border-[#09184D]/15 rounded-3xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#0B0F19] px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Filter className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-base sm:text-lg font-black text-white">
+                <Filter className="w-5 h-5 text-[#7B5BF2]" />
+                <h3 className="text-base sm:text-lg font-bold text-white">
                   Filtros de Egresos
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsFilterModalOpen(false)}
-                className="p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-5 sm:p-6 space-y-5">
-              {/* Filtro por Categoría */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-black text-slate-300 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2F2E2E] uppercase tracking-wider">
                     Categoría
                   </label>
                   {onOpenCategories && (
@@ -765,7 +749,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         setIsFilterModalOpen(false);
                         onOpenCategories();
                       }}
-                      className="text-xs font-bold text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
+                      className="text-xs font-bold text-[#7B5BF2] hover:underline cursor-pointer flex items-center gap-1"
                     >
                       <Tag className="w-3 h-3" />
                       <span>Gestionar Categorías</span>
@@ -777,10 +761,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => setCategoryFilter('all')}
-                    className={`p-2.5 rounded-xl border text-left text-xs font-black transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${
                       categoryFilter === 'all'
-                        ? 'bg-slate-800 text-white border-slate-600'
-                        : 'bg-slate-950 text-slate-300 border-slate-800 hover:bg-slate-900'
+                        ? 'bg-[#09184D] text-white border-[#09184D]'
+                        : 'neo-inset text-[#2F2E2E] hover:border-[#7B5BF2]/40'
                     }`}
                   >
                     Todas ({expenseCategories.length})
@@ -792,8 +776,8 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                       onClick={() => setCategoryFilter(c.id)}
                       className={`p-2.5 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer truncate ${
                         categoryFilter === c.id
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-black'
-                          : 'bg-slate-950 text-slate-300 border-slate-800 hover:bg-slate-900'
+                          ? 'bg-[#7B5BF2] text-white border-[#7B5BF2]'
+                          : 'neo-inset text-[#2F2E2E] hover:border-[#7B5BF2]/40'
                       }`}
                     >
                       {c.name}
@@ -802,18 +786,18 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#09184D]/10">
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('all')}
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-300 cursor-pointer border border-slate-700"
+                  className="px-4 py-2 rounded-xl neo-circle text-xs font-bold text-[#808085] hover:text-[#2F2E2E] cursor-pointer"
                 >
                   Restablecer
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsFilterModalOpen(false)}
-                  className="px-6 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-black text-slate-950 shadow-md cursor-pointer"
+                  className="px-6 py-2 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-xs font-bold text-white shadow-sm cursor-pointer"
                 >
                   Aplicar Filtros
                 </button>
@@ -823,26 +807,22 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
         </div>
       )}
 
-      {/* 
-        =========================================================
-        PANTALLA EMERGENTE DEL EGRESO (TEMA OSCURO CON ALTO CONTRASTE)
-        =========================================================
-      */}
+      {/* PANTALLA EMERGENTE DEL EGRESO */}
       {selectedExpense && (
         <div
-          className="fixed inset-0 z-50 bg-[#070B12]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-[#09184D]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
           onClick={handleCloseExpenseModal}
         >
           <div
-            className="w-full max-w-lg neo-surface border border-slate-700/80 rounded-3xl overflow-hidden"
+            className="w-full max-w-lg bg-white border border-[#09184D]/15 rounded-3xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#151B27]/90 px-5 py-4 border-b border-white/5 flex items-center justify-between">
+            <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#00F0D1] font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#EDF2FA]/75 font-bold block">
                   Gestión de Movimiento
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-white">
+                <h3 className="text-base sm:text-lg font-bold text-white">
                   {isEditingInModal
                     ? 'Editar Egreso'
                     : isAbonandoInModal
@@ -853,7 +833,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               <button
                 type="button"
                 onClick={handleCloseExpenseModal}
-                className="w-9 h-9 rounded-full neo-circle flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -864,18 +844,18 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 <form onSubmit={handleApplyAbonoInModal} className="space-y-4">
                   <div className="neo-inset rounded-2xl p-4 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-slate-400">Egreso:</span>
-                      <span className="text-xs sm:text-sm font-black text-white truncate">
+                      <span className="text-xs font-bold text-[#808085]">Egreso:</span>
+                      <span className="text-xs sm:text-sm font-bold text-[#2F2E2E] truncate">
                         {selectedExpense.description}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
-                      <span className="text-xs font-bold text-slate-400">Monto actual del egreso:</span>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#09184D]/10">
+                      <span className="text-xs font-bold text-[#808085]">Monto actual del egreso:</span>
                       <div className="text-right">
-                        <span className="text-base font-black font-mono text-red-400 block tabular-nums">
+                        <span className="text-base font-bold font-mono text-[#2F2E2E] block tabular-nums">
                           {formatUSD(selectedExpense.amountUSD)} USD
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-[10px] font-mono text-[#808085]">
                           {formatBs(calcBs(selectedExpense.amountUSD, bcvRate))}
                         </span>
                       </div>
@@ -883,11 +863,11 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-300 block mb-1.5">
+                    <label className="text-xs font-bold text-[#2F2E2E] block mb-1.5">
                       Monto a Abonar (USD $) *
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-2.5 text-slate-500 text-sm font-mono font-bold">$</span>
+                      <span className="absolute left-3.5 top-2.5 text-[#808085] text-sm font-mono font-bold">$</span>
                       <input
                         type="number"
                         step="0.01"
@@ -898,12 +878,12 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         value={abonoAmount}
                         onChange={(e) => setAbonoAmount(e.target.value)}
                         placeholder="0.00"
-                        className="w-full neo-inset rounded-xl pl-8 pr-4 py-2.5 text-sm font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                        className="w-full neo-inset rounded-xl pl-8 pr-4 py-2.5 text-sm font-mono font-bold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#7B5BF2]"
                       />
                     </div>
 
                     <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                      <span className="text-[10px] text-slate-400 font-mono">Atajos:</span>
+                      <span className="text-[10px] text-[#808085] font-mono">Atajos:</span>
                       {[0.25, 0.5, 0.75].map((pct) => {
                         const val = Number((selectedExpense.amountUSD * pct).toFixed(2));
                         if (val <= 0) return null;
@@ -912,7 +892,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                             key={pct}
                             type="button"
                             onClick={() => setAbonoAmount(val.toString())}
-                            className="px-2.5 py-1 text-[11px] font-mono font-bold rounded-lg neo-surface text-[#00F0D1] hover:text-white transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-[11px] font-mono font-bold rounded-lg bg-[#EDF2FA] text-[#7B5BF2] hover:bg-[#7B5BF2] hover:text-white transition-colors cursor-pointer"
                           >
                             {Math.round(pct * 100)}% ({formatUSD(val)})
                           </button>
@@ -922,21 +902,21 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   </div>
 
                   <div className="neo-inset rounded-2xl p-3.5 space-y-1.5 text-xs font-mono">
-                    <div className="flex items-center justify-between text-slate-400">
+                    <div className="flex items-center justify-between text-[#808085]">
                       <span>Monto abonado:</span>
-                      <span className="text-[#00F0D1] font-bold tabular-nums">
+                      <span className="text-[#7B5BF2] font-bold tabular-nums">
                         -{formatUSD(Math.min(parsedAbonoAmount, selectedExpense.amountUSD))} USD
                       </span>
                     </div>
-                    <div className="flex items-center justify-between pt-1.5 border-t border-white/5">
-                      <span className="font-sans font-bold text-slate-300">
+                    <div className="flex items-center justify-between pt-1.5 border-t border-[#09184D]/10">
+                      <span className="font-sans font-bold text-[#2F2E2E]">
                         Nuevo saldo del egreso:
                       </span>
                       <div className="text-right">
-                        <span className="text-sm font-black text-white tabular-nums block">
+                        <span className="text-sm font-bold text-[#2F2E2E] tabular-nums block">
                           {formatUSD(Math.max(0, selectedExpense.amountUSD - parsedAbonoAmount))} USD
                         </span>
-                        <span className="text-[10px] text-slate-400 tabular-nums">
+                        <span className="text-[10px] text-[#808085] tabular-nums">
                           {formatBs(calcBs(Math.max(0, selectedExpense.amountUSD - parsedAbonoAmount), bcvRate))}
                         </span>
                       </div>
@@ -944,7 +924,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-300 block mb-1">
+                    <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                       Fecha del Abono
                     </label>
                     <input
@@ -952,7 +932,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                       required
                       value={abonoDate}
                       onChange={(e) => setAbonoDate(e.target.value)}
-                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                     />
                   </div>
 
@@ -962,9 +942,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         type="checkbox"
                         checked={registerAbonoPaid}
                         onChange={(e) => setRegisterAbonoPaid(e.target.checked)}
-                        className="w-4 h-4 accent-[#00F0D1] rounded cursor-pointer"
+                        className="w-4 h-4 accent-[#7B5BF2] rounded cursor-pointer"
                       />
-                      <span className="text-xs text-slate-300 font-medium leading-snug">
+                      <span className="text-xs text-[#2F2E2E] font-medium leading-snug">
                         Registrar monto abonado en Egresos Pagados (descontar del Saldo Neto)
                       </span>
                     </label>
@@ -977,14 +957,14 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         setIsAbonandoInModal(false);
                         setAbonoAmount('');
                       }}
-                      className="px-4 py-2.5 rounded-xl neo-surface text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl neo-circle text-xs font-bold text-[#808085] hover:text-[#2F2E2E] cursor-pointer"
                     >
                       Volver
                     </button>
                     <button
                       type="submit"
                       disabled={parsedAbonoAmount <= 0}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-[#19202D] text-xs font-black shadow-[0_4px_16px_rgba(0,240,209,0.3)] hover:brightness-110 disabled:opacity-50 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold shadow-sm disabled:opacity-50 cursor-pointer"
                     >
                       Aplicar Abono
                     </button>
@@ -994,62 +974,62 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                 <>
                   <div className="neo-inset rounded-2xl p-4 space-y-3">
                     <div>
-                      <span className="text-[11px] font-bold uppercase text-slate-400 block">
+                      <span className="text-[11px] font-bold uppercase text-[#808085] block">
                         Descripción
                       </span>
-                      <p className="text-base sm:text-lg font-black text-white mt-0.5">
+                      <p className="text-base sm:text-lg font-bold text-[#2F2E2E] mt-0.5">
                         {selectedExpense.description}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/5">
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#09184D]/10">
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Monto en USD
                         </span>
-                        <p className="text-xl font-black font-mono text-red-400 tabular-nums">
+                        <p className="text-xl font-bold font-mono text-[#7B5BF2] tabular-nums">
                           -{formatUSD(selectedExpense.amountUSD)} USD
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Al Cambio BCV
                         </span>
-                        <p className="text-base font-extrabold font-mono text-white tabular-nums">
+                        <p className="text-base font-bold font-mono text-[#2F2E2E] tabular-nums">
                           {formatBs(calcBs(selectedExpense.amountUSD, bcvRate))}
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/5 text-xs">
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#09184D]/10 text-xs">
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Fecha
                         </span>
-                        <p className="font-mono font-bold text-white">
+                        <p className="font-mono font-bold text-[#2F2E2E]">
                           {selectedExpense.date}
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Categoría
                         </span>
-                        <p className="font-bold text-white">
+                        <p className="font-bold text-[#2F2E2E]">
                           {getCategoryById(selectedExpense.categoryId)?.name || 'General'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/5 text-xs">
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#09184D]/10 text-xs">
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Estado Actual
                         </span>
                         <p
-                          className={`font-extrabold ${
+                          className={`font-bold ${
                             selectedExpense.status === 'pagado'
-                              ? 'text-[#00F0D1]'
-                              : 'text-red-400'
+                              ? 'text-[#09184D]'
+                              : 'text-[#7B5BF2]'
                           }`}
                         >
                           {selectedExpense.status === 'pagado'
@@ -1058,10 +1038,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase text-[#808085] block">
                           Fecha de Vencimiento
                         </span>
-                        <p className="font-mono font-bold text-white">
+                        <p className="font-mono font-bold text-[#2F2E2E]">
                           {selectedExpense.dueDate || selectedExpense.date}
                         </p>
                       </div>
@@ -1073,10 +1053,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => handleToggleCancelPayFromModal(selectedExpense)}
-                      className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl text-[10px] sm:text-xs font-black transition-all cursor-pointer ${
+                      className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
                         selectedExpense.status === 'pagado'
-                          ? 'neo-surface text-slate-200 hover:text-white border border-slate-700/60'
-                          : 'bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-[#19202D] shadow-[0_4px_16px_rgba(0,240,209,0.35)] hover:brightness-110'
+                          ? 'neo-circle text-[#2F2E2E] hover:bg-[#09184D] hover:text-white'
+                          : 'bg-[#7B5BF2] hover:bg-[#6846E8] text-white shadow-xs'
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -1092,7 +1072,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         setAbonoDate(new Date().toISOString().split('T')[0]);
                         setIsAbonandoInModal(true);
                       }}
-                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-surface text-[#00F0D1] hover:text-white border border-[#00F0D1]/30 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
+                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-circle text-[#7B5BF2] hover:bg-[#7B5BF2] hover:text-white text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
                     >
                       <Coins className="w-4 h-4 shrink-0" />
                       <span className="truncate w-full text-center">Abonar</span>
@@ -1101,7 +1081,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSendToDebtFromModal(selectedExpense)}
-                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-surface text-sky-400 hover:text-white border border-sky-400/30 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
+                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-circle text-[#09184D] hover:bg-[#09184D] hover:text-white text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
                       title="Enviar este egreso como nueva deuda"
                     >
                       <Send className="w-4 h-4 shrink-0" />
@@ -1111,9 +1091,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsEditingInModal(true)}
-                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-surface text-white hover:text-[#00F0D1] border border-slate-700/60 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
+                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl neo-circle text-[#2F2E2E] hover:bg-[#7B5BF2] hover:text-white text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
                     >
-                      <Edit2 className="w-4 h-4 shrink-0 text-[#00F0D1]" />
+                      <Edit2 className="w-4 h-4 shrink-0" />
                       <span className="truncate w-full text-center">Edición</span>
                     </button>
 
@@ -1122,7 +1102,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                       onClick={() => {
                         setItemToDelete(selectedExpense.id);
                       }}
-                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl bg-[#FF5A79]/15 hover:bg-[#FF5A79] text-[#FF5A79] hover:text-white border border-[#FF5A79]/40 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
+                      className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl bg-rose-500/12 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-500/25 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4 shrink-0" />
                       <span className="truncate w-full text-center">Eliminar</span>
@@ -1132,7 +1112,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
               ) : (
                 <form onSubmit={handleSaveEditInModal} className="space-y-3.5">
                   <div>
-                    <label className="text-xs font-bold text-slate-300 block mb-1">
+                    <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                       Descripción / Concepto *
                     </label>
                     <input
@@ -1140,13 +1120,13 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                       required
                       value={editDesc}
                       onChange={(e) => setEditDesc(e.target.value)}
-                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-semibold text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-slate-300 block mb-1">
+                      <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                         Monto (USD) *
                       </label>
                       <input
@@ -1155,11 +1135,11 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         required
                         value={editAmount}
                         onChange={(e) => setEditAmount(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                        className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-bold text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-300 block mb-1">
+                      <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                         Fecha *
                       </label>
                       <input
@@ -1167,52 +1147,52 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                         required
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-slate-300 block mb-1">
+                      <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                         Categoría
                       </label>
                       <select
                         value={editCategoryId}
                         onChange={(e) => setEditCategoryId(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-semibold text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                       >
                         {expenseCategories.map((c) => (
-                          <option key={c.id} value={c.id} className="bg-[#19202D]">
+                          <option key={c.id} value={c.id}>
                             {c.name}
                           </option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-300 block mb-1">
+                      <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                         Estado
                       </label>
                       <select
                         value={editStatus}
                         onChange={(e) => setEditStatus(e.target.value as 'pagado' | 'pendiente')}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-bold text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                       >
-                        <option value="pendiente" className="bg-[#19202D]">Pendiente</option>
-                        <option value="pagado" className="bg-[#19202D]">Cancelado / Pagado</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="pagado">Cancelado / Pagado</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-300 block mb-1">
+                    <label className="text-xs font-bold text-[#2F2E2E] block mb-1">
                       Fecha Límite / Vencimiento
                     </label>
                     <input
                       type="date"
                       value={editDueDate}
                       onChange={(e) => setEditDueDate(e.target.value)}
-                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00F0D1]"
+                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#7B5BF2]"
                     />
                   </div>
 
@@ -1220,13 +1200,13 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsEditingInModal(false)}
-                      className="px-4 py-2 rounded-xl neo-surface text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+                      className="px-4 py-2 rounded-xl neo-circle text-xs font-bold text-[#808085] hover:text-[#2F2E2E] cursor-pointer"
                     >
                       Volver
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#00F0D1] to-[#00C2A8] text-xs font-black text-[#19202D] shadow-md cursor-pointer"
+                      className="px-5 py-2 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-xs font-bold text-white shadow-sm cursor-pointer"
                     >
                       Guardar Cambios
                     </button>

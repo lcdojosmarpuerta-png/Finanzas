@@ -50,7 +50,6 @@ interface DayTransactions {
 export const CalendarModule: React.FC = () => {
   const { data, bcvRate, setActiveModule, getCategoryById } = useFinance();
 
-  // Selected Month/Year reference
   const today = useMemo(() => new Date(), []);
   const todayStr = useMemo(() => {
     const y = today.getFullYear();
@@ -63,16 +62,9 @@ export const CalendarModule: React.FC = () => {
     new Date(today.getFullYear(), today.getMonth(), 1)
   );
 
-  // Selected date on the calendar
   const [selectedDateStr, setSelectedDateStr] = useState<string>(todayStr);
-
-  // Filter type on calendar view
   const [filterType, setFilterType] = useState<'all' | 'incomes' | 'expenses'>('all');
-
-  // Modal to view day transactions on click
   const [dayDetailsModalDate, setDayDetailsModalDate] = useState<string | null>(null);
-
-  // Modal for deep transaction details
   const [selectedDetailItem, setSelectedDetailItem] = useState<{
     type: 'income' | 'expense';
     item: IncomeItem | ExpenseItem;
@@ -81,7 +73,6 @@ export const CalendarModule: React.FC = () => {
   const currentYear = currentMonthDate.getFullYear();
   const currentMonth = currentMonthDate.getMonth();
 
-  // Navigation handlers
   const handlePrevMonth = () => {
     setCurrentMonthDate(new Date(currentYear, currentMonth - 1, 1));
   };
@@ -96,7 +87,6 @@ export const CalendarModule: React.FC = () => {
     setSelectedDateStr(todayStr);
   };
 
-  // Group all incomes and expenses by date (YYYY-MM-DD)
   const transactionsByDate = useMemo(() => {
     const map = new Map<string, DayTransactions>();
 
@@ -114,7 +104,6 @@ export const CalendarModule: React.FC = () => {
       return entry;
     };
 
-    // 1. Incomes
     data.incomes.forEach((inc) => {
       const dateKey = inc.date ? inc.date.split('T')[0] : '';
       if (dateKey) {
@@ -124,7 +113,6 @@ export const CalendarModule: React.FC = () => {
       }
     });
 
-    // 2. Expenses
     data.expenses.forEach((exp) => {
       const dateKey = exp.date ? exp.date.split('T')[0] : '';
       if (dateKey) {
@@ -137,7 +125,6 @@ export const CalendarModule: React.FC = () => {
     return map;
   }, [data.incomes, data.expenses]);
 
-  // Compute month totals
   const monthStats = useMemo(() => {
     let totalIncome = 0;
     let totalExpense = 0;
@@ -171,10 +158,8 @@ export const CalendarModule: React.FC = () => {
     };
   }, [transactionsByDate, currentYear, currentMonth]);
 
-  // Compute Calendar grid days
   const calendarGrid = useMemo(() => {
     const totalDaysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-    // Monday = 0, ..., Sunday = 6
     const firstDayIndex = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
     const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
 
@@ -186,7 +171,6 @@ export const CalendarModule: React.FC = () => {
       data?: DayTransactions;
     }[] = [];
 
-    // 1. Previous month trailing days
     for (let i = firstDayIndex - 1; i >= 0; i--) {
       const dayNum = prevMonthDays - i;
       const prevDate = new Date(currentYear, currentMonth - 1, dayNum);
@@ -203,7 +187,6 @@ export const CalendarModule: React.FC = () => {
       });
     }
 
-    // 2. Current month days
     for (let d = 1; d <= totalDaysInMonth; d++) {
       const m = String(currentMonth + 1).padStart(2, '0');
       const dayStr = String(d).padStart(2, '0');
@@ -217,7 +200,6 @@ export const CalendarModule: React.FC = () => {
       });
     }
 
-    // 3. Next month leading days to complete full weeks
     const totalSlots = Math.ceil(days.length / 7) * 7;
     const remainingSlots = totalSlots - days.length;
     for (let d = 1; d <= remainingSlots; d++) {
@@ -238,7 +220,6 @@ export const CalendarModule: React.FC = () => {
     return days;
   }, [currentYear, currentMonth, todayStr, transactionsByDate]);
 
-  // Click on a day
   const handleDayClick = (dateStr: string, dayData?: DayTransactions) => {
     setSelectedDateStr(dateStr);
     if (dayData && (dayData.incomes.length > 0 || dayData.expenses.length > 0)) {
@@ -246,7 +227,6 @@ export const CalendarModule: React.FC = () => {
     }
   };
 
-  // Transactions for modal viewing
   const modalDayTransactions = useMemo(() => {
     if (!dayDetailsModalDate) return null;
     return (
@@ -273,31 +253,25 @@ export const CalendarModule: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* 
-        =========================================================
-        1. CALENDARIO (DE PRIMERO EN EL MÓDULO)
-        =========================================================
-      */}
-      <div className="neo-surface border border-slate-700/80 rounded-3xl p-4 sm:p-6 shadow-[8px_8px_24px_rgba(10,13,20,0.9),-6px_-6px_18px_rgba(45,57,80,0.3)] space-y-4">
-        {/* Cabecera del Calendario: Solo Título + Selector de Mes + Filtros */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-800">
+      {/* 1. CALENDARIO */}
+      <div className="neo-surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#09184D]/10">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00F0D1]/20 via-[#0099FF]/20 to-[#00F0D1]/10 text-[#00F0D1] border border-[#00F0D1]/40 flex items-center justify-center shrink-0 shadow-lg shadow-[#00F0D1]/10">
-              <CalendarDays className="w-6 h-6 stroke-[2.2]" />
+            <div className="w-11 h-11 rounded-2xl bg-[#7B5BF2] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <CalendarDays className="w-6 h-6" />
             </div>
-            {/* Solo Título sin detalles */}
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#2F2E2E] tracking-tight">
               Calendario
             </h2>
           </div>
 
           {/* Selector de Mes & Botón "Hoy" */}
           <div className="flex items-center gap-2 self-start md:self-center flex-wrap">
-            <div className="flex items-center neo-inset rounded-2xl p-1 shadow-inner">
+            <div className="flex items-center neo-inset rounded-2xl p-1">
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="neo-circle w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white hover:bg-[#7B5BF2] text-[#2F2E2E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Mes anterior"
                 aria-label="Mes anterior"
               >
@@ -305,7 +279,7 @@ export const CalendarModule: React.FC = () => {
               </button>
 
               <div className="px-3 sm:px-4 py-1 text-center min-w-[140px] sm:min-w-[160px]">
-                <span className="text-sm sm:text-base font-extrabold text-white capitalize block leading-tight">
+                <span className="text-sm sm:text-base font-bold text-[#2F2E2E] capitalize block leading-tight">
                   {MONTH_NAMES_ES[currentMonth]} {currentYear}
                 </span>
               </div>
@@ -313,7 +287,7 @@ export const CalendarModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="neo-circle w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white hover:bg-[#7B5BF2] text-[#2F2E2E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Mes siguiente"
                 aria-label="Mes siguiente"
               >
@@ -324,20 +298,20 @@ export const CalendarModule: React.FC = () => {
             <button
               type="button"
               onClick={handleGoToToday}
-              className="neo-surface px-3.5 py-2.5 rounded-xl text-slate-200 border border-slate-700/80 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shadow-sm hover:border-[#00F0D1]/40"
+              className="px-3.5 py-2.5 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shadow-xs"
               title="Ir al día de hoy"
             >
-              <CalendarIcon className="w-3.5 h-3.5 text-[#00F0D1]" />
+              <CalendarIcon className="w-3.5 h-3.5" />
               <span>Hoy</span>
             </button>
           </div>
         </div>
 
-        {/* Filtro de Visualización y Leyenda */}
+        {/* Filtro de Visualización */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-neutral-400 font-semibold mr-1 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-neutral-400" />
+            <span className="text-xs text-[#808085] font-semibold mr-1 flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5 text-[#808085]" />
               Filtrar:
             </span>
             <button
@@ -345,8 +319,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 filterType === 'all'
-                  ? 'bg-neutral-200 text-black shadow-sm'
-                  : 'bg-neutral-800 text-neutral-400 hover:text-white'
+                  ? 'bg-[#09184D] text-white shadow-xs'
+                  : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
               Todos
@@ -356,8 +330,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('incomes')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 filterType === 'incomes'
-                  ? 'bg-emerald-500 text-black shadow-sm'
-                  : 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/30'
+                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -368,8 +342,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('expenses')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 filterType === 'expenses'
-                  ? 'bg-red-500 text-white shadow-sm'
-                  : 'bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/30'
+                  ? 'bg-[#7B5BF2] text-white shadow-xs'
+                  : 'neo-inset text-[#808085] hover:text-[#2F2E2E]'
               }`}
             >
               <TrendingDown className="w-3.5 h-3.5" />
@@ -377,17 +351,17 @@ export const CalendarModule: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-neutral-400 flex-wrap">
+          <div className="flex items-center gap-3 text-[11px] text-[#808085] flex-wrap">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md bg-[#2ECC71] inline-block shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-md bg-[#7B5BF2] inline-block" />
               <span>Ingresos</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md bg-[#E74C3C] inline-block shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-md bg-[#09184D] inline-block" />
               <span>Egresos</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md border-2 border-[#FFD700] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-md border-2 border-[#7B5BF2] inline-block" />
               <span>Hoy</span>
             </div>
           </div>
@@ -395,19 +369,14 @@ export const CalendarModule: React.FC = () => {
 
         {/* Cabecera de Días de la Semana */}
         <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center pt-2">
-          {WEEKDAY_NAMES_ES.map((dayName, idx) => {
-            const isWeekend = idx >= 5;
-            return (
-              <div
-                key={dayName}
-                className={`py-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider rounded-xl ${
-                  isWeekend ? 'text-amber-400/80 bg-neutral-900/40' : 'text-neutral-400 bg-neutral-900/60'
-                }`}
-              >
-                {dayName}
-              </div>
-            );
-          })}
+          {WEEKDAY_NAMES_ES.map((dayName) => (
+            <div
+              key={dayName}
+              className="py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl bg-[#09184D] text-white"
+            >
+              {dayName}
+            </div>
+          ))}
         </div>
 
         {/* Cuadrícula de Días */}
@@ -432,30 +401,30 @@ export const CalendarModule: React.FC = () => {
                 onClick={() => handleDayClick(dateStr, dayData)}
                 className={`min-h-[84px] sm:min-h-[112px] p-1.5 sm:p-2 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between relative group select-none ${
                   isSelected
-                    ? 'border-[#00F0D1] neo-surface shadow-[0_0_20px_rgba(0,240,209,0.3)] ring-2 ring-[#00F0D1]/50 z-10'
+                    ? 'border-[#7B5BF2] bg-[#EDF2FA] ring-2 ring-[#7B5BF2]/40 z-10'
                     : isCurrentMonth
-                    ? 'border-slate-700/60 neo-surface hover:border-[#00F0D1]/40'
-                    : 'border-slate-800/40 neo-inset opacity-35 hover:opacity-75'
-                } ${isToday && !isSelected ? 'ring-1 ring-[#00F0D1]/60' : ''}`}
+                    ? 'border-[#09184D]/10 bg-white hover:border-[#7B5BF2]/40'
+                    : 'border-[#09184D]/5 bg-[#EDF2FA]/50 opacity-45 hover:opacity-80'
+                } ${isToday && !isSelected ? 'ring-1 ring-[#7B5BF2]' : ''}`}
               >
                 {/* Cabecera del día */}
                 <div className="flex items-center justify-between gap-1">
                   <span
-                    className={`text-xs sm:text-sm font-extrabold font-mono rounded-lg px-1.5 py-0.5 leading-none ${
+                    className={`text-xs sm:text-sm font-bold font-mono rounded-lg px-1.5 py-0.5 leading-none ${
                       isToday
-                        ? 'bg-[#00F0D1] text-[#19202D] shadow-sm font-black'
+                        ? 'bg-[#7B5BF2] text-white shadow-xs'
                         : isSelected
-                        ? 'bg-slate-700 text-white font-bold'
+                        ? 'bg-[#09184D] text-white'
                         : isCurrentMonth
-                        ? 'text-slate-200'
-                        : 'text-slate-500'
+                        ? 'text-[#2F2E2E]'
+                        : 'text-[#808085]'
                     }`}
                   >
                     {dayNumber}
                   </span>
 
                   {isToday && (
-                    <span className="hidden sm:inline-block text-[9px] font-bold px-1 py-0.2 rounded bg-[#00F0D1]/20 text-[#00F0D1] uppercase font-mono">
+                    <span className="hidden sm:inline-block text-[9px] font-bold px-1 py-0.5 rounded bg-[#7B5BF2]/15 text-[#7B5BF2] uppercase font-mono">
                       Hoy
                     </span>
                   )}
@@ -465,16 +434,13 @@ export const CalendarModule: React.FC = () => {
                 <div className="space-y-1 my-1">
                   {showIncomes && (
                     <div
-                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#00F0D1]/15 border border-[#00F0D1]/30 text-[#00F0D1] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight shadow-sm truncate"
+                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#7B5BF2]/12 border border-[#7B5BF2]/25 text-[#7B5BF2] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
                       title={`${dayData?.incomes.length} ingreso(s): +${formatUSD(
                         dayData?.totalIncomeUSD || 0
                       )}`}
                     >
                       <div className="flex items-center gap-0.5 shrink-0">
                         <TrendingUp className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
-                        <span className="hidden xs:inline text-[9px] opacity-75">
-                          ({dayData?.incomes.length})
-                        </span>
                       </div>
                       <span className="truncate">
                         +${(dayData?.totalIncomeUSD || 0).toFixed(0)}
@@ -484,16 +450,13 @@ export const CalendarModule: React.FC = () => {
 
                   {showExpenses && (
                     <div
-                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-red-500/15 border border-red-500/30 text-[#FF5B68] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight shadow-sm truncate"
+                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#09184D]/10 border border-[#09184D]/20 text-[#09184D] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
                       title={`${dayData?.expenses.length} egreso(s): -${formatUSD(
                         dayData?.totalExpenseUSD || 0
                       )}`}
                     >
                       <div className="flex items-center gap-0.5 shrink-0">
                         <TrendingDown className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
-                        <span className="hidden xs:inline text-[9px] opacity-75">
-                          ({dayData?.expenses.length})
-                        </span>
                       </div>
                       <span className="truncate">
                         -${(dayData?.totalExpenseUSD || 0).toFixed(0)}
@@ -503,18 +466,18 @@ export const CalendarModule: React.FC = () => {
                 </div>
 
                 {/* Pie de Celda */}
-                <div className="flex items-center justify-between text-[9px] text-slate-500">
+                <div className="flex items-center justify-between text-[9px] text-[#808085]">
                   {hasActiveMovements ? (
                     <div className="flex items-center gap-1 w-full justify-between">
-                      <span className="text-[9px] font-mono opacity-60 truncate">
+                      <span className="text-[9px] font-mono truncate">
                         {(dayData?.incomes.length || 0) + (dayData?.expenses.length || 0)} ops
                       </span>
                       {isSelected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00F0D1] animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#7B5BF2]" />
                       )}
                     </div>
                   ) : (
-                    <span className="text-slate-600 text-[10px] leading-none">·</span>
+                    <span className="text-[#808085]/50 text-[10px] leading-none">·</span>
                   )}
                 </div>
               </div>
@@ -523,399 +486,346 @@ export const CalendarModule: React.FC = () => {
         </div>
       </div>
 
-      {/* 
-        =========================================================
-        2. VISOR MENSUAL INTERACTIVO (DEBAJO DEL CALENDARIO)
-        =========================================================
-      */}
-      <div className="neo-surface border border-slate-700/80 rounded-3xl p-4 sm:p-6 shadow-[8px_8px_24px_rgba(10,13,20,0.9),-6px_-6px_18px_rgba(45,57,80,0.3)] space-y-4">
-        {/* Solo Título sin detalles */}
-        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
-          <div className="w-9 h-9 rounded-xl neo-inset text-[#00F0D1] flex items-center justify-center font-bold">
+      {/* 2. VISOR MENSUAL INTERACTIVO */}
+      <div className="neo-surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-[#09184D]/10">
+          <div className="w-9 h-9 rounded-xl bg-[#7B5BF2]/12 text-[#7B5BF2] flex items-center justify-center font-bold">
             <Wallet className="w-5 h-5" />
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">
+          <h3 className="text-lg sm:text-xl font-bold text-[#2F2E2E] tracking-tight">
             Visor Mensual Interactivo
           </h3>
         </div>
 
-        {/* Tarjetas de Resumen Mensual */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* 1. Ingresos del Mes */}
-          <div className="neo-inset rounded-2xl p-3 sm:p-4 shadow-sm relative overflow-hidden group border border-[#00F0D1]/20">
-            <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+          <div className="neo-inset rounded-2xl p-3 sm:p-4 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[11px] text-[#808085] mb-1">
               <span className="font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-[#00F0D1]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[#7B5BF2]" />
                 Ingresos
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md neo-surface text-[#00F0D1] font-bold">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white text-[#7B5BF2] font-bold">
                 {monthStats.incomeCount} ops
               </span>
             </div>
-            <div className="text-lg sm:text-2xl font-black text-[#00F0D1] font-mono tabular-nums">
+            <div className="text-lg sm:text-2xl font-bold text-[#2F2E2E] font-mono tabular-nums">
               +{formatUSD(monthStats.totalIncome)}
             </div>
-            <div className="text-[10px] sm:text-xs text-slate-400 font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#808085] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.totalIncome, bcvRate))}
             </div>
           </div>
 
           {/* 2. Egresos del Mes */}
-          <div className="neo-inset rounded-2xl p-3 sm:p-4 shadow-sm relative overflow-hidden group border border-red-500/20">
-            <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+          <div className="neo-inset rounded-2xl p-3 sm:p-4 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[11px] text-[#808085] mb-1">
               <span className="font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                <TrendingDown className="w-3.5 h-3.5 text-[#FF5B68]" />
+                <TrendingDown className="w-3.5 h-3.5 text-[#09184D]" />
                 Egresos
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md neo-surface text-[#FF5B68] font-bold">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white text-[#09184D] font-bold">
                 {monthStats.expenseCount} ops
               </span>
             </div>
-            <div className="text-lg sm:text-2xl font-black text-[#FF5B68] font-mono tabular-nums">
+            <div className="text-lg sm:text-2xl font-bold text-[#2F2E2E] font-mono tabular-nums">
               -{formatUSD(monthStats.totalExpense)}
             </div>
-            <div className="text-[10px] sm:text-xs text-slate-400 font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#808085] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.totalExpense, bcvRate))}
             </div>
           </div>
 
           {/* 3. Balance Neto del Mes */}
-          <div
-            className={`neo-inset rounded-2xl p-3 sm:p-4 shadow-sm relative overflow-hidden border ${
-              monthStats.netUSD >= 0 ? 'border-[#00F0D1]/30' : 'border-[#FF5B68]/30'
-            }`}
-          >
-            <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+          <div className="neo-inset rounded-2xl p-3 sm:p-4 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[11px] text-[#808085] mb-1">
               <span className="font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                <Wallet className="w-3.5 h-3.5 text-white" />
+                <Wallet className="w-3.5 h-3.5 text-[#7B5BF2]" />
                 Balance Neto
               </span>
-              <span
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md neo-surface ${
-                  monthStats.netUSD >= 0
-                    ? 'text-[#00F0D1]'
-                    : 'text-[#FF5B68]'
-                }`}
-              >
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white text-[#7B5BF2]">
                 {monthStats.netUSD >= 0 ? 'Superávit' : 'Déficit'}
               </span>
             </div>
-            <div
-              className={`text-lg sm:text-2xl font-black font-mono tabular-nums ${
-                monthStats.netUSD >= 0 ? 'text-white' : 'text-[#FF5B68]'
-              }`}
-            >
+            <div className="text-lg sm:text-2xl font-bold font-mono tabular-nums text-[#2F2E2E]">
               {formatUSD(monthStats.netUSD)}
             </div>
-            <div className="text-[10px] sm:text-xs text-slate-400 font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#808085] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.netUSD, bcvRate))}
             </div>
           </div>
 
           {/* 4. Tasa BCV & Días Activos */}
-          <div className="neo-inset rounded-2xl p-3 sm:p-4 shadow-sm flex flex-col justify-between border border-slate-700/60">
-            <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className="neo-inset rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between text-[11px] text-[#808085]">
               <span className="font-semibold uppercase tracking-wider">Tasa Oficial BCV</span>
-              <span className="text-[10px] font-mono text-[#00F0D1]">USD</span>
+              <span className="text-[10px] font-mono text-[#7B5BF2] font-bold">USD</span>
             </div>
-            <div className="text-base sm:text-xl font-black text-[#00F0D1] font-mono tabular-nums mt-1">
+            <div className="text-base sm:text-xl font-bold text-[#2F2E2E] font-mono tabular-nums mt-1">
               Bs. {bcvRate.toFixed(2)}
             </div>
-            <div className="text-[10px] sm:text-[11px] text-slate-400 mt-1 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#00F0D1] shadow-[0_0_8px_rgba(0,240,209,0.8)] shrink-0" />
+            <div className="text-[10px] sm:text-[11px] text-[#808085] mt-1 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#7B5BF2] shrink-0" />
               <span>{monthStats.activeDaysCount} días activos</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 
-        =========================================================
-        MODAL EMERGENTE AL HACER CLIC EN UN DÍA CON MOVIMIENTOS
-        =========================================================
-      */}
+      {/* MODAL EMERGENTE AL HACER CLIC EN UN DÍA CON MOVIMIENTOS */}
       {dayDetailsModalDate && modalDayTransactions && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#09184D]/60 backdrop-blur-xs transition-opacity"
             onClick={() => setDayDetailsModalDate(null)}
           />
 
-          <div className="relative neo-surface border border-slate-700/80 rounded-2xl sm:rounded-3xl w-full max-w-xl p-5 sm:p-7 shadow-[10px_10px_35px_rgba(10,13,20,0.95),-8px_-8px_25px_rgba(45,57,80,0.35)] z-10 space-y-4 max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
-            {/* Header del Modal: Solo Título */}
-            <div className="flex items-start justify-between pb-3 border-b border-slate-800">
-              <div>
-                <h4 className="text-base sm:text-lg font-black text-white capitalize">
-                  {formattedModalDate}
-                </h4>
-              </div>
+          <div className="relative bg-white border border-[#09184D]/15 rounded-3xl w-full max-w-xl shadow-2xl z-10 max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
+              <h4 className="text-base sm:text-lg font-bold text-white capitalize">
+                {formattedModalDate}
+              </h4>
 
               <button
                 type="button"
                 onClick={() => setDayDetailsModalDate(null)}
-                className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                 title="Cerrar"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Resumen del Día */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                <span className="text-[10px] uppercase font-bold tracking-wider block">
-                  Ingresos ({modalDayTransactions.incomes.length})
-                </span>
-                <span className="text-base sm:text-lg font-black font-mono">
-                  +{formatUSD(modalDayTransactions.totalIncomeUSD)}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400">
-                <span className="text-[10px] uppercase font-bold tracking-wider block">
-                  Egresos ({modalDayTransactions.expenses.length})
-                </span>
-                <span className="text-base sm:text-lg font-black font-mono">
-                  -{formatUSD(modalDayTransactions.totalExpenseUSD)}
-                </span>
-              </div>
-            </div>
-
-            {/* Listado de Transacciones */}
-            <div className="flex-1 overflow-y-auto space-y-3 pr-1">
-              {/* Ingresos */}
-              {modalDayTransactions.incomes.length > 0 && (
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-neutral-300 uppercase tracking-wider block">
-                    Ingresos
+            <div className="p-5 sm:p-6 space-y-4 flex-1 overflow-y-auto flex flex-col">
+              {/* Resumen del Día */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 rounded-xl bg-[#7B5BF2]/10 border border-[#7B5BF2]/25 text-[#2F2E2E]">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#808085] block">
+                    Ingresos ({modalDayTransactions.incomes.length})
                   </span>
-                  {modalDayTransactions.incomes.map((inc) => {
-                    const cat = getCategoryById(inc.categoryId);
-                    return (
-                      <div
-                        key={inc.id}
-                        onClick={() =>
-                          setSelectedDetailItem({ type: 'income', item: inc })
-                        }
-                        className="p-3 rounded-xl bg-[#141414] border border-neutral-800 hover:border-emerald-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-[#2ECC71] flex items-center justify-center shrink-0">
-                            <TrendingUp className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-emerald-300">
-                              {inc.description}
-                            </p>
-                            <span className="text-[10px] text-neutral-400">
-                              {cat?.name || 'General'} · {inc.status}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <div className="text-sm font-black text-[#2ECC71] font-mono">
-                            +{formatUSD(inc.amountUSD)}
-                          </div>
-                          <div className="text-[10px] text-neutral-400 font-mono">
-                            {formatBs(calcBs(inc.amountUSD, bcvRate))}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Egresos */}
-              {modalDayTransactions.expenses.length > 0 && (
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-neutral-300 uppercase tracking-wider block">
-                    Egresos
+                  <span className="text-base sm:text-lg font-bold font-mono text-[#7B5BF2]">
+                    +{formatUSD(modalDayTransactions.totalIncomeUSD)}
                   </span>
-                  {modalDayTransactions.expenses.map((exp) => {
-                    const cat = getCategoryById(exp.categoryId);
-                    return (
-                      <div
-                        key={exp.id}
-                        onClick={() =>
-                          setSelectedDetailItem({ type: 'expense', item: exp })
-                        }
-                        className="p-3 rounded-xl bg-[#141414] border border-neutral-800 hover:border-red-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-red-500/15 text-[#E74C3C] flex items-center justify-center shrink-0">
-                            <TrendingDown className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-red-300">
-                              {exp.description}
-                            </p>
-                            <span className="text-[10px] text-neutral-400">
-                              {cat?.name || 'General'} · {exp.status}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <div className="text-sm font-black text-[#E74C3C] font-mono">
-                            -{formatUSD(exp.amountUSD)}
-                          </div>
-                          <div className="text-[10px] text-neutral-400 font-mono">
-                            {formatBs(calcBs(exp.amountUSD, bcvRate))}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
                 </div>
-              )}
-            </div>
+                <div className="p-3 rounded-xl bg-[#09184D]/8 border border-[#09184D]/20 text-[#2F2E2E]">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#808085] block">
+                    Egresos ({modalDayTransactions.expenses.length})
+                  </span>
+                  <span className="text-base sm:text-lg font-bold font-mono text-[#09184D]">
+                    -{formatUSD(modalDayTransactions.totalExpenseUSD)}
+                  </span>
+                </div>
+              </div>
 
-            {/* Footer */}
-            <div className="pt-2 border-t border-neutral-800 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setDayDetailsModalDate(null)}
-                className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                Cerrar
-              </button>
+              {/* Listado de Transacciones */}
+              <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+                {modalDayTransactions.incomes.length > 0 && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold text-[#808085] uppercase tracking-wider block">
+                      Ingresos
+                    </span>
+                    {modalDayTransactions.incomes.map((inc) => {
+                      const cat = getCategoryById(inc.categoryId);
+                      return (
+                        <div
+                          key={inc.id}
+                          onClick={() =>
+                            setSelectedDetailItem({ type: 'income', item: inc })
+                          }
+                          className="p-3 rounded-xl neo-inset hover:border-[#7B5BF2] transition-all cursor-pointer flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-lg bg-[#7B5BF2]/15 text-[#7B5BF2] flex items-center justify-center shrink-0">
+                              <TrendingUp className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs sm:text-sm font-bold text-[#2F2E2E] truncate">
+                                {inc.description}
+                              </p>
+                              <span className="text-[10px] text-[#808085]">
+                                {cat?.name || 'General'} · {inc.status}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <div className="text-sm font-bold text-[#7B5BF2] font-mono">
+                              +{formatUSD(inc.amountUSD)}
+                            </div>
+                            <div className="text-[10px] text-[#808085] font-mono">
+                              {formatBs(calcBs(inc.amountUSD, bcvRate))}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {modalDayTransactions.expenses.length > 0 && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold text-[#808085] uppercase tracking-wider block">
+                      Egresos
+                    </span>
+                    {modalDayTransactions.expenses.map((exp) => {
+                      const cat = getCategoryById(exp.categoryId);
+                      return (
+                        <div
+                          key={exp.id}
+                          onClick={() =>
+                            setSelectedDetailItem({ type: 'expense', item: exp })
+                          }
+                          className="p-3 rounded-xl neo-inset hover:border-[#7B5BF2] transition-all cursor-pointer flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-lg bg-[#09184D]/10 text-[#09184D] flex items-center justify-center shrink-0">
+                              <TrendingDown className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs sm:text-sm font-bold text-[#2F2E2E] truncate">
+                                {exp.description}
+                              </p>
+                              <span className="text-[10px] text-[#808085]">
+                                {cat?.name || 'General'} · {exp.status}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <div className="text-sm font-bold text-[#2F2E2E] font-mono">
+                              -{formatUSD(exp.amountUSD)}
+                            </div>
+                            <div className="text-[10px] text-[#808085] font-mono">
+                              {formatBs(calcBs(exp.amountUSD, bcvRate))}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-2 border-t border-[#09184D]/10 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setDayDetailsModalDate(null)}
+                  className="px-4 py-2 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Cerrar
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* 
-        =========================================================
-        MODAL DE FICHA ESPECÍFICA DE TRANSACCIÓN
-        =========================================================
-      */}
+      {/* MODAL DE FICHA ESPECÍFICA DE TRANSACCIÓN */}
       {selectedDetailItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#09184D]/60 backdrop-blur-xs transition-opacity"
             onClick={() => setSelectedDetailItem(null)}
           />
 
-          <div className="relative bg-[#181818] border border-neutral-700/80 rounded-2xl sm:rounded-3xl w-full max-w-lg p-5 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-10 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between pb-3 border-b border-neutral-800">
+          <div className="relative bg-white border border-[#09184D]/15 rounded-3xl w-full max-w-lg shadow-2xl z-10 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-[#09184D] px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-black shadow-lg ${
-                    selectedDetailItem.type === 'income'
-                      ? 'bg-gradient-to-br from-[#2ECC71] to-emerald-600'
-                      : 'bg-gradient-to-br from-[#E74C3C] to-red-600'
-                  }`}
-                >
+                <div className="w-9 h-9 rounded-xl bg-[#7B5BF2] text-white flex items-center justify-center">
                   {selectedDetailItem.type === 'income' ? (
-                    <TrendingUp className="w-5 h-5 stroke-[2.5]" />
+                    <TrendingUp className="w-5 h-5" />
                   ) : (
-                    <TrendingDown className="w-5 h-5 stroke-[2.5]" />
+                    <TrendingDown className="w-5 h-5" />
                   )}
                 </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-black text-white leading-tight">
-                    {selectedDetailItem.item.description}
-                  </h4>
-                </div>
+                <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
+                  {selectedDetailItem.item.description}
+                </h4>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelectedDetailItem(null)}
-                className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                 title="Cerrar"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Monto Principal */}
-            <div className="bg-[#121212] border border-neutral-800 rounded-2xl p-4 text-center">
-              <div
-                className={`text-2xl sm:text-4xl font-black font-mono tracking-tight tabular-nums ${
-                  selectedDetailItem.type === 'income' ? 'text-[#2ECC71]' : 'text-[#E74C3C]'
-                }`}
-              >
-                {selectedDetailItem.type === 'income' ? '+' : '-'}
-                {formatUSD(selectedDetailItem.item.amountUSD)}
-              </div>
-              <p className="text-xs sm:text-sm font-mono text-[#FFD700] font-semibold mt-1">
-                {formatBs(calcBs(selectedDetailItem.item.amountUSD, bcvRate))}
-              </p>
-            </div>
-
-            {/* Campos de Información */}
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
-                <span className="text-neutral-400 font-medium">Fecha:</span>
-                <span className="text-white font-mono font-bold">
-                  {selectedDetailItem.item.date}
-                </span>
+            <div className="p-5 sm:p-6 space-y-4">
+              <div className="neo-inset rounded-2xl p-4 text-center">
+                <div className="text-2xl sm:text-4xl font-bold font-mono tracking-tight tabular-nums text-[#2F2E2E]">
+                  {selectedDetailItem.type === 'income' ? '+' : '-'}
+                  {formatUSD(selectedDetailItem.item.amountUSD)}
+                </div>
+                <p className="text-xs sm:text-sm font-mono text-[#7B5BF2] font-bold mt-1">
+                  {formatBs(calcBs(selectedDetailItem.item.amountUSD, bcvRate))}
+                </p>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
-                <span className="text-neutral-400 font-medium">Categoría:</span>
-                <span className="text-white font-semibold">
-                  {getCategoryById(selectedDetailItem.item.categoryId)?.name || 'General'}
-                </span>
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
+                  <span className="text-[#808085] font-medium">Fecha:</span>
+                  <span className="text-[#2F2E2E] font-mono font-bold">
+                    {selectedDetailItem.item.date}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
+                  <span className="text-[#808085] font-medium">Categoría:</span>
+                  <span className="text-[#2F2E2E] font-semibold">
+                    {getCategoryById(selectedDetailItem.item.categoryId)?.name || 'General'}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
+                  <span className="text-[#808085] font-medium">Estado:</span>
+                  <span className="font-bold uppercase text-[10px] px-2 py-0.5 rounded-lg bg-[#7B5BF2]/12 text-[#7B5BF2]">
+                    {selectedDetailItem.item.status}
+                  </span>
+                </div>
+
+                {'bankAccount' in selectedDetailItem.item && selectedDetailItem.item.bankAccount && (
+                  <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
+                    <span className="text-[#808085] font-medium">Cuenta / Banco:</span>
+                    <span className="text-[#2F2E2E] font-mono">
+                      {selectedDetailItem.item.bankAccount}
+                    </span>
+                  </div>
+                )}
+
+                {'dueDate' in selectedDetailItem.item && selectedDetailItem.item.dueDate && (
+                  <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
+                    <span className="text-[#808085] font-medium">Vencimiento:</span>
+                    <span className="text-[#7B5BF2] font-mono font-bold">
+                      {selectedDetailItem.item.dueDate}
+                    </span>
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
-                <span className="text-neutral-400 font-medium">Estado:</span>
-                <span
-                  className={`font-bold uppercase text-[10px] px-2 py-0.5 rounded-full ${
-                    selectedDetailItem.item.status === 'depositado' ||
-                    selectedDetailItem.item.status === 'pagado'
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                      : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                  }`}
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = selectedDetailItem.type === 'income' ? 'ingresos' : 'egresos';
+                    setSelectedDetailItem(null);
+                    setDayDetailsModalDate(null);
+                    setActiveModule(target);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#7B5BF2] hover:bg-[#6846E8] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
                 >
-                  {selectedDetailItem.item.status}
-                </span>
+                  <span>Administrar en {selectedDetailItem.type === 'income' ? 'Ingresos' : 'Egresos'}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedDetailItem(null)}
+                  className="px-4 py-2 rounded-xl neo-circle text-[#808085] hover:text-[#2F2E2E] text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Cerrar
+                </button>
               </div>
-
-              {'bankAccount' in selectedDetailItem.item && selectedDetailItem.item.bankAccount && (
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
-                  <span className="text-neutral-400 font-medium">Cuenta / Banco:</span>
-                  <span className="text-white font-mono">
-                    {selectedDetailItem.item.bankAccount}
-                  </span>
-                </div>
-              )}
-
-              {'dueDate' in selectedDetailItem.item && selectedDetailItem.item.dueDate && (
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
-                  <span className="text-neutral-400 font-medium">Vencimiento:</span>
-                  <span className="text-amber-300 font-mono font-bold">
-                    {selectedDetailItem.item.dueDate}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Acciones */}
-            <div className="pt-2 flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const target = selectedDetailItem.type === 'income' ? 'ingresos' : 'egresos';
-                  setSelectedDetailItem(null);
-                  setDayDetailsModalDate(null);
-                  setActiveModule(target);
-                }}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 via-[#FFD700]/20 to-yellow-500/20 hover:from-amber-500/30 hover:to-yellow-500/30 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
-              >
-                <span>Administrar en {selectedDetailItem.type === 'income' ? 'Ingresos' : 'Egresos'}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedDetailItem(null)}
-                className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                Cerrar
-              </button>
             </div>
           </div>
         </div>
