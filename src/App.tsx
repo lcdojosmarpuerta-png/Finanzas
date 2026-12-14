@@ -91,8 +91,8 @@ const AppContent: React.FC = () => {
   const activeDebtsCount = data.debts.filter((d) => d.status === 'activa').length;
 
   return (
-    <div className="min-h-screen bg-[#EDF2FA] text-[#2F2E2E] flex flex-col selection:bg-[#0066FF] selection:text-white font-sans">
-      {/* Header corporativo con color Menu (#09184D) */}
+    <div className="min-h-screen bg-[#F7F6F3] text-[#231D27] flex flex-col selection:bg-[#4C3F54] selection:text-white font-sans">
+      {/* Header corporativo con color Fig (#4C3F54) */}
       <Header
         onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
         onGoToInicio={() => setActiveModule('ingresos')}
@@ -104,23 +104,23 @@ const AppContent: React.FC = () => {
 
       {/* Main Content Layout */}
       <div className="flex-1 flex flex-col w-full">
-        <main className="flex-1 p-3 sm:p-6 max-w-5xl w-full mx-auto pb-28 sm:pb-32">
-          {/* Submodule Header minimalista (oculto en ingresos, egresos y control de deudas) */}
+        <main className="flex-1 p-3.5 sm:p-6 max-w-5xl w-full mx-auto pb-28 sm:pb-32">
+          {/* Submodule Header moderno (oculto en ingresos, egresos y control de deudas) */}
           {activeModule !== 'ingresos' &&
             activeModule !== 'egresos' &&
             activeModule !== 'deudas' && (
-              <div className="mb-4 sm:mb-6 flex items-center justify-between gap-3 neo-surface rounded-2xl px-4 py-2.5">
+              <div className="mb-5 flex items-center justify-between gap-3 neo-surface rounded-2xl px-4 py-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     onClick={() => setActiveModule('ingresos')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4C3F54] hover:bg-[#3B3042] text-white text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95"
                     title="Regresar a Ingresos"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Volver</span>
                   </button>
-                  <div className="h-4 w-px bg-[#09184D]/10 hidden sm:block" />
-                  <span className="text-xs sm:text-sm font-bold text-[#2F2E2E] tracking-tight truncate">
+                  <div className="h-4 w-px bg-[#4C3F54]/15 hidden sm:block" />
+                  <span className="font-display text-sm sm:text-base font-bold text-[#231D27] tracking-tight truncate">
                     {getModuleTitle()}
                   </span>
                 </div>

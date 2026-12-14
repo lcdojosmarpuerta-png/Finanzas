@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   :root {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
     color-scheme: light;
-    --color-menu: #09184D;
-    --color-buttons: #0066FF;
-    --color-title: #2F2E2E;
-    --color-info: #808085;
-    --color-background: #EDF2FA;
+    --color-fig: #4C3F54;
+    --color-fig-dark: #3B3042;
+    --color-apple-red: #D13525;
+    --color-apple-red-dark: #B12B1D;
+    --color-swiss-cheese: #F2C057;
+    --color-swiss-cheese-dark: #DFA83B;
+    --color-basil: #486824;
+    --color-basil-dark: #39531C;
+    --color-canvas: #F7F6F3;
+    --color-surface: #FFFFFF;
+    --color-inset: #F1EFEA;
+    --color-ink: #231D27;
+    --color-muted: #6E6575;
   }
 
   html, body {
-    background-color: #EDF2FA;
-    color: #2F2E2E;
+    background-color: #F7F6F3;
+    color: #231D27;
     overflow-x: hidden;
     width: 100%;
     min-height: 100%;
     -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    text-wrap: balance;
   }
 
   /* Prevent auto zoom on iOS while typing in inputs */
@@ -29,84 +49,89 @@
   }
 }
 
-/* Minimalist Soft Surface Card on #EDF2FA Background */
+/* Modern Elevated Card Surface */
 .neo-surface {
   background: #FFFFFF;
-  color: #2F2E2E;
-  box-shadow: 0 4px 20px rgba(9, 24, 77, 0.05);
-  border: 1px solid rgba(9, 24, 77, 0.08);
+  color: #231D27;
+  box-shadow: 0 2px 14px rgba(76, 63, 84, 0.055), 0 1px 2px rgba(76, 63, 84, 0.04);
+  border: 1px solid rgba(76, 63, 84, 0.10);
 }
 
-/* Minimalist Small Surface */
+/* Modern Subtle Compact Surface */
 .neo-surface-sm {
   background: #FFFFFF;
-  color: #2F2E2E;
-  box-shadow: 0 2px 10px rgba(9, 24, 77, 0.04);
-  border: 1px solid rgba(9, 24, 77, 0.08);
+  color: #231D27;
+  box-shadow: 0 1px 6px rgba(76, 63, 84, 0.045);
+  border: 1px solid rgba(76, 63, 84, 0.09);
 }
 
-/* Minimalist Subtle Inset / Input Surface (#EDF2FA) */
+/* Modern Architectural Inset / Input Surface */
 .neo-inset {
-  background: #EDF2FA;
-  color: #2F2E2E;
-  border: 1px solid rgba(9, 24, 77, 0.1);
+  background: #F4F2EE;
+  color: #231D27;
+  border: 1px solid rgba(76, 63, 84, 0.12);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Minimalist Icon / Action Button */
+.neo-inset:focus {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(76, 63, 84, 0.10);
+}
+
+/* Modern Icon / Secondary Control Button */
 .neo-circle {
-  background: #EDF2FA;
-  color: #2F2E2E;
-  border: 1px solid rgba(0, 102, 255, 0.18);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #F4F2EE;
+  color: #231D27;
+  border: 1px solid rgba(76, 63, 84, 0.14);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .neo-circle:hover {
-  background: rgba(0, 102, 255, 0.12);
-  border-color: rgba(0, 102, 255, 0.35);
-  color: #0066FF;
+  background: rgba(76, 63, 84, 0.08);
+  border-color: rgba(76, 63, 84, 0.28);
+  color: #4C3F54;
 }
 
 .neo-circle:active, .neo-circle.active {
   transform: scale(0.97);
-  background: rgba(0, 102, 255, 0.18);
 }
 
-/* Primary Button Utility (#0066FF) */
+/* Primary Button Utilities */
 .btn-primary-palette {
-  background-color: #0066FF;
+  background-color: #486824;
   color: #FFFFFF;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-primary-palette:hover {
-  background-color: #0052CC;
+  background-color: #39531C;
 }
 
-/* Minimalist thin scrollbar */
+/* Modern thin scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #EDF2FA;
+  background: #F4F2EE;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0066FF;
+  background: rgba(76, 63, 84, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #09184D;
+  background: #4C3F54;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-/* Cintillo Rotativo Infinito Suave */
+/* Smooth Rotating Top Bar */
 @keyframes marquee-cintillo {
   0% {
     transform: translate3d(0, 0, 0);
@@ -134,4 +159,11 @@
 .animate-cintillo-fast:hover,
 .cintillo-paused {
   animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cintillo,
+  .animate-cintillo-fast {
+    animation: none;
+  }
 }

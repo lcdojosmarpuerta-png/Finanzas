@@ -63,8 +63,8 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
   };
 
   return (
-    <div className="min-h-screen w-full relative flex flex-col justify-between overflow-x-hidden bg-[#EDF2FA] text-[#2F2E2E] selection:bg-[#0066FF] selection:text-white">
-      {/* Fondo dinámico con imágenes adjuntadas y velo suave en tono #09184D */}
+    <div className="min-h-screen w-full relative flex flex-col justify-between overflow-x-hidden bg-[#4C3F54] text-white selection:bg-[#F2C057] selection:text-[#231D27]">
+      {/* Fondo dinámico con imágenes adjuntadas y velo elegante Fig (#4C3F54) */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         {BACKGROUND_IMAGES.map((imgSrc, index) => (
           <div
@@ -75,11 +75,11 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
             style={{ backgroundImage: `url('${imgSrc}')` }}
           />
         ))}
-        <div className="absolute inset-0 bg-[#09184D]/75 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#4C3F54]/85 via-[#4C3F54]/75 to-[#33293A]/90 backdrop-blur-[2px]" />
       </div>
 
-      {/* 1. CINTILLO SUPERIOR EN COLOR MENU (#09184D) */}
-      <header className="sticky top-0 z-30 w-full bg-[#09184D] border-b border-white/10 px-3 sm:px-6 py-2 text-white">
+      {/* 1. CINTILLO SUPERIOR EN TONO FIG (#4C3F54) */}
+      <header className="sticky top-0 z-30 w-full bg-[#4C3F54]/95 border-b border-white/10 px-3 sm:px-6 py-2 text-white backdrop-blur-sm">
         <div className="max-w-6xl mx-auto flex items-center gap-3">
           <div className="relative flex-1 overflow-hidden py-1">
             <div
@@ -90,52 +90,52 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
               {/* Bloque 1 */}
               <div className="flex items-center gap-5 shrink-0">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[#F2C057] shrink-0" />
                   <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
-                  <span className="text-white/40">·</span>
-                  <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
+                  <span className="text-white/35">·</span>
+                  <span className="capitalize text-white/75">{formattedDate}</span>
                 </div>
 
-                <span className="text-white/40 select-none">·</span>
+                <span className="text-white/30 select-none">·</span>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[#EDF2FA]/80">Tasa BCV:</span>
-                  <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
+                  <span className="text-white/75">Tasa BCV:</span>
+                  <span className="font-mono font-bold text-[#F2C057] tabular-nums">
                     Bs. {bcvRate.toFixed(2)} / USD
                   </span>
                 </div>
 
-                <span className="text-white/40 select-none">·</span>
+                <span className="text-white/30 select-none">·</span>
 
-                <span className="text-[#EDF2FA]/80">
-                  Finanzas S&amp;S · Gestión Financiera Minimalista
+                <span className="text-white/75">
+                  Finanzas S&amp;S · Gestión Financiera Moderna
                 </span>
               </div>
 
-              <span className="text-white/40 select-none">·</span>
+              <span className="text-white/30 select-none">·</span>
 
               {/* Bloque 2 */}
               <div className="flex items-center gap-5 shrink-0" aria-hidden="true">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[#F2C057] shrink-0" />
                   <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
-                  <span className="text-white/40">·</span>
-                  <span className="capitalize text-[#EDF2FA]/80">{formattedDate}</span>
+                  <span className="text-white/35">·</span>
+                  <span className="capitalize text-white/75">{formattedDate}</span>
                 </div>
 
-                <span className="text-white/40 select-none">·</span>
+                <span className="text-white/30 select-none">·</span>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[#EDF2FA]/80">Tasa BCV:</span>
-                  <span className="font-mono font-bold text-white bg-[#0066FF] px-2 py-0.5 rounded-md tabular-nums">
+                  <span className="text-white/75">Tasa BCV:</span>
+                  <span className="font-mono font-bold text-[#F2C057] tabular-nums">
                     Bs. {bcvRate.toFixed(2)} / USD
                   </span>
                 </div>
 
-                <span className="text-white/40 select-none">·</span>
+                <span className="text-white/30 select-none">·</span>
 
-                <span className="text-[#EDF2FA]/80">
-                  Finanzas S&amp;S · Gestión Financiera Minimalista
+                <span className="text-white/75">
+                  Finanzas S&amp;S · Gestión Financiera Moderna
                 </span>
               </div>
             </div>
@@ -145,7 +145,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
             <button
               type="button"
               onClick={handleManualRateRefresh}
-              className="w-7 h-7 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="w-7 h-7 rounded-lg bg-[#486824] hover:bg-[#39531C] flex items-center justify-center text-white cursor-pointer transition-colors"
               title="Actualizar tasa BCV"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingRate ? 'animate-spin' : ''}`} />
@@ -153,7 +153,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
             <button
               type="button"
               onClick={() => setIsCintilloPaused(!isCintilloPaused)}
-              className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#0066FF] flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#F2C057] hover:text-[#231D27] flex items-center justify-center text-white cursor-pointer transition-colors"
               title={isCintilloPaused ? 'Reanudar' : 'Pausar'}
             >
               {isCintilloPaused ? (
@@ -166,79 +166,89 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({ onEnterApp }) => {
         </div>
       </header>
 
-      {/* 2. BOTÓN DE INGRESO CON COLOR BUTTONS (#0066FF) */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8">
-        <button
-          type="button"
-          onClick={onEnterApp}
-          className="group relative inline-flex items-center gap-4 px-6 sm:px-8 py-4 rounded-2xl bg-[#0066FF] hover:bg-[#0052CC] text-white transition-all duration-200 active:scale-[0.99] cursor-pointer shadow-[0_12px_32px_rgba(0,102,255,0.4)]"
-        >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-white/25 bg-[#09184D] p-0.5 shrink-0">
-            <img
-              src="/assets/aistudio/1793538153071_d5b55930.jpg"
-              alt="Logo Finanzas S&S"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover rounded-lg"
-            />
+      {/* 2. BOTÓN DE INGRESO MODERNO */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-10">
+        <div className="flex flex-col items-center text-center max-w-md w-full space-y-6">
+          <div className="space-y-2">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#F2C057]/70 bg-[#4C3F54] p-1 mx-auto shadow-xl">
+              <img
+                src="/assets/aistudio/1793538153071_d5b55930.jpg"
+                alt="Logo Finanzas S&S"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Finanzas <span className="text-[#F2C057]">S&amp;S</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-white/80">
+              Control de ingresos, egresos por categorías, deudas y tasa BCV
+            </p>
           </div>
 
-          <div className="text-left pr-2">
-            <span className="block text-[11px] font-medium tracking-wider uppercase text-[#EDF2FA]/90">
-              Finanzas S&amp;S
-            </span>
-            <span className="block text-base sm:text-lg font-bold text-white tracking-tight">
-              Ingresar al Sistema
-            </span>
-          </div>
+          <button
+            type="button"
+            onClick={onEnterApp}
+            className="group relative inline-flex items-center justify-between gap-4 px-7 py-4 rounded-2xl bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] transition-all duration-150 active:scale-[0.98] cursor-pointer shadow-[0_14px_34px_rgba(35,29,39,0.4)]"
+          >
+            <div className="text-left">
+              <span className="block text-[11px] font-semibold text-[#4C3F54]">
+                Acceso directo
+              </span>
+              <span className="font-display block text-base sm:text-lg font-extrabold text-[#231D27] tracking-tight">
+                Ingresar al Sistema
+              </span>
+            </div>
 
-          <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
-            <ArrowRight className="w-4 h-4" />
-          </div>
-        </button>
+            <div className="w-10 h-10 rounded-xl bg-[#4C3F54] text-[#F2C057] flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            </div>
+          </button>
 
-        {/* Indicadores minimalistas de imagen de fondo */}
-        <div className="flex items-center gap-2 mt-6 z-10">
-          {BACKGROUND_IMAGES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setCurrentBgIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                currentBgIndex === idx
-                  ? 'w-6 bg-[#0066FF]'
-                  : 'w-1.5 bg-white/40 hover:bg-white/70'
-              }`}
-              aria-label={`Ver fondo ${idx + 1}`}
-            />
-          ))}
+          {/* Indicadores de fondo */}
+          <div className="flex items-center gap-2 pt-2">
+            {BACKGROUND_IMAGES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentBgIndex(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  currentBgIndex === idx
+                    ? 'w-7 bg-[#F2C057]'
+                    : 'w-1.5 bg-white/35 hover:bg-white/70'
+                }`}
+                aria-label={`Ver fondo ${idx + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </main>
 
-      {/* 3. CINTILLO INFERIOR EN COLOR MENU (#09184D) */}
-      <footer className="relative z-30 w-full bg-[#09184D] border-t border-white/10 px-4 sm:px-6 py-2 text-white">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 text-[11px] text-[#EDF2FA]/80">
+      {/* 3. CINTILLO INFERIOR EN TONO FIG (#4C3F54) */}
+      <footer className="relative z-30 w-full bg-[#4C3F54]/95 border-t border-white/10 px-4 sm:px-6 py-2.5 text-white backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 text-[11px] text-white/75">
           <div className="flex items-center gap-2 min-w-0">
             <img
               src="/assets/aistudio/1793538153071_d5b55930.jpg"
               alt="Finanzas S&S"
               referrerPolicy="no-referrer"
-              className="w-5 h-5 rounded-md object-cover border border-white/20 shrink-0"
+              className="w-5 h-5 rounded-md object-cover border border-[#F2C057]/40 shrink-0"
             />
-            <span className="font-semibold text-white truncate">Finanzas S&amp;S</span>
-            <span className="hidden sm:inline text-white/40">·</span>
+            <span className="font-display font-bold text-white truncate">Finanzas S&amp;S</span>
+            <span className="hidden sm:inline text-white/35">·</span>
             <span className="hidden sm:inline truncate">S&amp;S Web Studio</span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0 font-mono">
             <a
               href="tel:04245104245"
-              className="inline-flex items-center gap-1 text-white hover:text-[#0066FF] transition-colors"
+              className="inline-flex items-center gap-1 text-white hover:text-[#F2C057] transition-colors"
             >
-              <Phone className="w-3 h-3 text-[#0066FF]" />
+              <Phone className="w-3 h-3 text-[#F2C057]" />
               <span>0424-5104245</span>
             </a>
-            <span className="text-white/40">·</span>
-            <span className="text-[#EDF2FA]/80">v2.5</span>
+            <span className="text-white/35">·</span>
+            <span className="text-white/70">v2.5</span>
           </div>
         </div>
       </footer>

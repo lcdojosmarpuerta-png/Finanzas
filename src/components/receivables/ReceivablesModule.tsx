@@ -6,6 +6,7 @@ import {
   Edit2,
   MessageCircle,
   X,
+  CheckCircle2,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
@@ -118,61 +119,64 @@ export const ReceivablesModule: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Top KPI Card */}
-      <div className="neo-surface rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#0066FF]/12 text-[#0066FF] flex items-center justify-center shrink-0 border border-[#0066FF]/25">
-            <HandCoins className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-bold text-[#808085] uppercase tracking-wider block">
-              Total Cuentas Pendientes por Cobrar
-            </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl sm:text-4xl font-bold text-[#2F2E2E] font-mono tabular-nums">
-                {formatUSD(totalReceivablesPendingUSD)}
+    <div className="space-y-5">
+      {/* Top Modern Fig Hero Card */}
+      <div className="rounded-3xl bg-[#4C3F54] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-[#486824] via-[#F2C057] to-[#486824] absolute top-0 left-0 right-0" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#F2C057] text-[#231D27] flex items-center justify-center shrink-0 shadow-xs">
+              <HandCoins className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-[11px] font-bold text-white/75 uppercase tracking-wider block">
+                Total Cuentas Pendientes por Cobrar
               </span>
-              <span className="text-xs text-[#808085] font-bold font-mono">USD</span>
-            </div>
-            <div className="text-xs font-mono text-[#808085] mt-0.5 tabular-nums">
-              Equivalente: {formatBs(calcBs(totalReceivablesPendingUSD, bcvRate))}
+              <div className="flex items-baseline gap-2 mt-0.5">
+                <span className="font-display text-2xl sm:text-4xl font-extrabold text-white tabular-nums">
+                  {formatUSD(totalReceivablesPendingUSD)}
+                </span>
+                <span className="text-xs text-[#F2C057] font-bold font-mono">USD</span>
+              </div>
+              <div className="text-xs font-mono text-white/80 mt-0.5 tabular-nums">
+                Equivalente: {formatBs(calcBs(totalReceivablesPendingUSD, bcvRate))} · @ Bs. {bcvRate.toFixed(2)}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Actions: Cuenta por Cobrar + Limpiar todo */}
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer active:scale-95"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{showForm ? 'Ocultar Formulario' : 'Cuenta por Cobrar'}</span>
-          </button>
+          {/* Actions: Cuenta por Cobrar + Limpiar todo */}
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+            <button
+              onClick={() => setShowForm(!showForm)}
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{showForm ? 'Ocultar Formulario' : 'Cuenta por Cobrar'}</span>
+            </button>
 
-          <button
-            onClick={() => setConfirmClearOpen(true)}
-            disabled={data.receivables.length === 0}
-            className="neo-circle flex items-center gap-1.5 px-3 py-2.5 text-xs text-[#808085] hover:text-rose-600 rounded-xl transition-all disabled:opacity-40 cursor-pointer"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Limpiar Todo</span>
-          </button>
+            <button
+              onClick={() => setConfirmClearOpen(true)}
+              disabled={data.receivables.length === 0}
+              className="flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white/10 hover:bg-[#D13525] text-white rounded-xl transition-all disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Limpiar</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Conditional Formulario Agregar Cuenta por Cobrar */}
       {showForm && (
-        <div className="neo-surface rounded-2xl p-6 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between pb-3 border-b border-[#09184D]/10">
-            <h3 className="text-sm sm:text-base font-bold text-[#2F2E2E] tracking-tight flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#0066FF]" />
+        <div className="neo-surface rounded-2xl p-5 sm:p-6 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between pb-3 border-b border-[#4C3F54]/10">
+            <h3 className="font-display text-base font-bold text-[#231D27] tracking-tight flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#486824]" />
               Registrar Cuenta por Cobrar
             </h3>
             <button
               onClick={() => setShowForm(false)}
-              className="neo-circle p-1.5 text-[#808085] hover:text-[#2F2E2E] rounded-lg cursor-pointer"
+              className="neo-circle p-1.5 text-[#6E6575] hover:text-[#231D27] rounded-lg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -181,7 +185,7 @@ export const ReceivablesModule: React.FC = () => {
           <form onSubmit={handleAdd} className="mt-4 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
                   Nombre del Cliente / Deudor *
                 </label>
                 <input
@@ -190,12 +194,12 @@ export const ReceivablesModule: React.FC = () => {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ej. Empresa ABC, Carlos Méndez..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#486824]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
                   Descripción / Concepto del Cobro *
                 </label>
                 <input
@@ -204,14 +208,14 @@ export const ReceivablesModule: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ej. Diseño de catálogo, venta de mercancía..."
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#486824]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
                   Teléfono WhatsApp (opcional)
                 </label>
                 <input
@@ -219,12 +223,12 @@ export const ReceivablesModule: React.FC = () => {
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Ej. +58 412 1234567"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#486824]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
                   Monto a Cobrar (USD) *
                 </label>
                 <input
@@ -235,12 +239,12 @@ export const ReceivablesModule: React.FC = () => {
                   value={amountUSD}
                   onChange={(e) => setAmountUSD(e.target.value)}
                   placeholder="0.00"
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono font-bold text-[#2F2E2E] placeholder-[#808085] focus:outline-none focus:border-[#0066FF]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#486824]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2F2E2E] mb-1">
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
                   Fecha Emisión
                 </label>
                 <input
@@ -248,7 +252,7 @@ export const ReceivablesModule: React.FC = () => {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#2F2E2E] focus:outline-none focus:border-[#0066FF]"
+                  className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono text-[#231D27] focus:outline-none focus:border-[#486824]"
                 />
               </div>
             </div>
@@ -257,13 +261,13 @@ export const ReceivablesModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="neo-circle px-4 py-2 text-xs font-bold text-[#808085] hover:text-[#2F2E2E] rounded-xl cursor-pointer"
+                className="neo-circle px-4 py-2 text-xs font-bold text-[#6E6575] hover:text-[#231D27] rounded-xl cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm cursor-pointer"
+                className="px-5 py-2 text-xs font-bold text-white bg-[#486824] hover:bg-[#39531C] rounded-xl shadow-sm cursor-pointer"
               >
                 Guardar Cuenta por Cobrar
               </button>
@@ -273,20 +277,30 @@ export const ReceivablesModule: React.FC = () => {
       )}
 
       {/* Receivables List */}
-      <div className="neo-surface rounded-2xl p-6">
-        <h3 className="text-sm font-bold text-[#2F2E2E] pb-3 border-b border-[#09184D]/10">
-          Listado de Clientes &amp; Cuentas por Cobrar
-        </h3>
+      <div className="neo-surface rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#4C3F54]/10 flex items-center justify-between">
+          <h3 className="font-display text-sm sm:text-base font-bold text-[#231D27]">
+            Listado de Clientes &amp; Cuentas por Cobrar
+          </h3>
+          <span className="text-xs font-mono text-[#6E6575]">
+            {sortedReceivables.length} {sortedReceivables.length === 1 ? 'registro' : 'registros'}
+          </span>
+        </div>
 
         {sortedReceivables.length === 0 ? (
           <div className="p-10 text-center space-y-2">
-            <HandCoins className="w-10 h-10 text-[#808085] mx-auto" />
-            <p className="text-sm text-[#808085] font-semibold">
-              No tienes cuentas por cobrar registradas.
+            <div className="w-11 h-11 rounded-2xl bg-[#486824]/10 text-[#486824] flex items-center justify-center mx-auto">
+              <HandCoins className="w-5 h-5" />
+            </div>
+            <p className="font-display text-sm text-[#231D27] font-bold">
+              No tienes cuentas por cobrar registradas
+            </p>
+            <p className="text-xs text-[#6E6575]">
+              Registra una nueva cuenta para llevar control de cobros y enviar recordatorios.
             </p>
           </div>
         ) : (
-          <div className="space-y-3 mt-4">
+          <div className="divide-y divide-[#4C3F54]/8">
             {sortedReceivables.map((item) => {
               const isPaid = item.status === 'pagado';
               const isEditing = editingId === item.id;
@@ -296,7 +310,7 @@ export const ReceivablesModule: React.FC = () => {
                   <form
                     key={item.id}
                     onSubmit={handleSaveEdit}
-                    className="p-4 neo-inset rounded-2xl space-y-3"
+                    className="p-4 sm:p-5 bg-[#F4F2EE]/70 space-y-3"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
@@ -305,7 +319,7 @@ export const ReceivablesModule: React.FC = () => {
                         value={editClient}
                         onChange={(e) => setEditClient(e.target.value)}
                         placeholder="Cliente"
-                        className="bg-white border border-[#09184D]/10 rounded-xl px-3 py-2 text-xs text-[#2F2E2E]"
+                        className="bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs text-[#231D27] focus:outline-none focus:border-[#486824]"
                       />
                       <input
                         type="text"
@@ -313,7 +327,7 @@ export const ReceivablesModule: React.FC = () => {
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
                         placeholder="Descripción"
-                        className="bg-white border border-[#09184D]/10 rounded-xl px-3 py-2 text-xs text-[#2F2E2E]"
+                        className="bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs text-[#231D27] focus:outline-none focus:border-[#486824]"
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -322,7 +336,7 @@ export const ReceivablesModule: React.FC = () => {
                         value={editPhone}
                         onChange={(e) => setEditPhone(e.target.value)}
                         placeholder="Teléfono WhatsApp"
-                        className="bg-white border border-[#09184D]/10 rounded-xl px-3 py-2 text-xs text-[#2F2E2E]"
+                        className="bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs text-[#231D27] focus:outline-none focus:border-[#486824]"
                       />
                       <input
                         type="number"
@@ -331,20 +345,20 @@ export const ReceivablesModule: React.FC = () => {
                         value={editAmount}
                         onChange={(e) => setEditAmount(e.target.value)}
                         placeholder="Monto USD"
-                        className="bg-white border border-[#09184D]/10 rounded-xl px-3 py-2 text-xs font-mono text-[#2F2E2E]"
+                        className="bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs font-mono font-bold text-[#231D27] focus:outline-none focus:border-[#486824]"
                       />
                     </div>
                     <div className="flex justify-end gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="neo-circle px-3 py-1.5 text-xs text-[#808085] hover:text-[#2F2E2E] rounded-xl cursor-pointer"
+                        className="neo-circle px-3 py-1.5 text-xs font-semibold text-[#6E6575] hover:text-[#231D27] rounded-xl cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
-                        className="px-4 py-1.5 bg-[#0066FF] text-white text-xs font-bold rounded-xl cursor-pointer"
+                        className="px-4 py-1.5 bg-[#486824] hover:bg-[#39531C] text-white text-xs font-bold rounded-xl cursor-pointer"
                       >
                         Guardar
                       </button>
@@ -356,39 +370,38 @@ export const ReceivablesModule: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-2xl border transition-all ${
+                  className={`p-4 sm:p-5 transition-colors ${
                     isPaid
-                      ? 'bg-[#EDF2FA]/70 opacity-75 border-[#09184D]/10'
-                      : 'bg-white border-[#09184D]/10 hover:border-[#0066FF]/40'
+                      ? 'bg-[#F4F2EE]/80 opacity-75'
+                      : 'hover:bg-[#F4F2EE]/50'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#2F2E2E]">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-display text-sm sm:text-base font-bold text-[#231D27]">
                           {item.clientName}
                         </span>
+                        <span className="text-[#6E6575]">·</span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-lg font-bold ${
-                            isPaid
-                              ? 'bg-[#09184D]/10 text-[#09184D]'
-                              : 'bg-[#0066FF]/12 text-[#0066FF]'
+                          className={`text-xs font-bold ${
+                            isPaid ? 'text-[#486824]' : 'text-[#C98E1D]'
                           }`}
                         >
                           {isPaid ? 'Cobrado / Liquidado' : 'Pendiente de Cobro'}
                         </span>
                       </div>
 
-                      <p className="text-xs text-[#2F2E2E] mt-1 font-medium">
+                      <p className="text-xs text-[#231D27]/90 mt-1 font-medium">
                         {item.description}
                       </p>
 
-                      <div className="flex items-center gap-3 text-[11px] text-[#808085] mt-1.5 font-mono">
+                      <div className="flex items-center gap-2 text-[11px] text-[#6E6575] mt-1.5 font-mono flex-wrap">
                         <span>Fecha: {item.date}</span>
                         {item.dueDate && (
                           <>
                             <span>·</span>
-                            <span className="text-[#0066FF] font-semibold">Vence: {item.dueDate}</span>
+                            <span className="text-[#D13525] font-bold">Vence: {item.dueDate}</span>
                           </>
                         )}
                         {item.clientPhone && (
@@ -403,24 +416,24 @@ export const ReceivablesModule: React.FC = () => {
                     {/* Financial Figure */}
                     <div className="text-left sm:text-right shrink-0">
                       <p
-                        className={`text-base font-bold font-mono tabular-nums ${
-                          isPaid ? 'text-[#808085] line-through' : 'text-[#2F2E2E]'
+                        className={`text-base sm:text-lg font-bold font-mono tabular-nums ${
+                          isPaid ? 'text-[#6E6575] line-through' : 'text-[#486824]'
                         }`}
                       >
-                        {formatUSD(item.amountUSD)}
+                        {formatUSD(item.amountUSD)} USD
                       </p>
-                      <p className="text-[11px] font-mono text-[#808085] tabular-nums">
+                      <p className="text-[11px] font-mono text-[#6E6575] tabular-nums">
                         {formatBs(calcBs(item.amountUSD, bcvRate))}
                       </p>
                     </div>
                   </div>
 
                   {/* Action buttons */}
-                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#09184D]/8">
+                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#4C3F54]/8 gap-2 flex-wrap">
                     <button
                       type="button"
                       onClick={() => handleShareWhatsApp(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#486824] hover:bg-[#39531C] text-white text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>Recordar por WhatsApp</span>
@@ -431,16 +444,17 @@ export const ReceivablesModule: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setItemToPay(item)}
-                          className="neo-circle px-3 py-1.5 text-xs font-bold text-[#09184D] hover:bg-[#09184D] hover:text-white rounded-xl cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] rounded-xl cursor-pointer transition-colors whitespace-nowrap shadow-xs"
                         >
-                          Marcar Cobrado
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Marcar Cobrado</span>
                         </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => startEdit(item)}
-                        className="neo-circle p-1.5 text-[#808085] hover:text-[#2F2E2E] rounded-lg cursor-pointer"
+                        className="neo-circle p-2 text-[#6E6575] hover:text-[#4C3F54] rounded-xl cursor-pointer"
                         title="Editar"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -449,7 +463,7 @@ export const ReceivablesModule: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setItemToDelete(item.id)}
-                        className="neo-circle p-1.5 text-[#808085] hover:text-rose-600 rounded-lg cursor-pointer"
+                        className="neo-circle p-2 text-[#6E6575] hover:text-[#D13525] rounded-xl cursor-pointer"
                         title="Eliminar"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
