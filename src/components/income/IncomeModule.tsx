@@ -4,7 +4,6 @@ import {
   Trash2,
   Edit2,
   Tag,
-  Check,
   X,
   ChevronDown,
   Building2,
@@ -26,8 +25,6 @@ interface IncomeModuleProps {
   onOpenProfile: () => void;
 }
 
-const PRESET_AMOUNTS = [10, 25, 50, 100, 250, 500];
-
 export const IncomeModule: React.FC<IncomeModuleProps> = ({
   onOpenCategories,
   onOpenProfile,
@@ -46,15 +43,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     getCategoryById,
   } = useFinance();
 
-  // Form states
+  // Modal de nuevo ingreso (ventana emergente)
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [description, setDescription] = useState('');
   const [amountUSD, setAmountUSD] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [categoryId, setCategoryId] = useState('');
   const [bankAccount, setBankAccount] = useState('');
-  const [initialStatus, setInitialStatus] = useState<'depositado' | 'pendiente'>('pendiente');
-  const [showSuccessBadge, setShowSuccessBadge] = useState(false);
 
   // Pantalla emergente de detalle y gestión de un ingreso seleccionado
   const [selectedIncomeId, setSelectedIncomeId] = useState<string | null>(null);
@@ -92,7 +87,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     setEditDate(item.date);
     setEditCategoryId(item.categoryId);
     setEditBankAccount(item.bankAccount || '');
-    setEditStatus(item.status || 'depositado');
+    setEditStatus(item.status || 'pendiente');
   };
 
   const handleCloseIncomeModal = () => {
@@ -113,28 +108,30 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
   const parsedFormAmount = parseFloat(amountUSD) || 0;
   const convertedBs = calcBs(parsedFormAmount, bcvRate);
 
-  const handlePresetClick = (val: number) => {
-    setAmountUSD(val.toString());
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!description.trim() || parsedFormAmount <= 0) return;
 
+    const savedDescription = description.trim();
+    const savedAmount = parsedFormAmount;
+
     addIncome({
-      description: description.trim(),
-      amountUSD: parsedFormAmount,
+      description: savedDescription,
+      amountUSD: savedAmount,
       date,
       categoryId: activeCategoryId,
-      status: initialStatus,
+      status: 'pendiente',
       bankAccount: bankAccount.trim() || undefined,
     });
 
     setDescription('');
     setAmountUSD('');
     setBankAccount('');
-    setShowSuccessBadge(true);
-    setTimeout(() => setShowSuccessBadge(false), 2500);
+    setIsFormOpen(false);
+    setDepositSuccessMsg(
+      `Ingreso "${savedDescription}" (+${formatUSD(savedAmount)} USD) registrado como pendiente por depositar.`
+    );
+    setTimeout(() => setDepositSuccessMsg(null), 4000);
   };
 
   const handleSaveEditInModal = (e: React.FormEvent) => {
@@ -155,7 +152,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
           ? selectedIncome.depositedAt || new Date().toISOString()
           : undefined,
     });
-    setIsEditingInModal(false);
+    handleCloseIncomeModal();
     setDepositSuccessMsg(`Ingreso "${editDesc.trim()}" actualizado correctamente.`);
     setTimeout(() => setDepositSuccessMsg(null), 3500);
   };
@@ -164,17 +161,16 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     const isDeposited = item.status === 'depositado' || (!item.status && item.status !== 'pendiente');
     if (isDeposited) {
       markIncomeAsPending(item.id);
-      setEditStatus('pendiente');
       setDepositSuccessMsg(
         `Ingreso "${item.description}" marcado como pendiente por depositar.`
       );
     } else {
       markIncomeAsDeposited(item.id);
-      setEditStatus('depositado');
       setDepositSuccessMsg(
         `¡Depósito confirmado! +${formatUSD(item.amountUSD)} USD (${formatBs(calcBs(item.amountUSD, bcvRate))}) sumados al Saldo Neto Disponible.`
       );
     }
+    handleCloseIncomeModal();
     setTimeout(() => setDepositSuccessMsg(null), 4500);
   };
 
@@ -226,284 +222,49 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     <div className="space-y-5">
       <UserProfileBar onOpenProfile={onOpenProfile} />
 
-      {/* 1. Formulario o barra de acciones */}
-      {isFormOpen ? (
-        <div className="neo-surface rounded-2xl p-5 sm:p-6 relative overflow-hidden animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-3.5 border-b border-[#4C3F54]/10">
-            <div>
-              <span className="text-[11px] text-[#486824] font-bold uppercase tracking-wider block">
-                Nuevo Registro
-              </span>
-              <h3 className="font-display text-lg font-bold text-[#231D27] tracking-tight flex items-center gap-2 mt-0.5">
-                <Plus className="w-4 h-4 text-[#486824]" />
-                Registrar Ingreso
-              </h3>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onOpenCategories}
-                className="text-xs text-[#231D27] hover:text-[#486824] font-semibold flex items-center gap-1.5 cursor-pointer neo-circle px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0"
-              >
-                <Tag className="w-3.5 h-3.5 text-[#486824]" />
-                <span>Categorías</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                title="Cerrar formulario"
-                className="p-1.5 text-[#6E6575] hover:text-[#231D27] neo-circle rounded-xl transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+      {/* 1. Barra de acciones */}
+      <div className="flex items-center justify-between gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setIsFormOpen(true)}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Nuevo Ingreso</span>
+          </button>
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4 relative z-10">
-            {/* Monto USD */}
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1.5">
-                Monto en Dólares (USD $) *
-              </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-3 text-[#6E6575] text-sm font-mono font-bold">$</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  value={amountUSD}
-                  onChange={(e) => setAmountUSD(e.target.value)}
-                  placeholder="0.00"
-                  className="w-full neo-inset focus:border-[#486824] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none transition-colors"
-                />
-              </div>
-
-              {/* Quick preset chips */}
-              <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                <span className="text-[10px] text-[#6E6575] font-mono">Montos rápidos:</span>
-                {PRESET_AMOUNTS.map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    onClick={() => handlePresetClick(amt)}
-                    className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-lg bg-[#486824]/10 text-[#486824] hover:bg-[#486824] hover:text-white border border-[#486824]/25 transition-colors cursor-pointer"
-                  >
-                    +${amt}
-                  </button>
-                ))}
-              </div>
-
-              {/* Live Reactive Bolívares Reconversion Card */}
-              <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
-                <div>
-                  <span className="text-[10px] text-[#6E6575] block font-sans">Reconversión BCV:</span>
-                  <span className="text-sm font-bold text-[#486824] tabular-nums">
-                    {formatBs(convertedBs)}
-                  </span>
-                </div>
-                <span className="text-[10px] text-[#6E6575] font-mono">
-                  @ Bs. {bcvRate.toFixed(2)}
-                </span>
-              </div>
-            </div>
-
-            {/* Categoría Selector */}
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#231D27]">
-                  Categoría del Ingreso *
-                </label>
-                {onOpenCategories && (
-                  <button
-                    type="button"
-                    onClick={onOpenCategories}
-                    className="text-[11px] text-[#486824] font-bold hover:underline cursor-pointer"
-                  >
-                    + Crear Categoría
-                  </button>
-                )}
-              </div>
-              <div className="relative">
-                <select
-                  value={activeCategoryId}
-                  onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full neo-inset focus:border-[#486824] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-[#231D27] font-semibold focus:outline-none cursor-pointer transition-colors appearance-none pr-10"
-                >
-                  {incomeCategories.map((c) => (
-                    <option key={c.id} value={c.id} className="bg-white text-[#231D27]">
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-4 h-4 text-[#6E6575] absolute right-3.5 top-3.5 pointer-events-none" />
-              </div>
-            </div>
-
-            {/* Descripción */}
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1">
-                Descripción / Concepto *
-              </label>
-              <input
-                type="text"
-                required
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Ej. Honorarios por servicio, venta de mercancía..."
-                className="w-full neo-inset focus:border-[#486824] rounded-xl px-3.5 py-2.5 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
-              />
-            </div>
-
-            {/* Selector de Fecha */}
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1">
-                Fecha de Recepción *
-              </label>
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] font-mono focus:outline-none"
-              />
-            </div>
-
-            {/* Estado del Depósito */}
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1.5 flex items-center justify-between gap-2">
-                <span>¿Está depositado en cuenta bancaria? *</span>
-                <span className="text-[10px] text-[#6E6575] font-normal">
-                  {initialStatus === 'depositado' ? 'Sumará al saldo neto' : 'No se suma hasta confirmar'}
-                </span>
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setInitialStatus('pendiente')}
-                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                    initialStatus === 'pendiente'
-                      ? 'bg-[#F2C057] border-[#F2C057] text-[#231D27] shadow-xs'
-                      : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
-                  }`}
-                >
-                  <Clock className="w-3.5 h-3.5 shrink-0" />
-                  <span>Pendiente</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setInitialStatus('depositado')}
-                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                    initialStatus === 'depositado'
-                      ? 'bg-[#486824] border-[#486824] text-white shadow-xs'
-                      : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
-                  }`}
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Depositado</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Cuenta o Banco Destino */}
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1 flex items-center justify-between">
-                <span>Cuenta o Banco Destino (Opcional)</span>
-                <span className="text-[10px] text-[#6E6575]">Ej: Banesco, Zelle, Pago Móvil</span>
-              </label>
-              <input
-                type="text"
-                list="income-bank-list"
-                value={bankAccount}
-                onChange={(e) => setBankAccount(e.target.value)}
-                placeholder="Selecciona o escribe el banco / método..."
-                className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
-              />
-              <datalist id="income-bank-list">
-                <option value="Banesco" />
-                <option value="Banco Mercantil" />
-                <option value="BBVA Provincial" />
-                <option value="Banco de Venezuela" />
-                <option value="Bancaribe" />
-                <option value="BNC" />
-                <option value="Pago Móvil" />
-                <option value="Zelle" />
-                <option value="Binance (USDT)" />
-                <option value="Efectivo USD" />
-                <option value="Efectivo Bs" />
-              </datalist>
-            </div>
-
-            {/* Submit & Close */}
-            <div className="flex items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                className="py-2.5 px-4 neo-circle text-[#6E6575] hover:text-[#231D27] font-semibold text-xs rounded-xl transition-all cursor-pointer"
-              >
-                Cerrar
-              </button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 px-5 bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Guardar Ingreso</span>
-              </button>
-            </div>
-
-            {showSuccessBadge && (
-              <div className="p-2.5 rounded-xl bg-[#486824]/10 border border-[#486824]/25 text-[#486824] text-xs text-center font-bold flex items-center justify-center gap-1.5">
-                <Check className="w-4 h-4 text-[#486824]" />
-                <span>Ingreso registrado exitosamente</span>
-              </div>
+          <button
+            type="button"
+            onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#4C3F54]/12 text-[#231D27] hover:border-[#486824]/50 font-medium text-xs transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+            title={`Cambiar orden cronológico (${sortOrder === 'asc' ? 'Ascendente' : 'Descendente'})`}
+          >
+            {sortOrder === 'asc' ? (
+              <ArrowUp className="w-3.5 h-3.5 text-[#486824]" />
+            ) : (
+              <ArrowDown className="w-3.5 h-3.5 text-[#486824]" />
             )}
-          </form>
+            <span className="text-[#6E6575]">
+              Orden:{' '}
+              <strong className="text-[#231D27] font-mono">
+                {sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}
+              </strong>
+            </span>
+          </button>
         </div>
-      ) : (
-        <div className="flex items-center justify-between gap-2.5 flex-wrap">
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setIsFormOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap shrink-0"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Nuevo Ingreso</span>
-            </button>
 
-            <button
-              type="button"
-              onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#4C3F54]/12 text-[#231D27] hover:border-[#486824]/50 font-medium text-xs transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
-              title={`Cambiar orden cronológico (${sortOrder === 'asc' ? 'Ascendente' : 'Descendente'})`}
-            >
-              {sortOrder === 'asc' ? (
-                <ArrowUp className="w-3.5 h-3.5 text-[#486824]" />
-              ) : (
-                <ArrowDown className="w-3.5 h-3.5 text-[#486824]" />
-              )}
-              <span className="text-[#6E6575]">
-                Orden:{' '}
-                <strong className="text-[#231D27] font-mono">
-                  {sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}
-                </strong>
-              </span>
-            </button>
-          </div>
-
-          {data.incomes.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setConfirmClearOpen(true)}
-              className="p-2.5 text-[#6E6575] hover:text-[#D13525] bg-white border border-[#4C3F54]/12 hover:border-[#D13525]/35 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
-              title="Limpiar todos los ingresos"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-      )}
+        {data.incomes.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setConfirmClearOpen(true)}
+            className="p-2.5 text-[#6E6575] hover:text-[#D13525] bg-white border border-[#4C3F54]/12 hover:border-[#D13525]/35 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
+            title="Limpiar todos los ingresos"
+          >
+            <Trash2 className="w-4 h-4" />
+          </button>
+        )}
+      </div>
 
       {/* Alerta de Éxito */}
       {depositSuccessMsg && (
@@ -521,7 +282,45 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
         </div>
       )}
 
-      {/* 2. LISTADO MODERNO: INGRESOS PENDIENTES POR DEPOSITAR */}
+      {/* 2. BANNER MODERNO FIG REUBICADO ARRIBA: INDICADOR DE INGRESOS POR DEPOSITAR */}
+      <div className="rounded-3xl bg-[#4C3F54] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-[#486824] via-[#F2C057] to-[#486824] absolute top-0 left-0 right-0" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-[#F2C057] text-[#231D27] flex items-center justify-center shrink-0 shadow-xs">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/75 block">
+                Total por Depositar ({totalIncomesPendingCount})
+              </span>
+              <div className="flex items-baseline gap-2 mt-0.5 flex-wrap">
+                <span className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
+                  +{formatUSD(totalIncomePendingUSD)}
+                </span>
+                <span className="text-xs font-mono font-bold text-[#F2C057]">USD</span>
+              </div>
+              <p className="text-xs font-mono text-white/80 tabular-nums mt-0.5">
+                {formatBs(calcBs(totalIncomePendingUSD, bcvRate))} · @ Bs. {bcvRate.toFixed(2)}
+              </p>
+            </div>
+          </div>
+
+          {totalIncomesPendingCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setConfirmBulkAllOpen(true)}
+              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 whitespace-nowrap"
+              title="Depositar todos los ingresos pendientes"
+            >
+              <Zap className="w-3.5 h-3.5" />
+              <span>Depositar Todos (+{formatUSD(totalIncomePendingUSD)})</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 3. LISTADO MODERNO: INGRESOS PENDIENTES POR DEPOSITAR */}
       <div className="w-full neo-surface rounded-2xl overflow-hidden">
         <div className="h-1.5 w-full bg-[#486824]" />
         <div className="px-5 py-3.5 border-b border-[#4C3F54]/10 flex items-center justify-between gap-2">
@@ -627,43 +426,198 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
         )}
       </div>
 
-      {/* 3. BANNER MODERNO FIG: INDICADOR DE INGRESOS POR DEPOSITAR */}
-      <div className="rounded-3xl bg-[#4C3F54] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#486824] via-[#F2C057] to-[#486824] absolute top-0 left-0 right-0" />
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2C057] text-[#231D27] flex items-center justify-center shrink-0 shadow-xs">
-              <Clock className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-white/75 block">
-                Ingresos por Depositar ({totalIncomesPendingCount})
-              </span>
-              <div className="flex items-baseline gap-2 mt-0.5 flex-wrap">
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-                  +{formatUSD(totalIncomePendingUSD)}
+      {/* VENTANA EMERGENTE: NUEVO INGRESO (SIMPLIFICADO) */}
+      {isFormOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#231D27]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+          onClick={() => setIsFormOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg bg-white border border-[#4C3F54]/15 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between shrink-0">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2C057] font-bold block">
+                  Nuevo Registro · Pendiente por Depositar
                 </span>
-                <span className="text-xs font-mono font-bold text-[#F2C057]">USD</span>
+                <h3 className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
+                  <Plus className="w-4 h-4 text-[#F2C057]" />
+                  <span>Registrar Ingreso</span>
+                </h3>
               </div>
-              <p className="text-xs font-mono text-white/80 tabular-nums mt-0.5">
-                {formatBs(calcBs(totalIncomePendingUSD, bcvRate))} · @ Bs. {bcvRate.toFixed(2)}
-              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsFormOpen(false);
+                    onOpenCategories();
+                  }}
+                  className="text-xs text-white hover:text-[#231D27] hover:bg-[#F2C057] font-semibold flex items-center gap-1.5 cursor-pointer bg-white/10 px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>Categorías</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsFormOpen(false)}
+                  title="Cerrar ventana"
+                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
-          </div>
 
-          {totalIncomesPendingCount > 0 && (
-            <button
-              type="button"
-              onClick={() => setConfirmBulkAllOpen(true)}
-              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 whitespace-nowrap"
-              title="Depositar todos los ingresos pendientes"
-            >
-              <Zap className="w-3.5 h-3.5" />
-              <span>Depositar Todos (+{formatUSD(totalIncomePendingUSD)})</span>
-            </button>
-          )}
+            <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
+              {/* Monto USD */}
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1.5">
+                  Monto en Dólares (USD $) *
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-3 text-[#6E6575] text-sm font-mono font-bold">$</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    autoFocus
+                    value={amountUSD}
+                    onChange={(e) => setAmountUSD(e.target.value)}
+                    placeholder="0.00"
+                    className="w-full neo-inset focus:border-[#486824] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                {/* Live Reactive Bolívares Reconversion Card */}
+                <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
+                  <div>
+                    <span className="text-[10px] text-[#6E6575] block font-sans">Reconversión BCV:</span>
+                    <span className="text-sm font-bold text-[#486824] tabular-nums">
+                      {formatBs(convertedBs)}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-[#6E6575] font-mono">
+                    @ Bs. {bcvRate.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Categoría Selector */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-bold text-[#231D27]">
+                    Categoría del Ingreso *
+                  </label>
+                  {onOpenCategories && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsFormOpen(false);
+                        onOpenCategories();
+                      }}
+                      className="text-[11px] text-[#486824] font-bold hover:underline cursor-pointer"
+                    >
+                      + Crear Categoría
+                    </button>
+                  )}
+                </div>
+                <div className="relative">
+                  <select
+                    value={activeCategoryId}
+                    onChange={(e) => setCategoryId(e.target.value)}
+                    className="w-full neo-inset focus:border-[#486824] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-[#231D27] font-semibold focus:outline-none cursor-pointer transition-colors appearance-none pr-10"
+                  >
+                    {incomeCategories.map((c) => (
+                      <option key={c.id} value={c.id} className="bg-white text-[#231D27]">
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#6E6575] absolute right-3.5 top-3.5 pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Descripción */}
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
+                  Descripción / Concepto *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Ej. Honorarios por servicio, venta de mercancía..."
+                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3.5 py-2.5 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                />
+              </div>
+
+              {/* Selector de Fecha */}
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
+                  Fecha de Recepción *
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] font-mono focus:outline-none"
+                />
+              </div>
+
+              {/* Cuenta o Banco Destino */}
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1 flex items-center justify-between">
+                  <span>Cuenta o Banco Destino (Opcional)</span>
+                  <span className="text-[10px] text-[#6E6575]">Ej: Banesco, Zelle, Pago Móvil</span>
+                </label>
+                <input
+                  type="text"
+                  list="income-bank-list"
+                  value={bankAccount}
+                  onChange={(e) => setBankAccount(e.target.value)}
+                  placeholder="Selecciona o escribe el banco / método..."
+                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                />
+                <datalist id="income-bank-list">
+                  <option value="Banesco" />
+                  <option value="Banco Mercantil" />
+                  <option value="BBVA Provincial" />
+                  <option value="Banco de Venezuela" />
+                  <option value="Bancaribe" />
+                  <option value="BNC" />
+                  <option value="Pago Móvil" />
+                  <option value="Zelle" />
+                  <option value="Binance (USDT)" />
+                  <option value="Efectivo USD" />
+                  <option value="Efectivo Bs" />
+                </datalist>
+              </div>
+
+              {/* Submit & Close */}
+              <div className="flex items-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsFormOpen(false)}
+                  className="py-2.5 px-4 neo-circle text-[#6E6575] hover:text-[#231D27] font-semibold text-xs rounded-xl transition-all cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 px-5 bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Guardar Ingreso</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* PANTALLA EMERGENTE DEL INGRESO */}
       {selectedIncome && (
@@ -803,7 +757,9 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setItemToDelete(selectedIncome.id);
+                        const idToRemove = selectedIncome.id;
+                        handleCloseIncomeModal();
+                        setItemToDelete(idToRemove);
                       }}
                       className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#D13525] hover:bg-[#B12B1D] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
                     >

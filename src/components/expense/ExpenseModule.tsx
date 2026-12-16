@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Clock,
   Tag,
-  Check,
   X,
   ArrowUp,
   ArrowDown,
@@ -14,6 +13,7 @@ import {
   Coins,
   Send,
   Layers,
+  ChevronDown,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
@@ -25,8 +25,6 @@ interface ExpenseModuleProps {
   onOpenCategories: () => void;
   onOpenProfile: () => void;
 }
-
-const PRESET_EXPENSE_AMOUNTS = [10, 25, 50, 100, 200, 500];
 
 // Paleta diferenciada de alto contraste para representar cada categoría con un color único
 const DISTINCT_CATEGORY_COLORS = [
@@ -72,15 +70,13 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     getCategoryById,
   } = useFinance();
 
-  // Form states
+  // Modal de nuevo egreso (ventana emergente)
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [description, setDescription] = useState('');
   const [amountUSD, setAmountUSD] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [dueDate, setDueDate] = useState('');
   const [categoryId, setCategoryId] = useState('');
-  const [initialStatus, setInitialStatus] = useState<'pagado' | 'pendiente'>('pendiente');
-  const [showSuccessBadge, setShowSuccessBadge] = useState(false);
 
   // Orden cronológico Ascendente / Descendente
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -239,28 +235,31 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
   const parsedFormAmount = parseFloat(amountUSD) || 0;
   const convertedBs = calcBs(parsedFormAmount, bcvRate);
 
-  const handlePresetClick = (val: number) => {
-    setAmountUSD(val.toString());
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!description.trim() || parsedFormAmount <= 0) return;
 
+    const savedDescription = description.trim();
+    const savedAmount = parsedFormAmount;
+    const categoryName = getCategoryById(activeCategoryId)?.name || 'General';
+
     addExpense({
-      description: description.trim(),
-      amountUSD: parsedFormAmount,
+      description: savedDescription,
+      amountUSD: savedAmount,
       date,
-      dueDate: initialStatus === 'pendiente' ? (dueDate || date) : undefined,
+      dueDate: dueDate || date,
       categoryId: activeCategoryId,
-      status: initialStatus,
+      status: 'pendiente',
     });
 
     setDescription('');
     setAmountUSD('');
     setDueDate('');
-    setShowSuccessBadge(true);
-    setTimeout(() => setShowSuccessBadge(false), 2500);
+    setIsFormOpen(false);
+    setActionFeedbackMsg(
+      `¡Egreso "${savedDescription}" (-${formatUSD(savedAmount)} USD) registrado en "${categoryName}"!`
+    );
+    setTimeout(() => setActionFeedbackMsg(null), 4000);
   };
 
   const handleOpenExpenseModal = (item: ExpenseItem) => {
@@ -303,7 +302,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
           ? selectedExpense.paidAt || new Date().toISOString()
           : undefined,
     });
-    setIsEditingInModal(false);
+    handleCloseExpenseModal();
     setActionFeedbackMsg(`Egreso "${editDesc.trim()}" actualizado correctamente.`);
     setTimeout(() => setActionFeedbackMsg(null), 3500);
   };
@@ -373,278 +372,225 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     <div className="space-y-6">
       <UserProfileBar onOpenProfile={onOpenProfile} />
 
-      {/* 1. Formulario o barra de acciones (sin botón de filtros, manteniendo orden Asc/Desc) */}
-      {isFormOpen ? (
-        <div className="neo-surface rounded-2xl p-5 sm:p-6 relative overflow-hidden animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-3.5 border-b border-[#4C3F54]/10">
-            <div>
-              <span className="text-[11px] font-semibold text-[#D13525] block">
-                Nuevo Registro
-              </span>
-              <h3 className="font-display text-lg font-bold text-[#231D27] tracking-tight flex items-center gap-2 mt-0.5">
-                <Plus className="w-4 h-4 text-[#D13525]" />
-                Registrar Egreso
-              </h3>
-            </div>
-            <div className="flex items-center gap-2">
-              {onOpenCategories && (
-                <button
-                  type="button"
-                  onClick={onOpenCategories}
-                  className="text-xs text-[#231D27] hover:text-[#4C3F54] font-semibold flex items-center gap-1.5 cursor-pointer neo-circle px-3 py-1.5 rounded-xl whitespace-nowrap"
-                >
-                  <Tag className="w-3.5 h-3.5 text-[#D13525]" />
-                  <span>Categorías</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                title="Cerrar formulario"
-                className="p-2 text-[#6E6575] hover:text-[#231D27] neo-circle rounded-xl transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+      {/* 1. Barra de acciones (sin botón de filtros, manteniendo orden Asc/Desc) */}
+      <div className="flex items-center justify-between gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setIsFormOpen(true)}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D13525] hover:bg-[#B12B1D] text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Nuevo Egreso</span>
+          </button>
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4 relative z-10">
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1.5">
-                Monto del Gasto (USD $) *
-              </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-3 text-[#6E6575] text-sm font-mono font-bold">$</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  value={amountUSD}
-                  onChange={(e) => setAmountUSD(e.target.value)}
-                  placeholder="0.00"
-                  className="w-full neo-inset focus:border-[#D13525] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none transition-colors"
-                />
+          <button
+            type="button"
+            onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#4C3F54]/15 text-[#231D27] hover:border-[#4C3F54]/40 font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-xs whitespace-nowrap"
+            title={`Cambiar orden por fechas (${sortOrder === 'asc' ? 'Descendente' : 'Ascendente'})`}
+          >
+            {sortOrder === 'asc' ? (
+              <ArrowUp className="w-3.5 h-3.5 text-[#D13525]" />
+            ) : (
+              <ArrowDown className="w-3.5 h-3.5 text-[#D13525]" />
+            )}
+            <span className="text-[#6E6575]">
+              Orden:{' '}
+              <strong className="text-[#231D27] font-mono">
+                {sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}
+              </strong>
+            </span>
+          </button>
+        </div>
+
+        {data.expenses.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setConfirmClearOpen(true)}
+            className="p-2.5 text-[#6E6575] hover:text-[#D13525] bg-white border border-[#4C3F54]/15 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
+            title="Limpiar todos los egresos"
+          >
+            <Trash2 className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
+      {/* VENTANA EMERGENTE: NUEVO EGRESO (SIMPLIFICADO CON MENÚ DESPLEGABLE) */}
+      {isFormOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#231D27]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+          onClick={() => setIsFormOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg bg-white border border-[#4C3F54]/15 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between shrink-0">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2C057] font-bold block">
+                  Nuevo Registro · Egreso Pendiente
+                </span>
+                <h3 className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
+                  <Plus className="w-4 h-4 text-[#F2C057]" />
+                  <span>Registrar Egreso</span>
+                </h3>
               </div>
-
-              <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                <span className="text-[11px] text-[#6E6575] font-mono">Montos rápidos:</span>
-                {PRESET_EXPENSE_AMOUNTS.map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    onClick={() => handlePresetClick(amt)}
-                    className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-lg bg-[#F4F2EE] text-[#4C3F54] hover:bg-[#D13525] hover:text-white border border-[#4C3F54]/15 transition-colors cursor-pointer"
-                  >
-                    ${amt}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
-                <div>
-                  <span className="text-[10px] text-[#6E6575] block">Reconversión BCV:</span>
-                  <span className="text-sm font-bold text-[#D13525] tabular-nums">
-                    {formatBs(convertedBs)}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="text-[10px] text-[#6E6575] block">Tasa BCV:</span>
-                  <span className="text-xs font-bold text-[#231D27]">Bs. {bcvRate.toFixed(2)}</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#231D27]">
-                  Categoría del Egreso *
-                </label>
+              <div className="flex items-center gap-2">
                 {onOpenCategories && (
                   <button
                     type="button"
-                    onClick={onOpenCategories}
-                    className="text-[11px] text-[#486824] font-bold hover:underline cursor-pointer"
+                    onClick={() => {
+                      setIsFormOpen(false);
+                      onOpenCategories();
+                    }}
+                    className="text-xs text-white hover:text-[#231D27] hover:bg-[#F2C057] font-semibold flex items-center gap-1.5 cursor-pointer bg-white/10 px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors"
                   >
-                    + Gestionar Categorías
+                    <Tag className="w-3.5 h-3.5" />
+                    <span>Categorías</span>
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setIsFormOpen(false)}
+                  title="Cerrar ventana"
+                  className="p-1.5 text-white bg-white/10 hover:bg-white/20 rounded-xl transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {expenseCategories.map((cat, idx) => {
-                  const catColor = getDistinctCategoryColor(cat.id, idx);
-                  const isSelected = activeCategoryId === cat.id;
-                  return (
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1.5">
+                  Monto del Gasto (USD $) *
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-3 text-[#6E6575] text-sm font-mono font-bold">$</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    autoFocus
+                    value={amountUSD}
+                    onChange={(e) => setAmountUSD(e.target.value)}
+                    placeholder="0.00"
+                    className="w-full neo-inset focus:border-[#D13525] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
+                  <div>
+                    <span className="text-[10px] text-[#6E6575] block font-sans">Reconversión BCV:</span>
+                    <span className="text-sm font-bold text-[#D13525] tabular-nums">
+                      {formatBs(convertedBs)}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] text-[#6E6575] block font-sans">Tasa BCV:</span>
+                    <span className="text-xs font-bold text-[#231D27]">Bs. {bcvRate.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-bold text-[#231D27]">
+                    Categoría del Egreso *
+                  </label>
+                  {onOpenCategories && (
                     <button
-                      key={cat.id}
                       type="button"
-                      onClick={() => setCategoryId(cat.id)}
-                      style={
-                        isSelected
-                          ? { backgroundColor: catColor, borderColor: catColor }
-                          : undefined
-                      }
-                      className={`p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
-                        isSelected
-                          ? 'text-white font-bold shadow-xs'
-                          : 'neo-inset text-[#231D27] hover:border-[#4C3F54]/35'
-                      }`}
+                      onClick={() => {
+                        setIsFormOpen(false);
+                        onOpenCategories();
+                      }}
+                      className="text-[11px] text-[#486824] font-bold hover:underline cursor-pointer"
                     >
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{
-                          backgroundColor: isSelected ? '#FFFFFF' : catColor,
-                        }}
-                      />
-                      <span className="text-xs font-semibold truncate">{cat.name}</span>
+                      + Gestionar Categorías
                     </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1">
-                Concepto / Motivo del Egreso *
-              </label>
-              <input
-                type="text"
-                required
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Ej: Mercado mensual, Alquiler, Repuestos..."
-                className="w-full neo-inset focus:border-[#4C3F54] rounded-xl px-3.5 py-2.5 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1 flex items-center justify-between">
-                <span>Fecha del Egreso *</span>
-                <span className="text-[10px] text-[#6E6575]">Por defecto: Hoy</span>
-              </label>
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full neo-inset focus:border-[#4C3F54] rounded-xl px-3 py-2 text-xs text-[#231D27] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#231D27] mb-1.5">
-                Estado de Liquidación *
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setInitialStatus('pendiente')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                    initialStatus === 'pendiente'
-                      ? 'bg-[#D13525] border border-[#D13525] text-white shadow-xs'
-                      : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
-                  }`}
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>Pendiente</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setInitialStatus('pagado')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                    initialStatus === 'pagado'
-                      ? 'bg-[#486824] border border-[#486824] text-white shadow-xs'
-                      : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
-                  }`}
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Pagado / Cancelado</span>
-                </button>
+                  )}
+                </div>
+                <div className="relative flex items-center">
+                  <span
+                    className="w-3 h-3 rounded-full absolute left-3.5 pointer-events-none shrink-0"
+                    style={{ backgroundColor: getDistinctCategoryColor(activeCategoryId) }}
+                  />
+                  <select
+                    value={activeCategoryId}
+                    onChange={(e) => setCategoryId(e.target.value)}
+                    className="w-full neo-inset focus:border-[#4C3F54] rounded-2xl pl-9 pr-10 py-2.5 text-xs sm:text-sm text-[#231D27] font-semibold focus:outline-none cursor-pointer transition-colors appearance-none"
+                  >
+                    {expenseCategories.map((cat) => (
+                      <option key={cat.id} value={cat.id} className="bg-white text-[#231D27]">
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#6E6575] absolute right-3.5 pointer-events-none" />
+                </div>
               </div>
 
-              {initialStatus === 'pendiente' && (
-                <div className="mt-3 p-3 bg-[#F2C057]/15 border border-[#F2C057]/45 rounded-xl space-y-1.5 animate-in fade-in duration-200">
-                  <label className="block text-xs font-bold text-[#231D27] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C98E1D]" />
-                    <span>Fecha Límite / Vencimiento *</span>
+              <div>
+                <label className="block text-xs font-bold text-[#231D27] mb-1">
+                  Concepto / Motivo del Egreso *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Ej: Mercado mensual, Alquiler, Repuestos..."
+                  className="w-full neo-inset focus:border-[#4C3F54] rounded-xl px-3.5 py-2.5 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#231D27] mb-1">
+                    Fecha del Egreso *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full neo-inset focus:border-[#4C3F54] rounded-xl px-3 py-2 text-xs font-mono text-[#231D27] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#231D27] mb-1">
+                    Fecha Límite (Opcional)
                   </label>
                   <input
                     type="date"
                     value={dueDate || date}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full bg-white border border-[#4C3F54]/20 rounded-xl px-3 py-2 text-xs text-[#231D27] focus:outline-none focus:border-[#4C3F54]"
+                    className="w-full neo-inset focus:border-[#4C3F54] rounded-xl px-3 py-2 text-xs font-mono text-[#231D27] focus:outline-none"
                   />
                 </div>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                className="py-2.5 px-4 neo-circle text-[#6E6575] hover:text-[#231D27] font-semibold text-xs rounded-xl transition-all cursor-pointer"
-              >
-                Cerrar
-              </button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 px-5 bg-[#D13525] hover:bg-[#B12B1D] text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Guardar Egreso</span>
-              </button>
-            </div>
-
-            {showSuccessBadge && (
-              <div className="p-2.5 rounded-xl bg-[#486824]/10 border border-[#486824]/25 text-[#486824] text-xs text-center font-semibold flex items-center justify-center gap-1.5">
-                <Check className="w-4 h-4 text-[#486824]" />
-                <span>¡Egreso registrado y agrupado automáticamente!</span>
               </div>
-            )}
-          </form>
-        </div>
-      ) : (
-        <div className="flex items-center justify-between gap-2.5 flex-wrap">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setIsFormOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D13525] hover:bg-[#B12B1D] text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Nuevo Egreso</span>
-            </button>
 
-            <button
-              type="button"
-              onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#4C3F54]/15 text-[#231D27] hover:border-[#4C3F54]/40 font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-xs whitespace-nowrap"
-              title={`Cambiar orden por fechas (${sortOrder === 'asc' ? 'Descendente' : 'Ascendente'})`}
-            >
-              {sortOrder === 'asc' ? (
-                <ArrowUp className="w-3.5 h-3.5 text-[#D13525]" />
-              ) : (
-                <ArrowDown className="w-3.5 h-3.5 text-[#D13525]" />
-              )}
-              <span className="text-[#6E6575]">
-                Orden:{' '}
-                <strong className="text-[#231D27] font-mono">
-                  {sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}
-                </strong>
-              </span>
-            </button>
+              <div className="flex items-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsFormOpen(false)}
+                  className="py-2.5 px-4 neo-circle text-[#6E6575] hover:text-[#231D27] font-semibold text-xs rounded-xl transition-all cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 px-5 bg-[#D13525] hover:bg-[#B12B1D] text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Guardar Egreso</span>
+                </button>
+              </div>
+            </form>
           </div>
-
-          {data.expenses.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setConfirmClearOpen(true)}
-              className="p-2.5 text-[#6E6575] hover:text-[#D13525] bg-white border border-[#4C3F54]/15 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
-              title="Limpiar todos los egresos"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          )}
         </div>
       )}
 
@@ -1208,7 +1154,9 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setItemToDelete(selectedExpense.id);
+                        const idToRemove = selectedExpense.id;
+                        handleCloseExpenseModal();
+                        setItemToDelete(idToRemove);
                       }}
                       className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl bg-[#D13525]/12 hover:bg-[#D13525] text-[#D13525] hover:text-white border border-[#D13525]/25 text-[10px] sm:text-xs font-bold transition-all cursor-pointer"
                     >
