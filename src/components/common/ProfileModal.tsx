@@ -32,12 +32,12 @@ const PRESET_AVATARS = [
 ];
 
 const PRESET_COLORS = [
-  { label: 'Fig', color: '#4C3F54' },
-  { label: 'Basil', color: '#486824' },
-  { label: 'Swiss Cheese', color: '#F2C057' },
-  { label: 'Apple Red', color: '#D13525' },
+  { label: 'Fig', color: '#143A2A' },
+  { label: 'Basil', color: '#1E5C3E' },
+  { label: 'Swiss Cheese', color: '#E6B84C' },
+  { label: 'Apple Red', color: '#B52328' },
   { label: 'Terracotta', color: '#C2592E' },
-  { label: 'Slate', color: '#6E6575' },
+  { label: 'Slate', color: '#5C6760' },
 ];
 
 const compressImage = (dataUrl: string, maxWidth = 256, maxHeight = 256, quality = 0.82): Promise<string> => {
@@ -91,13 +91,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const [accountType, setAccountType] = useState<UserProfile['accountType']>(
     data.profile.accountType || 'personal'
   );
-  const [colorTag, setColorTag] = useState<string>(data.profile.colorTag || '#F2C057');
+  const [colorTag, setColorTag] = useState<string>(data.profile.colorTag || '#E6B84C');
 
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newProfileName, setNewProfileName] = useState('');
   const [newProfileTitle, setNewProfileTitle] = useState('');
   const [newProfileAccountType, setNewProfileAccountType] = useState<UserProfile['accountType']>('negocio');
-  const [newProfileColor] = useState('#486824');
+  const [newProfileColor] = useState('#1E5C3E');
   const [newProfileAvatar, setNewProfileAvatar] = useState(PRESET_AVATARS[1]);
   const [copyCategories] = useState(true);
 
@@ -111,7 +111,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
     setTitle(data.profile.title);
     setAvatarUrl(data.profile.avatarUrl);
     setAccountType(data.profile.accountType || 'personal');
-    setColorTag(data.profile.colorTag || '#F2C057');
+    setColorTag(data.profile.colorTag || '#E6B84C');
   }, [data.profile, activeProfileId]);
 
   if (!isOpen) return null;
@@ -217,19 +217,19 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div
-        className="fixed inset-0 bg-[#231D27]/65 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#1A241E]/65 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative bg-white border border-[#4C3F54]/15 rounded-3xl w-full max-w-xl shadow-2xl z-10 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
-        {/* Header Fig #4C3F54 */}
-        <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+      <div className="relative bg-white border border-[#143A2A]/15 rounded-3xl w-full max-w-xl shadow-2xl z-10 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
+        {/* Header Fig #143A2A */}
+        <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-[#231D27] shadow-sm shrink-0"
+              className="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-[#1A241E] shadow-sm shrink-0"
               style={{
-                backgroundColor: colorTag || '#F2C057',
-                color: colorTag === '#F2C057' ? '#231D27' : '#FFFFFF',
+                backgroundColor: colorTag || '#E6B84C',
+                color: colorTag === '#E6B84C' ? '#1A241E' : '#FFFFFF',
               }}
             >
               {getAccountTypeIcon(accountType)}
@@ -260,8 +260,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               onClick={() => setActiveTab('edit')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'edit'
-                  ? 'bg-[#4C3F54] text-white shadow-xs'
-                  : 'text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#143A2A] text-white shadow-xs'
+                  : 'text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -272,8 +272,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               onClick={() => setActiveTab('manage')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'manage'
-                  ? 'bg-[#4C3F54] text-white shadow-xs'
-                  : 'text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#143A2A] text-white shadow-xs'
+                  : 'text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -285,14 +285,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             <div
               className={`mt-3 p-3 rounded-xl border text-xs flex items-center gap-2 animate-in fade-in duration-200 ${
                 feedbackMsg.error
-                  ? 'bg-[#D13525]/10 border-[#D13525]/30 text-[#D13525]'
-                  : 'bg-[#486824]/10 border-[#486824]/30 text-[#486824]'
+                  ? 'bg-[#B52328]/10 border-[#B52328]/30 text-[#B52328]'
+                  : 'bg-[#1E5C3E]/10 border-[#1E5C3E]/30 text-[#1E5C3E]'
               }`}
             >
               {feedbackMsg.error ? (
-                <AlertCircle className="w-4 h-4 text-[#D13525] shrink-0" />
+                <AlertCircle className="w-4 h-4 text-[#B52328] shrink-0" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-[#486824] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#1E5C3E] shrink-0" />
               )}
               <span className="font-semibold">{feedbackMsg.text}</span>
             </div>
@@ -306,10 +306,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 <div className="flex items-center gap-4 p-4 neo-inset rounded-2xl">
                   <div
                     className="relative w-20 h-20 rounded-2xl overflow-hidden bg-white border-2 shrink-0 flex items-center justify-center shadow-xs"
-                    style={{ borderColor: colorTag || '#F2C057' }}
+                    style={{ borderColor: colorTag || '#E6B84C' }}
                   >
                     {isProcessingPhoto ? (
-                      <RefreshCw className="w-6 h-6 text-[#4C3F54] animate-spin" />
+                      <RefreshCw className="w-6 h-6 text-[#143A2A] animate-spin" />
                     ) : avatarUrl ? (
                       <img
                         src={avatarUrl}
@@ -318,7 +318,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         onError={() => setAvatarUrl('')}
                       />
                     ) : (
-                      <User className="w-9 h-9 text-[#6E6575]" />
+                      <User className="w-9 h-9 text-[#5C6760]" />
                     )}
                   </div>
 
@@ -335,9 +335,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         type="button"
                         disabled={isProcessingPhoto}
                         onClick={() => fileInputRef.current?.click()}
-                        className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold bg-[#4C3F54] hover:bg-[#3B3042] text-white rounded-xl transition-all cursor-pointer shadow-xs disabled:opacity-50"
+                        className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold bg-[#143A2A] hover:bg-[#0E291D] text-white rounded-xl transition-all cursor-pointer shadow-xs disabled:opacity-50"
                       >
-                        <Camera className="w-3.5 h-3.5 text-[#F2C057]" />
+                        <Camera className="w-3.5 h-3.5 text-[#E6B84C]" />
                         <span>{avatarUrl ? 'Cambiar Foto' : 'Subir Foto'}</span>
                       </button>
 
@@ -345,14 +345,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         <button
                           type="button"
                           onClick={handleRemovePhoto}
-                          className="p-1.5 rounded-lg bg-white text-[#6E6575] hover:text-[#D13525] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-white text-[#5C6760] hover:text-[#B52328] transition-colors cursor-pointer"
                           title="Quitar foto"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       )}
                     </div>
-                    <p className="text-[10px] text-[#6E6575]">
+                    <p className="text-[10px] text-[#5C6760]">
                       Se comprime y almacena automáticamente en tu dispositivo (PNG, JPG o WebP).
                     </p>
                   </div>
@@ -361,7 +361,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 {/* Name & Title */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#231D27] mb-1">
+                    <label className="block text-xs font-bold text-[#1A241E] mb-1">
                       Nombre del Usuario / Titular
                     </label>
                     <input
@@ -370,12 +370,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej. Josmar Puerta"
-                      className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#4C3F54]"
+                      className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none focus:border-[#143A2A]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#231D27] mb-1">
+                    <label className="block text-xs font-bold text-[#1A241E] mb-1">
                       Cargo o Descripción
                     </label>
                     <input
@@ -383,14 +383,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="Ej. Finanzas S&S / Gerencia"
-                      className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#4C3F54]"
+                      className="w-full neo-inset rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none focus:border-[#143A2A]"
                     />
                   </div>
                 </div>
 
                 {/* Account Type Selector */}
                 <div>
-                  <label className="block text-xs font-bold text-[#231D27] mb-1.5">
+                  <label className="block text-xs font-bold text-[#1A241E] mb-1.5">
                     Tipo de Cuenta / Rubro
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -401,8 +401,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         onClick={() => setAccountType(t)}
                         className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center gap-1 cursor-pointer ${
                           accountType === t
-                            ? 'bg-[#4C3F54] border-[#4C3F54] text-white shadow-xs'
-                            : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
+                            ? 'bg-[#143A2A] border-[#143A2A] text-white shadow-xs'
+                            : 'neo-inset text-[#5C6760] hover:text-[#1A241E]'
                         }`}
                       >
                         <div>{getAccountTypeIcon(t)}</div>
@@ -414,7 +414,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
 
                 {/* Color Tag Selector */}
                 <div>
-                  <label className="block text-xs font-bold text-[#231D27] mb-1.5">
+                  <label className="block text-xs font-bold text-[#1A241E] mb-1.5">
                     Color Distintivo del Perfil
                   </label>
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -424,7 +424,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         key={c.color}
                         onClick={() => setColorTag(c.color)}
                         className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                          colorTag === c.color ? 'ring-2 ring-[#231D27] scale-110 shadow-xs' : 'opacity-75 hover:opacity-100'
+                          colorTag === c.color ? 'ring-2 ring-[#1A241E] scale-110 shadow-xs' : 'opacity-75 hover:opacity-100'
                         }`}
                         style={{ backgroundColor: c.color }}
                         title={c.label}
@@ -432,7 +432,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         {colorTag === c.color && (
                           <Check
                             className={`w-3.5 h-3.5 stroke-[3] ${
-                              c.color === '#F2C057' ? 'text-[#231D27]' : 'text-white'
+                              c.color === '#E6B84C' ? 'text-[#1A241E]' : 'text-white'
                             }`}
                           />
                         )}
@@ -443,7 +443,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
 
                 {/* Presets */}
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#6E6575] mb-1.5">
+                  <label className="block text-[11px] font-semibold text-[#5C6760] mb-1.5">
                     O elige una foto de galería predeterminada:
                   </label>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -459,8 +459,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         }}
                         className={`w-10 h-10 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                           avatarUrl === url
-                            ? 'border-[#486824] scale-105 shadow-xs'
-                            : 'border-[#4C3F54]/15 opacity-65 hover:opacity-100'
+                            ? 'border-[#1E5C3E] scale-105 shadow-xs'
+                            : 'border-[#143A2A]/15 opacity-65 hover:opacity-100'
                         }`}
                       >
                         <img src={url} alt={`Preset ${idx}`} className="w-full h-full object-cover" />
@@ -470,17 +470,17 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 </div>
 
                 {/* Action buttons */}
-                <div className="pt-3 flex items-center justify-end gap-2.5 border-t border-[#4C3F54]/10">
+                <div className="pt-3 flex items-center justify-end gap-2.5 border-t border-[#143A2A]/10">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="neo-circle px-4 py-2 text-xs font-semibold text-[#6E6575] hover:text-[#231D27] rounded-xl transition-colors cursor-pointer"
+                    className="neo-circle px-4 py-2 text-xs font-semibold text-[#5C6760] hover:text-[#1A241E] rounded-xl transition-colors cursor-pointer"
                   >
                     Cerrar
                   </button>
                   <button
                     type="submit"
-                    className="flex items-center gap-1.5 px-6 py-2.5 text-xs font-bold text-white bg-[#486824] hover:bg-[#39531C] rounded-xl transition-all shadow-sm cursor-pointer"
+                    className="flex items-center gap-1.5 px-6 py-2.5 text-xs font-bold text-white bg-[#1E5C3E] hover:bg-[#15452E] rounded-xl transition-all shadow-sm cursor-pointer"
                   >
                     <Check className="w-4 h-4" />
                     <span>Guardar Cambios</span>
@@ -493,10 +493,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               <div className="space-y-4 animate-in fade-in duration-200">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-xs font-bold text-[#231D27] block">
+                    <span className="text-xs font-bold text-[#1A241E] block">
                       Perfiles Almacenados en este Dispositivo
                     </span>
-                    <p className="text-[11px] text-[#6E6575]">
+                    <p className="text-[11px] text-[#5C6760]">
                       Cada perfil posee su propia contabilidad independiente.
                     </p>
                   </div>
@@ -504,7 +504,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                   {!showCreateForm && (
                     <button
                       onClick={() => setShowCreateForm(true)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#486824] hover:bg-[#39531C] text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1E5C3E] hover:bg-[#15452E] text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Crear Nuevo Perfil</span>
@@ -517,15 +517,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                     onSubmit={handleCreateNewProfile}
                     className="p-4 rounded-2xl neo-inset space-y-3 animate-in slide-in-from-top-3 duration-200"
                   >
-                    <div className="flex items-center justify-between pb-2 border-b border-[#4C3F54]/10">
-                      <span className="text-xs font-bold text-[#231D27] flex items-center gap-1.5">
-                        <Plus className="w-4 h-4 text-[#486824]" />
+                    <div className="flex items-center justify-between pb-2 border-b border-[#143A2A]/10">
+                      <span className="text-xs font-bold text-[#1A241E] flex items-center gap-1.5">
+                        <Plus className="w-4 h-4 text-[#1E5C3E]" />
                         Registrar Nuevo Perfil Financiero
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowCreateForm(false)}
-                        className="text-[#6E6575] hover:text-[#231D27] cursor-pointer"
+                        className="text-[#5C6760] hover:text-[#1A241E] cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -533,7 +533,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-[#231D27] mb-1">
+                        <label className="block text-xs font-bold text-[#1A241E] mb-1">
                           Nombre del Perfil *
                         </label>
                         <input
@@ -542,12 +542,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                           value={newProfileName}
                           onChange={(e) => setNewProfileName(e.target.value)}
                           placeholder="Ej. Mi Negocio / Tienda..."
-                          className="w-full bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#4C3F54]"
+                          className="w-full bg-white border border-[#143A2A]/15 rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none focus:border-[#143A2A]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-[#231D27] mb-1">
+                        <label className="block text-xs font-bold text-[#1A241E] mb-1">
                           Descripción o Rubro
                         </label>
                         <input
@@ -555,13 +555,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                           value={newProfileTitle}
                           onChange={(e) => setNewProfileTitle(e.target.value)}
                           placeholder="Ej. Venta de Repuestos..."
-                          className="w-full bg-white border border-[#4C3F54]/15 rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none focus:border-[#4C3F54]"
+                          className="w-full bg-white border border-[#143A2A]/15 rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none focus:border-[#143A2A]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#231D27] mb-1">
+                      <label className="block text-xs font-bold text-[#1A241E] mb-1">
                         Tipo de Perfil
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -572,8 +572,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                             onClick={() => setNewProfileAccountType(t)}
                             className={`p-2 rounded-xl border text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                               newProfileAccountType === t
-                                ? 'bg-[#4C3F54] border-[#4C3F54] text-white font-bold'
-                                : 'bg-white border-[#4C3F54]/12 text-[#6E6575] hover:text-[#231D27]'
+                                ? 'bg-[#143A2A] border-[#143A2A] text-white font-bold'
+                                : 'bg-white border-[#143A2A]/12 text-[#5C6760] hover:text-[#1A241E]'
                             }`}
                           >
                             {getAccountTypeIcon(t)}
@@ -587,13 +587,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                       <button
                         type="button"
                         onClick={() => setShowCreateForm(false)}
-                        className="px-3 py-1.5 text-xs text-[#6E6575] hover:text-[#231D27] rounded-xl cursor-pointer"
+                        className="px-3 py-1.5 text-xs text-[#5C6760] hover:text-[#1A241E] rounded-xl cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
-                        className="px-4 py-1.5 text-xs font-bold text-white bg-[#486824] hover:bg-[#39531C] rounded-xl shadow-xs cursor-pointer"
+                        className="px-4 py-1.5 text-xs font-bold text-white bg-[#1E5C3E] hover:bg-[#15452E] rounded-xl shadow-xs cursor-pointer"
                       >
                         Crear y Activar
                       </button>
@@ -609,31 +609,31 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                         key={p.id}
                         className={`p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                           isCurrent
-                            ? 'bg-[#F4F2EE] border-[#4C3F54]'
-                            : 'bg-white border-[#4C3F54]/10 hover:border-[#4C3F54]/40'
+                            ? 'bg-[#F4F1EA] border-[#143A2A]'
+                            : 'bg-white border-[#143A2A]/10 hover:border-[#143A2A]/40'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
                             className="w-10 h-10 rounded-xl overflow-hidden bg-white border-2 flex items-center justify-center shrink-0"
-                            style={{ borderColor: p.colorTag || '#F2C057' }}
+                            style={{ borderColor: p.colorTag || '#E6B84C' }}
                           >
                             {p.avatarUrl ? (
                               <img src={p.avatarUrl} alt={p.name} className="w-full h-full object-cover" />
                             ) : (
-                              <User className="w-5 h-5 text-[#6E6575]" />
+                              <User className="w-5 h-5 text-[#5C6760]" />
                             )}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-[#231D27] truncate">{p.name}</span>
+                              <span className="text-xs font-bold text-[#1A241E] truncate">{p.name}</span>
                               {isCurrent && (
-                                <span className="text-[9px] font-mono font-bold text-white bg-[#486824] px-1.5 py-0.5 rounded">
+                                <span className="text-[9px] font-mono font-bold text-white bg-[#1E5C3E] px-1.5 py-0.5 rounded">
                                   ACTIVO
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-[#6E6575] block truncate">{p.title}</span>
+                            <span className="text-[10px] text-[#5C6760] block truncate">{p.title}</span>
                           </div>
                         </div>
 
@@ -642,7 +642,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                             <button
                               type="button"
                               onClick={() => switchProfile(p.id)}
-                              className="px-3 py-1 text-xs font-bold text-[#4C3F54] hover:bg-[#4C3F54] hover:text-white rounded-xl border border-[#4C3F54]/30 cursor-pointer transition-colors"
+                              className="px-3 py-1 text-xs font-bold text-[#143A2A] hover:bg-[#143A2A] hover:text-white rounded-xl border border-[#143A2A]/30 cursor-pointer transition-colors"
                             >
                               Activar
                             </button>
@@ -651,7 +651,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                             <button
                               type="button"
                               onClick={() => handleDelete(p.id)}
-                              className="p-1.5 text-[#6E6575] hover:text-[#D13525] transition-colors cursor-pointer"
+                              className="p-1.5 text-[#5C6760] hover:text-[#B52328] transition-colors cursor-pointer"
                               title="Eliminar perfil"
                             >
                               <Trash2 className="w-3.5 h-3.5" />

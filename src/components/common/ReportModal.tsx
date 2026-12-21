@@ -424,15 +424,15 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div
-        className="fixed inset-0 bg-[#231D27]/65 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#1A241E]/65 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative bg-white border border-[#4C3F54]/15 rounded-3xl w-full max-w-3xl shadow-2xl z-10 max-h-[94vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        {/* Header Fig #4C3F54 */}
-        <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+      <div className="relative bg-white border border-[#143A2A]/15 rounded-3xl w-full max-w-3xl shadow-2xl z-10 max-h-[94vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        {/* Header Fig #143A2A */}
+        <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#F2C057] text-[#231D27] font-bold flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#E6B84C] text-[#1A241E] font-bold flex items-center justify-center shrink-0">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
@@ -457,45 +457,45 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
           {/* Snapshot Summary Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="neo-inset rounded-2xl p-3">
-              <span className="text-[10px] uppercase font-bold text-[#6E6575] block">Saldo Neto</span>
+              <span className="text-[10px] uppercase font-bold text-[#5C6760] block">Saldo Neto</span>
               <p
                 className={`text-sm sm:text-base font-bold font-mono tabular-nums ${
-                  netAvailableBalanceUSD >= 0 ? 'text-[#486824]' : 'text-[#D13525]'
+                  netAvailableBalanceUSD >= 0 ? 'text-[#1E5C3E]' : 'text-[#B52328]'
                 }`}
               >
                 {formatUSD(netAvailableBalanceUSD)}
               </p>
-              <p className="text-[10px] font-mono text-[#6E6575] truncate">
+              <p className="text-[10px] font-mono text-[#5C6760] truncate">
                 {formatBs(calcBs(netAvailableBalanceUSD, bcvRate))}
               </p>
             </div>
 
             <div className="neo-inset rounded-2xl p-3">
-              <span className="text-[10px] uppercase font-bold text-[#6E6575] block">Total Ingresos</span>
-              <p className="text-sm sm:text-base font-bold font-mono text-[#486824] tabular-nums">
+              <span className="text-[10px] uppercase font-bold text-[#5C6760] block">Total Ingresos</span>
+              <p className="text-sm sm:text-base font-bold font-mono text-[#1E5C3E] tabular-nums">
                 +{formatUSD(totalIncomeUSD)}
               </p>
-              <p className="text-[10px] font-mono text-[#6E6575] truncate">
+              <p className="text-[10px] font-mono text-[#5C6760] truncate">
                 {data.incomes.length} registrados
               </p>
             </div>
 
             <div className="neo-inset rounded-2xl p-3">
-              <span className="text-[10px] uppercase font-bold text-[#6E6575] block">Egresos Pagados</span>
-              <p className="text-sm sm:text-base font-bold font-mono text-[#D13525] tabular-nums">
+              <span className="text-[10px] uppercase font-bold text-[#5C6760] block">Egresos Pagados</span>
+              <p className="text-sm sm:text-base font-bold font-mono text-[#B52328] tabular-nums">
                 -{formatUSD(totalExpensesPaidUSD)}
               </p>
-              <p className="text-[10px] font-mono text-[#6E6575] truncate">
+              <p className="text-[10px] font-mono text-[#5C6760] truncate">
                 {data.expenses.filter((e) => e.status === 'pagado').length} pagados
               </p>
             </div>
 
             <div className="neo-inset rounded-2xl p-3">
-              <span className="text-[10px] uppercase font-bold text-[#6E6575] block">Tasa BCV Oficial</span>
-              <p className="text-sm sm:text-base font-bold font-mono text-[#C98E1D] tabular-nums">
+              <span className="text-[10px] uppercase font-bold text-[#5C6760] block">Tasa BCV Oficial</span>
+              <p className="text-sm sm:text-base font-bold font-mono text-[#9E7416] tabular-nums">
                 Bs. {bcvRate.toFixed(2)}
               </p>
-              <p className="text-[10px] font-mono text-[#6E6575] truncate">Vigente en sistema</p>
+              <p className="text-[10px] font-mono text-[#5C6760] truncate">Vigente en sistema</p>
             </div>
           </div>
 
@@ -505,8 +505,8 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
               onClick={() => setActiveTab('csv_history')}
               className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'csv_history'
-                  ? 'bg-[#4C3F54] text-white shadow-xs'
-                  : 'text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#143A2A] text-white shadow-xs'
+                  : 'text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <Table className="w-4 h-4 shrink-0" />
@@ -517,8 +517,8 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
               onClick={() => setActiveTab('executive_excel')}
               className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'executive_excel'
-                  ? 'bg-[#4C3F54] text-white shadow-xs'
-                  : 'text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#143A2A] text-white shadow-xs'
+                  : 'text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <FileSpreadsheet className="w-4 h-4 shrink-0" />
@@ -529,8 +529,8 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
               onClick={() => setActiveTab('whatsapp')}
               className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'whatsapp'
-                  ? 'bg-[#486824] text-white shadow-xs'
-                  : 'text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#1E5C3E] text-white shadow-xs'
+                  : 'text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <Share2 className="w-4 h-4 shrink-0" />
@@ -545,14 +545,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                 <div className="neo-inset rounded-2xl p-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#486824]/15 text-[#486824] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#1E5C3E]/15 text-[#1E5C3E] flex items-center justify-center shrink-0">
                         <Table className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="font-display text-sm font-bold text-[#231D27]">
+                        <h4 className="font-display text-sm font-bold text-[#1A241E]">
                           Exportación de Historial Contable (.CSV)
                         </h4>
-                        <p className="text-xs text-[#6E6575] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#5C6760] mt-1 leading-relaxed">
                           Exporta cada movimiento en formato tabular plano con naturaleza contable, categorías, estados, montos en USD y cálculo oficial en Bs. BCV.
                         </p>
                       </div>
@@ -561,7 +561,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                     <button
                       onClick={handleExportTransactionHistoryCSV}
                       disabled={filteredTransactions.length === 0}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs transition-all shadow-sm cursor-pointer bg-[#486824] hover:bg-[#39531C] text-white shrink-0 disabled:opacity-50"
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs transition-all shadow-sm cursor-pointer bg-[#1E5C3E] hover:bg-[#15452E] text-white shrink-0 disabled:opacity-50"
                     >
                       {csvExportSuccess ? (
                         <>
@@ -581,24 +581,24 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                 {/* Filters */}
                 <div className="neo-inset rounded-2xl p-3.5 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#231D27] flex items-center gap-1.5">
-                      <Filter className="w-3.5 h-3.5 text-[#4C3F54]" />
+                    <span className="text-xs font-bold text-[#1A241E] flex items-center gap-1.5">
+                      <Filter className="w-3.5 h-3.5 text-[#143A2A]" />
                       Parámetros de Exportación
                     </span>
-                    <span className="text-[11px] text-[#6E6575] font-mono">
-                      <strong className="text-[#231D27]">{filteredMetrics.count}</strong> transacciones
+                    <span className="text-[11px] text-[#5C6760] font-mono">
+                      <strong className="text-[#1A241E]">{filteredMetrics.count}</strong> transacciones
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#6E6575] mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-[#5C6760] mb-1">
                         Tipo
                       </label>
                       <select
                         value={csvTypeFilter}
                         onChange={(e) => setCsvTypeFilter(e.target.value as 'all' | 'cashflow' | 'income_expense' | 'pending')}
-                        className="w-full bg-white border border-[#4C3F54]/15 text-xs text-[#231D27] rounded-xl px-2.5 py-1.5 focus:border-[#4C3F54] focus:outline-none cursor-pointer"
+                        className="w-full bg-white border border-[#143A2A]/15 text-xs text-[#1A241E] rounded-xl px-2.5 py-1.5 focus:border-[#143A2A] focus:outline-none cursor-pointer"
                       >
                         <option value="all">Todas ({allTransactions.length})</option>
                         <option value="cashflow">Solo Flujo Real</option>
@@ -608,13 +608,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                     </div>
 
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#6E6575] mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-[#5C6760] mb-1">
                         Período
                       </label>
                       <select
                         value={csvDateRange}
                         onChange={(e) => setCsvDateRange(e.target.value as 'all' | 'current_month' | 'last_30_days' | 'current_year')}
-                        className="w-full bg-white border border-[#4C3F54]/15 text-xs text-[#231D27] rounded-xl px-2.5 py-1.5 focus:border-[#4C3F54] focus:outline-none cursor-pointer"
+                        className="w-full bg-white border border-[#143A2A]/15 text-xs text-[#1A241E] rounded-xl px-2.5 py-1.5 focus:border-[#143A2A] focus:outline-none cursor-pointer"
                       >
                         <option value="all">Todo el Historial</option>
                         <option value="current_month">Mes Actual</option>
@@ -624,13 +624,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                     </div>
 
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#6E6575] mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-[#5C6760] mb-1">
                         Separador CSV
                       </label>
                       <select
                         value={csvDelimiter}
                         onChange={(e) => setCsvDelimiter(e.target.value as ';' | ',')}
-                        className="w-full bg-white border border-[#4C3F54]/15 text-xs text-[#231D27] rounded-xl px-2.5 py-1.5 focus:border-[#4C3F54] focus:outline-none cursor-pointer font-mono"
+                        className="w-full bg-white border border-[#143A2A]/15 text-xs text-[#1A241E] rounded-xl px-2.5 py-1.5 focus:border-[#143A2A] focus:outline-none cursor-pointer font-mono"
                       >
                         <option value=";">Punto y coma (;)</option>
                         <option value=",">Coma (,)</option>
@@ -638,13 +638,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                     </div>
 
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#6E6575] mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-[#5C6760] mb-1">
                         Orden
                       </label>
                       <select
                         value={csvSortOrder}
                         onChange={(e) => setCsvSortOrder(e.target.value as 'desc' | 'asc')}
-                        className="w-full bg-white border border-[#4C3F54]/15 text-xs text-[#231D27] rounded-xl px-2.5 py-1.5 focus:border-[#4C3F54] focus:outline-none cursor-pointer"
+                        className="w-full bg-white border border-[#143A2A]/15 text-xs text-[#1A241E] rounded-xl px-2.5 py-1.5 focus:border-[#143A2A] focus:outline-none cursor-pointer"
                       >
                         <option value="desc">Más recientes</option>
                         <option value="asc">Ascendente</option>
@@ -652,24 +652,24 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#4C3F54]/10">
-                    <div className="bg-white p-2 rounded-xl border border-[#4C3F54]/10">
-                      <span className="text-[10px] text-[#6E6575] block">Entradas</span>
-                      <span className="text-xs font-bold text-[#486824] font-mono tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#143A2A]/10">
+                    <div className="bg-white p-2 rounded-xl border border-[#143A2A]/10">
+                      <span className="text-[10px] text-[#5C6760] block">Entradas</span>
+                      <span className="text-xs font-bold text-[#1E5C3E] font-mono tabular-nums">
                         +{formatUSD(filteredMetrics.creditsUSD)}
                       </span>
                     </div>
-                    <div className="bg-white p-2 rounded-xl border border-[#4C3F54]/10">
-                      <span className="text-[10px] text-[#6E6575] block">Salidas</span>
-                      <span className="text-xs font-bold text-[#D13525] font-mono tabular-nums">
+                    <div className="bg-white p-2 rounded-xl border border-[#143A2A]/10">
+                      <span className="text-[10px] text-[#5C6760] block">Salidas</span>
+                      <span className="text-xs font-bold text-[#B52328] font-mono tabular-nums">
                         -{formatUSD(filteredMetrics.debitsUSD)}
                       </span>
                     </div>
-                    <div className="bg-white p-2 rounded-xl border border-[#4C3F54]/10">
-                      <span className="text-[10px] text-[#6E6575] block">Neto</span>
+                    <div className="bg-white p-2 rounded-xl border border-[#143A2A]/10">
+                      <span className="text-[10px] text-[#5C6760] block">Neto</span>
                       <span
                         className={`text-xs font-bold font-mono tabular-nums ${
-                          filteredMetrics.netUSD >= 0 ? 'text-[#486824]' : 'text-[#D13525]'
+                          filteredMetrics.netUSD >= 0 ? 'text-[#1E5C3E]' : 'text-[#B52328]'
                         }`}
                       >
                         {formatUSD(filteredMetrics.netUSD)}
@@ -681,23 +681,23 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                 {/* Preview Table */}
                 <div className="neo-inset rounded-2xl p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#231D27] flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-[#4C3F54]" />
+                    <span className="text-xs font-bold text-[#1A241E] flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#143A2A]" />
                       Vista Previa
                     </span>
-                    <span className="text-[10px] text-[#6E6575]">
+                    <span className="text-[10px] text-[#5C6760]">
                       Mostrando hasta 5 de {filteredTransactions.length} filas
                     </span>
                   </div>
 
                   {filteredTransactions.length === 0 ? (
-                    <div className="text-center py-6 bg-white rounded-xl border border-[#4C3F54]/10 text-[#6E6575] text-xs">
+                    <div className="text-center py-6 bg-white rounded-xl border border-[#143A2A]/10 text-[#5C6760] text-xs">
                       No hay transacciones que coincidan con los filtros seleccionados.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto rounded-xl border border-[#4C3F54]/10 bg-white">
-                      <table className="w-full text-left text-[11px] text-[#231D27]">
-                        <thead className="bg-[#4C3F54] text-white uppercase text-[9px] tracking-wider font-bold">
+                    <div className="overflow-x-auto rounded-xl border border-[#143A2A]/10 bg-white">
+                      <table className="w-full text-left text-[11px] text-[#1A241E]">
+                        <thead className="bg-[#143A2A] text-white uppercase text-[9px] tracking-wider font-bold">
                           <tr>
                             <th className="py-2 px-2.5">Fecha</th>
                             <th className="py-2 px-2.5">Tipo</th>
@@ -707,48 +707,48 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                             <th className="py-2 px-2.5 text-center">Estado</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#4C3F54]/8">
+                        <tbody className="divide-y divide-[#143A2A]/8">
                           {filteredTransactions.slice(0, 5).map((t) => (
-                            <tr key={t.id} className="hover:bg-[#F4F2EE]/70 transition-colors">
-                              <td className="py-2 px-2.5 font-mono text-[#6E6575] whitespace-nowrap">
+                            <tr key={t.id} className="hover:bg-[#F4F1EA]/70 transition-colors">
+                              <td className="py-2 px-2.5 font-mono text-[#5C6760] whitespace-nowrap">
                                 {t.date}
                               </td>
                               <td className="py-2 px-2.5 whitespace-nowrap font-bold text-[10px]">
                                 <span
                                   className={
                                     t.type === 'INGRESO' || t.type === 'COBRO'
-                                      ? 'text-[#486824]'
-                                      : 'text-[#D13525]'
+                                      ? 'text-[#1E5C3E]'
+                                      : 'text-[#B52328]'
                                   }
                                 >
                                   {t.typeLabel}
                                 </span>
                               </td>
                               <td className="py-2 px-2.5 max-w-[180px] truncate">
-                                <p className="font-semibold text-[#231D27] truncate">{t.description}</p>
-                                <p className="text-[10px] text-[#6E6575] truncate">{t.category}</p>
+                                <p className="font-semibold text-[#1A241E] truncate">{t.description}</p>
+                                <p className="text-[10px] text-[#5C6760] truncate">{t.category}</p>
                               </td>
                               <td
                                 className={`py-2 px-2.5 text-right font-mono font-bold whitespace-nowrap tabular-nums ${
                                   t.signedUSD > 0
-                                    ? 'text-[#486824]'
+                                    ? 'text-[#1E5C3E]'
                                     : t.signedUSD < 0
-                                    ? 'text-[#D13525]'
-                                    : 'text-[#6E6575]'
+                                    ? 'text-[#B52328]'
+                                    : 'text-[#5C6760]'
                                 }`}
                               >
                                 {t.signedUSD > 0 ? '+' : ''}
                                 {formatUSD(t.amountUSD)}
                               </td>
-                              <td className="py-2 px-2.5 text-right font-mono text-[#6E6575] text-[10px] whitespace-nowrap tabular-nums">
+                              <td className="py-2 px-2.5 text-right font-mono text-[#5C6760] text-[10px] whitespace-nowrap tabular-nums">
                                 {formatBs(t.amountBs)}
                               </td>
                               <td className="py-2 px-2.5 text-center whitespace-nowrap">
                                 <span
                                   className={`text-[9px] font-bold ${
                                     t.status === 'PAGADO' || t.status === 'COBRADO'
-                                      ? 'text-[#486824]'
-                                      : 'text-[#C98E1D]'
+                                      ? 'text-[#1E5C3E]'
+                                      : 'text-[#9E7416]'
                                   }`}
                                 >
                                   {t.status}
@@ -768,14 +768,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
               <div className="space-y-3 animate-in fade-in duration-200">
                 <div className="neo-inset rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#486824]/15 text-[#486824] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#1E5C3E]/15 text-[#1E5C3E] flex items-center justify-center shrink-0">
                       <FileSpreadsheet className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-[#231D27]">
+                      <h4 className="font-display text-sm font-bold text-[#1A241E]">
                         Reporte Financiero Ejecutivo
                       </h4>
-                      <p className="text-xs text-[#6E6575] mt-0.5">
+                      <p className="text-xs text-[#5C6760] mt-0.5">
                         Descarga una planilla estructurada por secciones con balance general, ingresos, egresos, cuentas por cobrar y deudas activas.
                       </p>
                     </div>
@@ -783,7 +783,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
 
                   <button
                     onClick={handleExportExcel}
-                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1E5C3E] hover:bg-[#15452E] text-white font-bold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Descargar Balance Excel</span>
@@ -791,25 +791,25 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                 </div>
 
                 <div className="neo-inset rounded-2xl p-4 space-y-3">
-                  <span className="text-xs font-bold text-[#231D27] block">
+                  <span className="text-xs font-bold text-[#1A241E] block">
                     Estructura del Archivo Ejecutivo:
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#231D27]">
-                    <div className="bg-white p-2.5 rounded-xl border border-[#4C3F54]/10 flex items-center justify-between">
-                      <span className="text-[#6E6575]">1. Resumen de Saldos y BCV</span>
-                      <span className="text-[#486824] font-mono font-bold">8 Métricas</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1A241E]">
+                    <div className="bg-white p-2.5 rounded-xl border border-[#143A2A]/10 flex items-center justify-between">
+                      <span className="text-[#5C6760]">1. Resumen de Saldos y BCV</span>
+                      <span className="text-[#1E5C3E] font-mono font-bold">8 Métricas</span>
                     </div>
-                    <div className="bg-white p-2.5 rounded-xl border border-[#4C3F54]/10 flex items-center justify-between">
-                      <span className="text-[#6E6575]">2. Tabla de Ingresos</span>
-                      <span className="text-[#231D27] font-mono font-bold">{data.incomes.length} filas</span>
+                    <div className="bg-white p-2.5 rounded-xl border border-[#143A2A]/10 flex items-center justify-between">
+                      <span className="text-[#5C6760]">2. Tabla de Ingresos</span>
+                      <span className="text-[#1A241E] font-mono font-bold">{data.incomes.length} filas</span>
                     </div>
-                    <div className="bg-white p-2.5 rounded-xl border border-[#4C3F54]/10 flex items-center justify-between">
-                      <span className="text-[#6E6575]">3. Tabla de Egresos</span>
-                      <span className="text-[#231D27] font-mono font-bold">{data.expenses.length} filas</span>
+                    <div className="bg-white p-2.5 rounded-xl border border-[#143A2A]/10 flex items-center justify-between">
+                      <span className="text-[#5C6760]">3. Tabla de Egresos</span>
+                      <span className="text-[#1A241E] font-mono font-bold">{data.expenses.length} filas</span>
                     </div>
-                    <div className="bg-white p-2.5 rounded-xl border border-[#4C3F54]/10 flex items-center justify-between">
-                      <span className="text-[#6E6575]">4. Cobrar &amp; Deudas</span>
-                      <span className="text-[#231D27] font-mono font-bold">
+                    <div className="bg-white p-2.5 rounded-xl border border-[#143A2A]/10 flex items-center justify-between">
+                      <span className="text-[#5C6760]">4. Cobrar &amp; Deudas</span>
+                      <span className="text-[#1A241E] font-mono font-bold">
                         {data.receivables.length + data.debts.length} filas
                       </span>
                     </div>
@@ -821,14 +821,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
             {activeTab === 'whatsapp' && (
               <div className="neo-inset rounded-2xl p-4 sm:p-5 space-y-3 animate-in fade-in duration-200">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#486824]/15 text-[#486824] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#1E5C3E]/15 text-[#1E5C3E] flex items-center justify-center shrink-0">
                     <Share2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-display text-sm font-bold text-[#231D27]">
+                    <h4 className="font-display text-sm font-bold text-[#1A241E]">
                       Compartir Balance por WhatsApp
                     </h4>
-                    <p className="text-xs text-[#6E6575] mt-0.5">
+                    <p className="text-xs text-[#5C6760] mt-0.5">
                       Envía el resumen estructurado a tu propio chat, socios, contadores o clientes.
                     </p>
                   </div>
@@ -836,7 +836,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#231D27] mb-1">
+                    <label className="block text-[11px] font-bold text-[#1A241E] mb-1">
                       Número de WhatsApp (Opcional):
                     </label>
                     <input
@@ -844,14 +844,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
                       value={targetPhone}
                       onChange={(e) => setTargetPhone(e.target.value)}
                       placeholder="Ej: +58 414 1234567"
-                      className="w-full bg-white border border-[#4C3F54]/15 focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                      className="w-full bg-white border border-[#143A2A]/15 focus:border-[#1E5C3E] rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none"
                     />
                   </div>
 
                   <div className="flex items-end gap-2">
                     <button
                       onClick={handleShareWhatsApp}
-                      className="flex-1 py-2 px-3 bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 py-2 px-3 bg-[#1E5C3E] hover:bg-[#15452E] text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Enviar por WhatsApp</span>
@@ -859,20 +859,20 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
 
                     <button
                       onClick={handleCopyText}
-                      className="py-2 px-3 bg-white hover:bg-[#4C3F54] text-[#231D27] hover:text-white text-xs font-bold rounded-xl border border-[#4C3F54]/15 transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="py-2 px-3 bg-white hover:bg-[#143A2A] text-[#1A241E] hover:text-white text-xs font-bold rounded-xl border border-[#143A2A]/15 transition-colors flex items-center gap-1.5 cursor-pointer"
                       title="Copiar texto formateado"
                     >
-                      {copied ? <Check className="w-3.5 h-3.5 text-[#486824]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-[#1E5C3E]" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? '¡Copiado!' : 'Copiar'}</span>
                     </button>
                   </div>
                 </div>
 
                 <div className="mt-3">
-                  <span className="text-[10px] uppercase font-bold text-[#6E6575] block mb-1">
+                  <span className="text-[10px] uppercase font-bold text-[#5C6760] block mb-1">
                     Vista previa del mensaje:
                   </span>
-                  <pre className="p-3 bg-white border border-[#4C3F54]/10 rounded-xl text-[11px] text-[#231D27] font-mono whitespace-pre-wrap max-h-36 overflow-y-auto leading-relaxed">
+                  <pre className="p-3 bg-white border border-[#143A2A]/10 rounded-xl text-[11px] text-[#1A241E] font-mono whitespace-pre-wrap max-h-36 overflow-y-auto leading-relaxed">
                     {generateWhatsAppText()}
                   </pre>
                 </div>
@@ -881,18 +881,18 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose }) => 
           </div>
 
           {/* Footer */}
-          <div className="mt-4 pt-3 border-t border-[#4C3F54]/10 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[11px] text-[#6E6575]">
-              <Receipt className="w-3.5 h-3.5 text-[#486824]" />
+          <div className="mt-4 pt-3 border-t border-[#143A2A]/10 flex items-center justify-between">
+            <div className="flex items-center gap-2 text-[11px] text-[#5C6760]">
+              <Receipt className="w-3.5 h-3.5 text-[#1E5C3E]" />
               <span>
                 Total registros en sistema:{' '}
-                <strong className="text-[#231D27] font-mono">{allTransactions.length}</strong>
+                <strong className="text-[#1A241E] font-mono">{allTransactions.length}</strong>
               </span>
             </div>
 
             <button
               onClick={onClose}
-              className="px-5 py-2 bg-[#4C3F54] hover:bg-[#3B3042] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="px-5 py-2 bg-[#143A2A] hover:bg-[#0E291D] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               Cerrar
             </button>

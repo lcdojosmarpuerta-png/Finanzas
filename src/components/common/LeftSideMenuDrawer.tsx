@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { ActiveModule } from '../../types/finance.ts';
+import { HollyCornerAccent } from './ChristmasDecor.tsx';
 
 interface LeftSideMenuDrawerProps {
   isOpen: boolean;
@@ -41,21 +42,23 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
     <div className="fixed inset-0 z-50 flex">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#231D27]/55 backdrop-blur-xs transition-opacity animate-in fade-in duration-150"
+        className="fixed inset-0 bg-[#0E291D]/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Panel Desplegable Izquierdo en tono Fig (#4C3F54) */}
+      {/* Panel Desplegable Izquierdo en Verde Pino (#143A2A) con ramillete de acebo */}
       <aside
         aria-label="Menú lateral desplegable"
-        className="relative z-10 w-72 max-w-[82vw] h-full bg-[#4C3F54] text-white border-r border-white/10 flex flex-col justify-between p-5 shadow-2xl animate-in slide-in-from-left duration-200"
+        className="relative z-10 w-72 max-w-[82vw] h-full bg-[#143A2A] text-white border-r border-[#E6B84C]/25 flex flex-col justify-between p-5 shadow-2xl overflow-hidden animate-in slide-in-from-left duration-200"
       >
-        <div>
+        <HollyCornerAccent position="bottom-right" className="opacity-55" />
+
+        <div className="relative z-10">
           {/* Cabecera del Menú Lateral */}
           <div className="flex items-center justify-between pb-4 border-b border-white/12">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl border border-[#F2C057]/40 bg-white/10 p-0.5 overflow-hidden shrink-0">
+              <div className="w-9 h-9 rounded-xl border border-[#E6B84C]/50 bg-white/10 p-0.5 overflow-hidden shrink-0">
                 <img
                   src="/assets/aistudio/1793538153071_d5b55930.jpg"
                   alt="Finanzas S&S"
@@ -65,7 +68,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               </div>
               <div>
                 <span className="font-display text-base font-bold text-white block leading-none">
-                  Finanzas <span className="text-[#F2C057]">S&amp;S</span>
+                  Finanzas <span className="text-[#E6B84C]">S&amp;S</span>
                 </span>
                 <span className="text-[11px] text-white/65 mt-1 block">Menú principal</span>
               </div>
@@ -74,7 +77,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-xl bg-white/10 hover:bg-[#F2C057] hover:text-[#231D27] flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-white/10 hover:bg-[#E6B84C] hover:text-[#1A241E] flex items-center justify-center text-white transition-colors cursor-pointer"
               aria-label="Cerrar menú"
             >
               <X className="w-4 h-4" />
@@ -89,7 +92,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               onClick={() => handleSelectModule('deudas')}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer group ${
                 activeModule === 'deudas'
-                  ? 'bg-[#F2C057] text-[#231D27] font-bold shadow-xs'
+                  ? 'bg-[#E6B84C] text-[#1A241E] font-bold shadow-xs'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -101,7 +104,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
                 {activeDebtsCount > 0 && (
                   <span
                     className={`font-mono text-[11px] font-bold ${
-                      activeModule === 'deudas' ? 'text-[#231D27]' : 'text-[#F2C057]'
+                      activeModule === 'deudas' ? 'text-[#1A241E]' : 'text-[#E6B84C]'
                     }`}
                   >
                     {activeDebtsCount}
@@ -117,7 +120,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               onClick={() => handleSelectModule('calendario')}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer group ${
                 activeModule === 'calendario'
-                  ? 'bg-[#F2C057] text-[#231D27] font-bold shadow-xs'
+                  ? 'bg-[#E6B84C] text-[#1A241E] font-bold shadow-xs'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -134,7 +137,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               onClick={() => handleSelectModule('cobrar')}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer group ${
                 activeModule === 'cobrar'
-                  ? 'bg-[#F2C057] text-[#231D27] font-bold shadow-xs'
+                  ? 'bg-[#E6B84C] text-[#1A241E] font-bold shadow-xs'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -146,7 +149,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
                 {pendingReceivablesCount > 0 && (
                   <span
                     className={`font-mono text-[11px] font-bold ${
-                      activeModule === 'cobrar' ? 'text-[#231D27]' : 'text-[#F2C057]'
+                      activeModule === 'cobrar' ? 'text-[#1A241E]' : 'text-[#E6B84C]'
                     }`}
                   >
                     {pendingReceivablesCount}
@@ -168,7 +171,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
-                <FileJson className="w-4 h-4 text-[#F2C057]" />
+                <FileJson className="w-4 h-4 text-[#E6B84C]" />
                 <span>Copia de seguridad</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
@@ -184,7 +187,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
               className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
-                <Info className="w-4 h-4 text-[#F2C057]" />
+                <Info className="w-4 h-4 text-[#E6B84C]" />
                 <span>Información de la app</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
@@ -193,14 +196,14 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
         </div>
 
         {/* 6. Cerrar sesión */}
-        <div className="pt-4 border-t border-white/12">
+        <div className="relative z-10 pt-4 border-t border-white/12">
           <button
             type="button"
             onClick={() => {
               onClose();
               onLogout();
             }}
-            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold bg-[#D13525] hover:bg-[#B12B1D] text-white transition-all cursor-pointer group shadow-sm active:scale-[0.98]"
+            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold bg-[#B52328] hover:bg-[#8E1A1E] text-white transition-all cursor-pointer group shadow-sm active:scale-[0.98]"
           >
             <div className="flex items-center gap-2.5">
               <LogOut className="w-4 h-4" />

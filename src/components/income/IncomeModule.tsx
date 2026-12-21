@@ -19,6 +19,7 @@ import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { IncomeItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
 import { UserProfileBar } from '../common/UserProfileBar.tsx';
+import { HollyCornerAccent } from '../common/ChristmasDecor.tsx';
 
 interface IncomeModuleProps {
   onOpenCategories: () => void;
@@ -228,7 +229,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
           <button
             type="button"
             onClick={() => setIsFormOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1E5C3E] hover:bg-[#15452E] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-sm whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Nuevo Ingreso</span>
@@ -237,17 +238,17 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
           <button
             type="button"
             onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#4C3F54]/12 text-[#231D27] hover:border-[#486824]/50 font-medium text-xs transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#143A2A]/12 text-[#1A241E] hover:border-[#1E5C3E]/50 font-medium text-xs transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
             title={`Cambiar orden cronológico (${sortOrder === 'asc' ? 'Ascendente' : 'Descendente'})`}
           >
             {sortOrder === 'asc' ? (
-              <ArrowUp className="w-3.5 h-3.5 text-[#486824]" />
+              <ArrowUp className="w-3.5 h-3.5 text-[#1E5C3E]" />
             ) : (
-              <ArrowDown className="w-3.5 h-3.5 text-[#486824]" />
+              <ArrowDown className="w-3.5 h-3.5 text-[#1E5C3E]" />
             )}
-            <span className="text-[#6E6575]">
+            <span className="text-[#5C6760]">
               Orden:{' '}
-              <strong className="text-[#231D27] font-mono">
+              <strong className="text-[#1A241E] font-mono">
                 {sortOrder === 'asc' ? 'Ascendente' : 'Descendente'}
               </strong>
             </span>
@@ -258,7 +259,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
           <button
             type="button"
             onClick={() => setConfirmClearOpen(true)}
-            className="p-2.5 text-[#6E6575] hover:text-[#D13525] bg-white border border-[#4C3F54]/12 hover:border-[#D13525]/35 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
+            className="p-2.5 text-[#5C6760] hover:text-[#B52328] bg-white border border-[#143A2A]/12 hover:border-[#B52328]/35 rounded-xl transition-all cursor-pointer shrink-0 shadow-xs"
             title="Limpiar todos los ingresos"
           >
             <Trash2 className="w-4 h-4" />
@@ -268,26 +269,27 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
 
       {/* Alerta de Éxito */}
       {depositSuccessMsg && (
-        <div className="p-3.5 neo-surface border border-[#486824]/30 rounded-2xl text-[#231D27] text-xs sm:text-sm flex items-center justify-between gap-3">
+        <div className="p-3.5 neo-surface border border-[#1E5C3E]/30 rounded-2xl text-[#1A241E] text-xs sm:text-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#486824] shrink-0" />
-            <p className="font-medium text-[#231D27] text-xs sm:text-sm">{depositSuccessMsg}</p>
+            <CheckCircle2 className="w-4 h-4 text-[#1E5C3E] shrink-0" />
+            <p className="font-medium text-[#1A241E] text-xs sm:text-sm">{depositSuccessMsg}</p>
           </div>
           <button
             onClick={() => setDepositSuccessMsg(null)}
-            className="text-[#6E6575] hover:text-[#231D27] p-1 rounded-lg transition-colors cursor-pointer"
+            className="text-[#5C6760] hover:text-[#1A241E] p-1 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* 2. BANNER MODERNO FIG REUBICADO ARRIBA: INDICADOR DE INGRESOS POR DEPOSITAR */}
-      <div className="rounded-3xl bg-[#4C3F54] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#486824] via-[#F2C057] to-[#486824] absolute top-0 left-0 right-0" />
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* 2. BANNER NAVIDEÑO REUBICADO ARRIBA: INDICADOR DE INGRESOS POR DEPOSITAR */}
+      <div className="rounded-3xl bg-[#143A2A] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-[#B52328] via-[#E6B84C] to-[#1E5C3E] absolute top-0 left-0 right-0" />
+        <HollyCornerAccent position="top-right" className="opacity-70" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2C057] text-[#231D27] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-[#E6B84C] text-[#1A241E] flex items-center justify-center shrink-0 shadow-xs">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -298,7 +300,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                 <span className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
                   +{formatUSD(totalIncomePendingUSD)}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#F2C057]">USD</span>
+                <span className="text-xs font-mono font-bold text-[#E6B84C]">USD</span>
               </div>
               <p className="text-xs font-mono text-white/80 tabular-nums mt-0.5">
                 {formatBs(calcBs(totalIncomePendingUSD, bcvRate))} · @ Bs. {bcvRate.toFixed(2)}
@@ -310,7 +312,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
             <button
               type="button"
               onClick={() => setConfirmBulkAllOpen(true)}
-              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#E6B84C] hover:bg-[#CFA034] text-[#1A241E] text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 whitespace-nowrap"
               title="Depositar todos los ingresos pendientes"
             >
               <Zap className="w-3.5 h-3.5" />
@@ -322,17 +324,17 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
 
       {/* 3. LISTADO MODERNO: INGRESOS PENDIENTES POR DEPOSITAR */}
       <div className="w-full neo-surface rounded-2xl overflow-hidden">
-        <div className="h-1.5 w-full bg-[#486824]" />
-        <div className="px-5 py-3.5 border-b border-[#4C3F54]/10 flex items-center justify-between gap-2">
+        <div className="h-1.5 w-full bg-[#1E5C3E]" />
+        <div className="px-5 py-3.5 border-b border-[#143A2A]/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#486824]/12 text-[#486824] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#1E5C3E]/12 text-[#1E5C3E] flex items-center justify-center shrink-0">
               <Clock className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="font-display text-sm sm:text-base font-bold text-[#231D27] leading-tight">
+              <h4 className="font-display text-sm sm:text-base font-bold text-[#1A241E] leading-tight">
                 Ingresos Pendientes por Depositar
               </h4>
-              <span className="text-[11px] font-mono text-[#6E6575]">
+              <span className="text-[11px] font-mono text-[#5C6760]">
                 {pendingIncomes.length} {pendingIncomes.length === 1 ? 'registro pendiente' : 'registros pendientes'}
               </span>
             </div>
@@ -341,18 +343,18 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
 
         {pendingIncomes.length === 0 ? (
           <div className="p-9 text-center space-y-2">
-            <div className="w-11 h-11 rounded-2xl bg-[#486824]/10 text-[#486824] flex items-center justify-center mx-auto">
+            <div className="w-11 h-11 rounded-2xl bg-[#1E5C3E]/10 text-[#1E5C3E] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-5 h-5" />
             </div>
-            <p className="font-display text-sm font-bold text-[#231D27]">
+            <p className="font-display text-sm font-bold text-[#1A241E]">
               No tienes ingresos pendientes por depositar
             </p>
-            <p className="text-xs text-[#6E6575]">
+            <p className="text-xs text-[#5C6760]">
               Registra un nuevo ingreso para visualizarlo en esta lista.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-[#4C3F54]/8">
+          <div className="divide-y divide-[#143A2A]/8">
             {pendingIncomes.map((item) => {
               const category = getCategoryById(item.categoryId);
               const { dayNumber, monthStr } = getDayInfo(item.date);
@@ -360,40 +362,40 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-[#F4F2EE]/70 transition-colors"
+                  className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-[#F4F1EA]/70 transition-colors"
                 >
                   {/* LADO IZQUIERDO: Número del día en Basil */}
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="shrink-0 w-11 sm:w-12 text-center">
-                      <span className="block text-2xl sm:text-3xl font-bold font-mono text-[#486824] leading-none tabular-nums">
+                      <span className="block text-2xl sm:text-3xl font-bold font-mono text-[#1E5C3E] leading-none tabular-nums">
                         {dayNumber}
                       </span>
                       {monthStr && (
-                        <span className="block text-[10px] font-semibold uppercase text-[#6E6575] mt-1 leading-none font-mono">
+                        <span className="block text-[10px] font-semibold uppercase text-[#5C6760] mt-1 leading-none font-mono">
                           {monthStr}
                         </span>
                       )}
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-bold text-[#231D27] truncate">
+                      <p className="text-xs sm:text-sm font-bold text-[#1A241E] truncate">
                         {item.description}
                       </p>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#6E6575] mt-0.5 flex-wrap">
-                        <span className="font-medium text-[#231D27]/80">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#5C6760] mt-0.5 flex-wrap">
+                        <span className="font-medium text-[#1A241E]/80">
                           {category?.name || 'General'}
                         </span>
                         <span>·</span>
-                        <span className="text-[#C98E1D] font-semibold">Pendiente</span>
+                        <span className="text-[#9E7416] font-semibold">Pendiente</span>
                         {item.bankAccount && (
                           <>
                             <span>·</span>
-                            <span className="text-[#4C3F54] font-medium">{item.bankAccount}</span>
+                            <span className="text-[#143A2A] font-medium">{item.bankAccount}</span>
                           </>
                         )}
                         <span>·</span>
-                        <span className="font-mono text-[#6E6575] text-[10px]">{item.date}</span>
+                        <span className="font-mono text-[#5C6760] text-[10px]">{item.date}</span>
                       </div>
                     </div>
                   </div>
@@ -401,10 +403,10 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   {/* LADO DERECHO: Monto y Botón de gestión */}
                   <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
                     <div className="text-right">
-                      <p className="text-xs sm:text-sm font-bold font-mono tabular-nums text-[#486824]">
+                      <p className="text-xs sm:text-sm font-bold font-mono tabular-nums text-[#1E5C3E]">
                         +{formatUSD(item.amountUSD)} USD
                       </p>
-                      <p className="text-[10px] font-mono text-[#6E6575] tabular-nums">
+                      <p className="text-[10px] font-mono text-[#5C6760] tabular-nums">
                         {formatBs(calcBs(item.amountUSD, bcvRate))}
                       </p>
                     </div>
@@ -412,7 +414,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenIncomeModal(item)}
-                      className="p-2 rounded-xl neo-circle text-[#4C3F54] hover:bg-[#486824] hover:text-white hover:border-[#486824] transition-all cursor-pointer shrink-0"
+                      className="p-2 rounded-xl neo-circle text-[#143A2A] hover:bg-[#1E5C3E] hover:text-white hover:border-[#1E5C3E] transition-all cursor-pointer shrink-0"
                       title="Gestionar ingreso"
                       aria-label="Gestionar ingreso"
                     >
@@ -429,20 +431,20 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
       {/* VENTANA EMERGENTE: NUEVO INGRESO (SIMPLIFICADO) */}
       {isFormOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#231D27]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-[#1A241E]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
           onClick={() => setIsFormOpen(false)}
         >
           <div
-            className="w-full max-w-lg bg-white border border-[#4C3F54]/15 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+            className="w-full max-w-lg bg-white border border-[#143A2A]/15 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between shrink-0">
+            <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between shrink-0">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2C057] font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#E6B84C] font-bold block">
                   Nuevo Registro · Pendiente por Depositar
                 </span>
                 <h3 className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
-                  <Plus className="w-4 h-4 text-[#F2C057]" />
+                  <Plus className="w-4 h-4 text-[#E6B84C]" />
                   <span>Registrar Ingreso</span>
                 </h3>
               </div>
@@ -453,7 +455,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     setIsFormOpen(false);
                     onOpenCategories();
                   }}
-                  className="text-xs text-white hover:text-[#231D27] hover:bg-[#F2C057] font-semibold flex items-center gap-1.5 cursor-pointer bg-white/10 px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-colors"
+                  className="text-xs text-white hover:text-[#1A241E] hover:bg-[#E6B84C] font-semibold flex items-center gap-1.5 cursor-pointer bg-white/10 px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Tag className="w-3.5 h-3.5" />
                   <span>Categorías</span>
@@ -472,11 +474,11 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
             <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               {/* Monto USD */}
               <div>
-                <label className="block text-xs font-bold text-[#231D27] mb-1.5">
+                <label className="block text-xs font-bold text-[#1A241E] mb-1.5">
                   Monto en Dólares (USD $) *
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-3 text-[#6E6575] text-sm font-mono font-bold">$</span>
+                  <span className="absolute left-3.5 top-3 text-[#5C6760] text-sm font-mono font-bold">$</span>
                   <input
                     type="number"
                     step="0.01"
@@ -486,19 +488,19 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     value={amountUSD}
                     onChange={(e) => setAmountUSD(e.target.value)}
                     placeholder="0.00"
-                    className="w-full neo-inset focus:border-[#486824] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#231D27] placeholder-[#6E6575] focus:outline-none transition-colors"
+                    className="w-full neo-inset focus:border-[#1E5C3E] rounded-2xl pl-8 pr-4 py-2.5 text-sm sm:text-base font-mono font-bold text-[#1A241E] placeholder-[#5C6760] focus:outline-none transition-colors"
                   />
                 </div>
 
                 {/* Live Reactive Bolívares Reconversion Card */}
                 <div className="mt-2.5 p-3 neo-inset rounded-xl flex items-center justify-between text-xs font-mono">
                   <div>
-                    <span className="text-[10px] text-[#6E6575] block font-sans">Reconversión BCV:</span>
-                    <span className="text-sm font-bold text-[#486824] tabular-nums">
+                    <span className="text-[10px] text-[#5C6760] block font-sans">Reconversión BCV:</span>
+                    <span className="text-sm font-bold text-[#1E5C3E] tabular-nums">
                       {formatBs(convertedBs)}
                     </span>
                   </div>
-                  <span className="text-[10px] text-[#6E6575] font-mono">
+                  <span className="text-[10px] text-[#5C6760] font-mono">
                     @ Bs. {bcvRate.toFixed(2)}
                   </span>
                 </div>
@@ -507,7 +509,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
               {/* Categoría Selector */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-[#231D27]">
+                  <label className="text-xs font-bold text-[#1A241E]">
                     Categoría del Ingreso *
                   </label>
                   {onOpenCategories && (
@@ -517,7 +519,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                         setIsFormOpen(false);
                         onOpenCategories();
                       }}
-                      className="text-[11px] text-[#486824] font-bold hover:underline cursor-pointer"
+                      className="text-[11px] text-[#1E5C3E] font-bold hover:underline cursor-pointer"
                     >
                       + Crear Categoría
                     </button>
@@ -527,21 +529,21 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   <select
                     value={activeCategoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="w-full neo-inset focus:border-[#486824] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-[#231D27] font-semibold focus:outline-none cursor-pointer transition-colors appearance-none pr-10"
+                    className="w-full neo-inset focus:border-[#1E5C3E] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-[#1A241E] font-semibold focus:outline-none cursor-pointer transition-colors appearance-none pr-10"
                   >
                     {incomeCategories.map((c) => (
-                      <option key={c.id} value={c.id} className="bg-white text-[#231D27]">
+                      <option key={c.id} value={c.id} className="bg-white text-[#1A241E]">
                         {c.name}
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#6E6575] absolute right-3.5 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-[#5C6760] absolute right-3.5 top-3.5 pointer-events-none" />
                 </div>
               </div>
 
               {/* Descripción */}
               <div>
-                <label className="block text-xs font-bold text-[#231D27] mb-1">
+                <label className="block text-xs font-bold text-[#1A241E] mb-1">
                   Descripción / Concepto *
                 </label>
                 <input
@@ -550,13 +552,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ej. Honorarios por servicio, venta de mercancía..."
-                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3.5 py-2.5 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                  className="w-full neo-inset focus:border-[#1E5C3E] rounded-xl px-3.5 py-2.5 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none"
                 />
               </div>
 
               {/* Selector de Fecha */}
               <div>
-                <label className="block text-xs font-bold text-[#231D27] mb-1">
+                <label className="block text-xs font-bold text-[#1A241E] mb-1">
                   Fecha de Recepción *
                 </label>
                 <input
@@ -564,15 +566,15 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] font-mono focus:outline-none"
+                  className="w-full neo-inset focus:border-[#1E5C3E] rounded-xl px-3 py-2 text-xs text-[#1A241E] font-mono focus:outline-none"
                 />
               </div>
 
               {/* Cuenta o Banco Destino */}
               <div>
-                <label className="block text-xs font-bold text-[#231D27] mb-1 flex items-center justify-between">
+                <label className="block text-xs font-bold text-[#1A241E] mb-1 flex items-center justify-between">
                   <span>Cuenta o Banco Destino (Opcional)</span>
-                  <span className="text-[10px] text-[#6E6575]">Ej: Banesco, Zelle, Pago Móvil</span>
+                  <span className="text-[10px] text-[#5C6760]">Ej: Banesco, Zelle, Pago Móvil</span>
                 </label>
                 <input
                   type="text"
@@ -580,7 +582,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   value={bankAccount}
                   onChange={(e) => setBankAccount(e.target.value)}
                   placeholder="Selecciona o escribe el banco / método..."
-                  className="w-full neo-inset focus:border-[#486824] rounded-xl px-3 py-2 text-xs text-[#231D27] placeholder-[#6E6575] focus:outline-none"
+                  className="w-full neo-inset focus:border-[#1E5C3E] rounded-xl px-3 py-2 text-xs text-[#1A241E] placeholder-[#5C6760] focus:outline-none"
                 />
                 <datalist id="income-bank-list">
                   <option value="Banesco" />
@@ -602,13 +604,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="py-2.5 px-4 neo-circle text-[#6E6575] hover:text-[#231D27] font-semibold text-xs rounded-xl transition-all cursor-pointer"
+                  className="py-2.5 px-4 neo-circle text-[#5C6760] hover:text-[#1A241E] font-semibold text-xs rounded-xl transition-all cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 px-5 bg-[#486824] hover:bg-[#39531C] text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                  className="flex-1 py-2.5 px-5 bg-[#1E5C3E] hover:bg-[#15452E] text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Guardar Ingreso</span>
@@ -622,16 +624,16 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
       {/* PANTALLA EMERGENTE DEL INGRESO */}
       {selectedIncome && (
         <div
-          className="fixed inset-0 z-50 bg-[#231D27]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-[#1A241E]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={handleCloseIncomeModal}
         >
           <div
-            className="w-full max-w-lg bg-white border border-[#4C3F54]/15 rounded-3xl shadow-2xl overflow-hidden"
+            className="w-full max-w-lg bg-white border border-[#143A2A]/15 rounded-3xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+            <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2C057] font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#E6B84C] font-bold block">
                   Gestión de Ingreso
                 </span>
                 <h3 className="font-display text-base sm:text-lg font-bold text-white">
@@ -652,62 +654,62 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                 <>
                   <div className="neo-inset rounded-2xl p-4 space-y-3">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                         Descripción del Ingreso
                       </span>
-                      <p className="font-display text-base sm:text-lg font-bold text-[#231D27] mt-0.5">
+                      <p className="font-display text-base sm:text-lg font-bold text-[#1A241E] mt-0.5">
                         {selectedIncome.description}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#4C3F54]/10">
+                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#143A2A]/10">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Monto en USD
                         </span>
-                        <p className="text-xl font-bold font-mono text-[#486824] tabular-nums">
+                        <p className="text-xl font-bold font-mono text-[#1E5C3E] tabular-nums">
                           +{formatUSD(selectedIncome.amountUSD)} USD
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Al Cambio BCV
                         </span>
-                        <p className="text-base font-bold font-mono text-[#231D27] tabular-nums">
+                        <p className="text-base font-bold font-mono text-[#1A241E] tabular-nums">
                           {formatBs(calcBs(selectedIncome.amountUSD, bcvRate))}
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#4C3F54]/10 text-xs">
+                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#143A2A]/10 text-xs">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Fecha
                         </span>
-                        <p className="font-mono font-bold text-[#231D27]">
+                        <p className="font-mono font-bold text-[#1A241E]">
                           {selectedIncome.date}
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Categoría
                         </span>
-                        <p className="font-bold text-[#231D27]">
+                        <p className="font-bold text-[#1A241E]">
                           {getCategoryById(selectedIncome.categoryId)?.name || 'General'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#4C3F54]/10 text-xs">
+                    <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#143A2A]/10 text-xs">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Estado Actual
                         </span>
                         <p
                           className={`font-bold ${
                             selectedIncome.status === 'depositado'
-                              ? 'text-[#486824]'
-                              : 'text-[#C98E1D]'
+                              ? 'text-[#1E5C3E]'
+                              : 'text-[#9E7416]'
                           }`}
                         >
                           {selectedIncome.status === 'depositado'
@@ -716,10 +718,10 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6575] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6760] block">
                           Cuenta / Banco
                         </span>
-                        <p className="font-bold text-[#231D27]">
+                        <p className="font-bold text-[#1A241E]">
                           {selectedIncome.bankAccount || 'No especificado'}
                         </p>
                       </div>
@@ -733,8 +735,8 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                       onClick={() => handleToggleDepositFromModal(selectedIncome)}
                       className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer shadow-xs ${
                         selectedIncome.status === 'depositado'
-                          ? 'bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27]'
-                          : 'bg-[#486824] hover:bg-[#39531C] text-white'
+                          ? 'bg-[#E6B84C] hover:bg-[#CFA034] text-[#1A241E]'
+                          : 'bg-[#1E5C3E] hover:bg-[#15452E] text-white'
                       }`}
                     >
                       <Building2 className="w-4 h-4 shrink-0" />
@@ -748,7 +750,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsEditingInModal(true)}
-                      className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#F4F2EE] hover:bg-[#4C3F54] text-[#231D27] hover:text-white border border-[#4C3F54]/15 text-xs font-bold transition-all cursor-pointer"
+                      className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#F4F1EA] hover:bg-[#143A2A] text-[#1A241E] hover:text-white border border-[#143A2A]/15 text-xs font-bold transition-all cursor-pointer"
                     >
                       <Edit2 className="w-4 h-4 shrink-0" />
                       <span>Edición</span>
@@ -761,7 +763,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                         handleCloseIncomeModal();
                         setItemToDelete(idToRemove);
                       }}
-                      className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#D13525] hover:bg-[#B12B1D] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+                      className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#B52328] hover:bg-[#8E1A1E] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
                     >
                       <Trash2 className="w-4 h-4 shrink-0" />
                       <span>Eliminar</span>
@@ -771,7 +773,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
               ) : (
                 <form onSubmit={handleSaveEditInModal} className="space-y-3.5">
                   <div>
-                    <label className="text-xs font-bold text-[#231D27] block mb-1">
+                    <label className="text-xs font-bold text-[#1A241E] block mb-1">
                       Descripción / Concepto *
                     </label>
                     <input
@@ -779,13 +781,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                       required
                       value={editDesc}
                       onChange={(e) => setEditDesc(e.target.value)}
-                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-semibold text-[#231D27] focus:outline-none focus:border-[#486824]"
+                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#231D27] block mb-1">
+                      <label className="text-xs font-bold text-[#1A241E] block mb-1">
                         Monto (USD) *
                       </label>
                       <input
@@ -794,11 +796,11 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                         required
                         value={editAmount}
                         onChange={(e) => setEditAmount(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-bold text-[#231D27] focus:outline-none focus:border-[#486824]"
+                        className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs font-mono font-bold text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#231D27] block mb-1">
+                      <label className="text-xs font-bold text-[#1A241E] block mb-1">
                         Fecha *
                       </label>
                       <input
@@ -806,20 +808,20 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                         required
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono text-[#231D27] focus:outline-none focus:border-[#486824]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-mono text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#231D27] block mb-1">
+                      <label className="text-xs font-bold text-[#1A241E] block mb-1">
                         Categoría
                       </label>
                       <select
                         value={editCategoryId}
                         onChange={(e) => setEditCategoryId(e.target.value)}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-semibold text-[#231D27] focus:outline-none focus:border-[#486824]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                       >
                         {incomeCategories.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -829,13 +831,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#231D27] block mb-1">
+                      <label className="text-xs font-bold text-[#1A241E] block mb-1">
                         Estado
                       </label>
                       <select
                         value={editStatus}
                         onChange={(e) => setEditStatus(e.target.value as 'depositado' | 'pendiente')}
-                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-bold text-[#231D27] focus:outline-none focus:border-[#486824]"
+                        className="w-full neo-inset rounded-xl px-3 py-2 text-xs font-bold text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                       >
                         <option value="pendiente">Pendiente por Depositar</option>
                         <option value="depositado">Depositado en Cuenta</option>
@@ -844,7 +846,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-[#231D27] block mb-1">
+                    <label className="text-xs font-bold text-[#1A241E] block mb-1">
                       Banco / Método Destino (Opcional)
                     </label>
                     <input
@@ -853,7 +855,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                       value={editBankAccount}
                       onChange={(e) => setEditBankAccount(e.target.value)}
                       placeholder="Ej. Banesco, Zelle, Pago Móvil"
-                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#231D27] focus:outline-none focus:border-[#486824]"
+                      className="w-full neo-inset rounded-xl px-3.5 py-2 text-xs text-[#1A241E] focus:outline-none focus:border-[#1E5C3E]"
                     />
                   </div>
 
@@ -861,13 +863,13 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsEditingInModal(false)}
-                      className="px-4 py-2 rounded-xl neo-circle text-xs font-bold text-[#6E6575] hover:text-[#231D27] cursor-pointer"
+                      className="px-4 py-2 rounded-xl neo-circle text-xs font-bold text-[#5C6760] hover:text-[#1A241E] cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-[#486824] hover:bg-[#39531C] text-xs font-bold text-white shadow-sm cursor-pointer"
+                      className="px-5 py-2 rounded-xl bg-[#1E5C3E] hover:bg-[#15452E] text-xs font-bold text-white shadow-sm cursor-pointer"
                     >
                       Guardar Cambios
                     </button>

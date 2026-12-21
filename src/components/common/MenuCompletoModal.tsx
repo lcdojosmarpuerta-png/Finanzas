@@ -74,8 +74,8 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
       description: 'Control y registro de ingresos y honorarios',
       icon: TrendingUp,
       stat: `Total: +${formatUSD(totalIncomeUSD)}`,
-      color: 'text-[#486824]',
-      bgColor: 'bg-[#486824]/12 border-[#486824]/25',
+      color: 'text-[#1E5C3E]',
+      bgColor: 'bg-[#1E5C3E]/12 border-[#1E5C3E]/25',
     },
     {
       id: 'egresos',
@@ -83,8 +83,8 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
       description: 'Registro de gastos agrupados por categorías',
       icon: TrendingDown,
       stat: `Total: -${formatUSD(totalExpensesPaidUSD)}`,
-      color: 'text-[#D13525]',
-      bgColor: 'bg-[#D13525]/12 border-[#D13525]/25',
+      color: 'text-[#B52328]',
+      bgColor: 'bg-[#B52328]/12 border-[#B52328]/25',
     },
     {
       id: 'deudas',
@@ -93,8 +93,8 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
       icon: Landmark,
       badge: activeDebtsCount,
       stat: `Resta: ${formatUSD(totalDebtsRemainingUSD)}`,
-      color: 'text-[#C98E1D]',
-      bgColor: 'bg-[#F2C057]/25 border-[#F2C057]/50',
+      color: 'text-[#9E7416]',
+      bgColor: 'bg-[#E6B84C]/25 border-[#E6B84C]/50',
     },
     {
       id: 'cobrar',
@@ -103,16 +103,16 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
       icon: HandCoins,
       badge: pendingReceivablesCount,
       stat: `Pendiente: ${formatUSD(totalReceivablesPendingUSD)}`,
-      color: 'text-[#486824]',
-      bgColor: 'bg-[#486824]/12 border-[#486824]/25',
+      color: 'text-[#1E5C3E]',
+      bgColor: 'bg-[#1E5C3E]/12 border-[#1E5C3E]/25',
     },
     {
       id: 'calendario',
       title: 'Calendario',
       description: 'Control de ingresos y egresos organizados por fecha',
       icon: Calendar,
-      color: 'text-[#4C3F54]',
-      bgColor: 'bg-[#4C3F54]/12 border-[#4C3F54]/25',
+      color: 'text-[#143A2A]',
+      bgColor: 'bg-[#143A2A]/12 border-[#143A2A]/25',
     },
   ];
 
@@ -125,16 +125,16 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#231D27]/65 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#1A241E]/65 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Dialog */}
-      <div className="relative bg-white border border-[#4C3F54]/15 rounded-3xl w-full max-w-2xl shadow-2xl z-10 max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        {/* Header Fig #4C3F54 */}
-        <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+      <div className="relative bg-white border border-[#143A2A]/15 rounded-3xl w-full max-w-2xl shadow-2xl z-10 max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        {/* Header Fig #143A2A */}
+        <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#F2C057] text-[#231D27] font-bold flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#E6B84C] text-[#1A241E] font-bold flex items-center justify-center shadow-xs">
               <DollarSign className="w-5 h-5 stroke-[2.6]" />
             </div>
             <div>
@@ -159,7 +159,7 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
         {/* Modules Grid */}
         <div className="p-5 sm:p-6 flex-1 overflow-y-auto space-y-4">
           <div>
-            <span className="text-[11px] font-bold text-[#6E6575] uppercase tracking-wider block mb-2.5 px-1">
+            <span className="text-[11px] font-bold text-[#5C6760] uppercase tracking-wider block mb-2.5 px-1">
               Módulos de Gestión
             </span>
 
@@ -174,8 +174,8 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                     onClick={() => handleSelect(m.id)}
                     className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex items-start justify-between gap-3 group cursor-pointer ${
                       isActive
-                        ? 'bg-[#F4F2EE] border-[#4C3F54] ring-1 ring-[#4C3F54]/30'
-                        : 'bg-white border-[#4C3F54]/12 hover:border-[#4C3F54]/45'
+                        ? 'bg-[#F4F1EA] border-[#143A2A] ring-1 ring-[#143A2A]/30'
+                        : 'bg-white border-[#143A2A]/12 hover:border-[#143A2A]/45'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
@@ -187,20 +187,20 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-display text-xs sm:text-sm font-bold text-[#231D27] truncate">
+                          <span className="font-display text-xs sm:text-sm font-bold text-[#1A241E] truncate">
                             {m.title}
                           </span>
                           {isActive && (
-                            <span className="text-[9px] font-mono font-bold text-white bg-[#4C3F54] px-1.5 py-0.5 rounded">
+                            <span className="text-[9px] font-mono font-bold text-white bg-[#143A2A] px-1.5 py-0.5 rounded">
                               ACTIVO
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#6E6575] mt-0.5 line-clamp-1">
+                        <p className="text-[11px] text-[#5C6760] mt-0.5 line-clamp-1">
                           {m.description}
                         </p>
                         {m.stat && (
-                          <p className="text-[10px] font-mono text-[#231D27] font-semibold mt-1">
+                          <p className="text-[10px] font-mono text-[#1A241E] font-semibold mt-1">
                             {m.stat}
                           </p>
                         )}
@@ -209,11 +209,11 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
 
                     <div className="flex flex-col items-end gap-1 shrink-0 pt-0.5">
                       {m.badge !== undefined && m.badge > 0 && (
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#D13525] text-white">
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#B52328] text-white">
                           {m.badge}
                         </span>
                       )}
-                      <ChevronRight className="w-4 h-4 text-[#6E6575] group-hover:text-[#4C3F54] transition-colors" />
+                      <ChevronRight className="w-4 h-4 text-[#5C6760] group-hover:text-[#143A2A] transition-colors" />
                     </div>
                   </button>
                 );
@@ -222,8 +222,8 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
           </div>
 
           {/* Tools & Global Controls */}
-          <div className="pt-4 border-t border-[#4C3F54]/10">
-            <span className="text-[11px] font-bold text-[#6E6575] uppercase tracking-wider block mb-2.5 px-1">
+          <div className="pt-4 border-t border-[#143A2A]/10">
+            <span className="text-[11px] font-bold text-[#5C6760] uppercase tracking-wider block mb-2.5 px-1">
               Herramientas del Sistema
             </span>
 
@@ -233,12 +233,12 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                   onClose();
                   onOpenCategories();
                 }}
-                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#4C3F54]/40 transition-colors text-left cursor-pointer"
+                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#143A2A]/40 transition-colors text-left cursor-pointer"
               >
-                <Tag className="w-4 h-4 text-[#4C3F54]" />
+                <Tag className="w-4 h-4 text-[#143A2A]" />
                 <div>
-                  <span className="text-xs font-bold text-[#231D27] block">Categorías</span>
-                  <span className="text-[10px] text-[#6E6575]">Crear y personalizar</span>
+                  <span className="text-xs font-bold text-[#1A241E] block">Categorías</span>
+                  <span className="text-[10px] text-[#5C6760]">Crear y personalizar</span>
                 </div>
               </button>
 
@@ -247,12 +247,12 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                   onClose();
                   onOpenProfile();
                 }}
-                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#4C3F54]/40 transition-colors text-left cursor-pointer"
+                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#143A2A]/40 transition-colors text-left cursor-pointer"
               >
-                <User className="w-4 h-4 text-[#4C3F54]" />
+                <User className="w-4 h-4 text-[#143A2A]" />
                 <div>
-                  <span className="text-xs font-bold text-[#231D27] block">Perfiles ({profiles.length})</span>
-                  <span className="text-[10px] text-[#6E6575]">Gestionar y cambiar</span>
+                  <span className="text-xs font-bold text-[#1A241E] block">Perfiles ({profiles.length})</span>
+                  <span className="text-[10px] text-[#5C6760]">Gestionar y cambiar</span>
                 </div>
               </button>
 
@@ -262,12 +262,12 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                     onClose();
                     onOpenReport();
                   }}
-                  className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#486824]/45 transition-colors text-left cursor-pointer"
+                  className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#1E5C3E]/45 transition-colors text-left cursor-pointer"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-[#486824]" />
+                  <FileSpreadsheet className="w-4 h-4 text-[#1E5C3E]" />
                   <div>
-                    <span className="text-xs font-bold text-[#486824] block">Reporte Excel</span>
-                    <span className="text-[10px] text-[#6E6575]">Exportar &amp; WhatsApp</span>
+                    <span className="text-xs font-bold text-[#1E5C3E] block">Reporte Excel</span>
+                    <span className="text-[10px] text-[#5C6760]">Exportar &amp; WhatsApp</span>
                   </div>
                 </button>
               )}
@@ -279,23 +279,23 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                 }}
                 className={`flex items-center gap-2.5 p-3 rounded-2xl border transition-colors text-left cursor-pointer ${
                   effectiveIsOnline
-                    ? 'neo-inset hover:border-[#4C3F54]/40'
-                    : 'border-[#D13525]/40 bg-[#D13525]/8'
+                    ? 'neo-inset hover:border-[#143A2A]/40'
+                    : 'border-[#B52328]/40 bg-[#B52328]/8'
                 }`}
               >
                 {effectiveIsOnline ? (
-                  <Wifi className="w-4 h-4 text-[#486824]" />
+                  <Wifi className="w-4 h-4 text-[#1E5C3E]" />
                 ) : (
-                  <WifiOff className="w-4 h-4 text-[#D13525] animate-pulse" />
+                  <WifiOff className="w-4 h-4 text-[#B52328] animate-pulse" />
                 )}
                 <div>
-                  <span className="text-xs font-bold text-[#231D27] block flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-[#1A241E] block flex items-center gap-1.5">
                     <span>Memoria &amp; Red</span>
                     {!effectiveIsOnline && (
-                      <span className="text-[9px] text-[#D13525] font-bold">Offline</span>
+                      <span className="text-[9px] text-[#B52328] font-bold">Offline</span>
                     )}
                   </span>
-                  <span className="text-[10px] text-[#6E6575]">
+                  <span className="text-[10px] text-[#5C6760]">
                     {storageStats.totalRecords} registros locales
                   </span>
                 </div>
@@ -306,12 +306,12 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                   onClose();
                   setIsBackupModalOpen(true);
                 }}
-                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#C98E1D]/45 transition-colors text-left cursor-pointer"
+                className="flex items-center gap-2.5 p-3 rounded-2xl neo-inset hover:border-[#9E7416]/45 transition-colors text-left cursor-pointer"
               >
-                <FileJson className="w-4 h-4 text-[#C98E1D]" />
+                <FileJson className="w-4 h-4 text-[#9E7416]" />
                 <div>
-                  <span className="text-xs font-bold text-[#231D27] block">Copia de Seguridad</span>
-                  <span className="text-[10px] text-[#6E6575]">Exportar &amp; Restaurar</span>
+                  <span className="text-xs font-bold text-[#1A241E] block">Copia de Seguridad</span>
+                  <span className="text-[10px] text-[#5C6760]">Exportar &amp; Restaurar</span>
                 </div>
               </button>
 
@@ -320,26 +320,26 @@ export const MenuCompletoModal: React.FC<MenuCompletoModalProps> = ({
                   onClose();
                   onOpenResetModal();
                 }}
-                className="flex items-center gap-2.5 p-3 rounded-2xl border border-[#D13525]/30 bg-[#D13525]/5 hover:bg-[#D13525]/12 transition-colors text-left cursor-pointer"
+                className="flex items-center gap-2.5 p-3 rounded-2xl border border-[#B52328]/30 bg-[#B52328]/5 hover:bg-[#B52328]/12 transition-colors text-left cursor-pointer"
               >
-                <Trash2 className="w-4 h-4 text-[#D13525]" />
+                <Trash2 className="w-4 h-4 text-[#B52328]" />
                 <div>
-                  <span className="text-xs font-bold text-[#D13525] block">Reiniciar Todo</span>
-                  <span className="text-[10px] text-[#6E6575]">Limpiar registros</span>
+                  <span className="text-xs font-bold text-[#B52328] block">Reiniciar Todo</span>
+                  <span className="text-[10px] text-[#5C6760]">Limpiar registros</span>
                 </div>
               </button>
             </div>
           </div>
 
           {/* Footer info */}
-          <div className="pt-3 border-t border-[#4C3F54]/10 flex items-center justify-between text-xs text-[#6E6575]">
+          <div className="pt-3 border-t border-[#143A2A]/10 flex items-center justify-between text-xs text-[#5C6760]">
             <span className="flex items-center gap-1.5 text-[11px]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#486824]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1E5C3E]" />
               Finanzas S&amp;S · Control Financiero
             </span>
             <button
               onClick={onClose}
-              className="px-4 py-1.5 bg-[#4C3F54] hover:bg-[#3B3042] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="px-4 py-1.5 bg-[#143A2A] hover:bg-[#0E291D] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               Cerrar Menú
             </button>

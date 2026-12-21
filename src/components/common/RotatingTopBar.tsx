@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, RefreshCw, Play, Pause } from 'lucide-react';
+import { Clock, RefreshCw, Play, Pause, Snowflake } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 
 export const RotatingTopBar: React.FC = () => {
@@ -39,7 +39,7 @@ export const RotatingTopBar: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#3D3244] border-b border-white/10 px-3 sm:px-6 py-1.5">
+    <div className="w-full bg-[#0E291D] border-b border-white/8 px-3 sm:px-6 py-1.5">
       <div className="max-w-5xl mx-auto flex items-center gap-2.5">
         {/* Riel rotativo continuo */}
         <div className="relative flex-1 overflow-hidden py-0.5">
@@ -51,7 +51,7 @@ export const RotatingTopBar: React.FC = () => {
             {/* Bloque 1 */}
             <div className="flex items-center gap-5 shrink-0">
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#F2C057] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#E6B84C] shrink-0" />
                 <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                 <span className="text-white/35">·</span>
                 <span className="capitalize text-white/75">{formattedDate}</span>
@@ -61,15 +61,16 @@ export const RotatingTopBar: React.FC = () => {
 
               <div className="flex items-center gap-1.5">
                 <span className="text-white/75">Tasa Oficial BCV:</span>
-                <span className="font-mono font-bold text-[#F2C057] tabular-nums">
+                <span className="font-mono font-bold text-[#E6B84C] tabular-nums">
                   Bs. {bcvRate.toFixed(2)} / USD
                 </span>
               </div>
 
               <span className="text-white/30 select-none">·</span>
 
-              <span className="text-white/75">
-                Finanzas S&amp;S · Control de Ingresos, Egresos &amp; Obligaciones
+              <span className="text-white/80 inline-flex items-center gap-1.5">
+                <Snowflake className="w-3 h-3 text-[#E6B84C] shrink-0" />
+                <span>Finanzas S&amp;S · Felices Fiestas y Control Financiero</span>
               </span>
             </div>
 
@@ -78,7 +79,7 @@ export const RotatingTopBar: React.FC = () => {
             {/* Bloque 2 (Duplicado para rotación continua) */}
             <div className="flex items-center gap-5 shrink-0" aria-hidden="true">
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#F2C057] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#E6B84C] shrink-0" />
                 <span className="font-mono text-white font-semibold tabular-nums">{formattedTime}</span>
                 <span className="text-white/35">·</span>
                 <span className="capitalize text-white/75">{formattedDate}</span>
@@ -88,15 +89,16 @@ export const RotatingTopBar: React.FC = () => {
 
               <div className="flex items-center gap-1.5">
                 <span className="text-white/75">Tasa Oficial BCV:</span>
-                <span className="font-mono font-bold text-[#F2C057] tabular-nums">
+                <span className="font-mono font-bold text-[#E6B84C] tabular-nums">
                   Bs. {bcvRate.toFixed(2)} / USD
                 </span>
               </div>
 
               <span className="text-white/30 select-none">·</span>
 
-              <span className="text-white/75">
-                Finanzas S&amp;S · Control de Ingresos, Egresos &amp; Obligaciones
+              <span className="text-white/80 inline-flex items-center gap-1.5">
+                <Snowflake className="w-3 h-3 text-[#E6B84C] shrink-0" />
+                <span>Finanzas S&amp;S · Felices Fiestas y Control Financiero</span>
               </span>
             </div>
           </div>
@@ -107,7 +109,7 @@ export const RotatingTopBar: React.FC = () => {
           <button
             type="button"
             onClick={handleRefreshRate}
-            className="w-6 h-6 rounded-lg bg-[#486824] hover:bg-[#39531C] flex items-center justify-center text-white cursor-pointer transition-colors"
+            className="w-6 h-6 rounded-lg bg-[#1E5C3E] hover:bg-[#15452E] flex items-center justify-center text-white cursor-pointer transition-colors"
             title="Actualizar tasa BCV"
             aria-label="Actualizar tasa BCV"
           >
@@ -116,7 +118,7 @@ export const RotatingTopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPaused(!isPaused)}
-            className="w-6 h-6 rounded-lg bg-white/10 hover:bg-[#F2C057] hover:text-[#231D27] flex items-center justify-center text-white cursor-pointer transition-colors"
+            className="w-6 h-6 rounded-lg bg-white/10 hover:bg-[#E6B84C] hover:text-[#1A241E] flex items-center justify-center text-white cursor-pointer transition-colors"
             title={isPaused ? 'Reanudar cintillo' : 'Pausar cintillo'}
             aria-label={isPaused ? 'Reanudar cintillo' : 'Pausar cintillo'}
           >

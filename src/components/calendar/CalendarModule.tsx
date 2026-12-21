@@ -255,16 +255,16 @@ export const CalendarModule: React.FC = () => {
     <div className="space-y-5">
       {/* 1. CALENDARIO */}
       <div className="neo-surface rounded-2xl p-4 sm:p-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#4C3F54]/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#143A2A]/10">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#4C3F54] text-[#F2C057] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-2xl bg-[#143A2A] text-[#E6B84C] flex items-center justify-center shrink-0 shadow-sm">
               <CalendarDays className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#231D27] tracking-tight leading-tight">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1A241E] tracking-tight leading-tight">
                 Calendario Financiero
               </h2>
-              <span className="text-xs text-[#6E6575]">
+              <span className="text-xs text-[#5C6760]">
                 Consulta tus movimientos por fecha
               </span>
             </div>
@@ -276,7 +276,7 @@ export const CalendarModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="w-9 h-9 rounded-xl bg-white hover:bg-[#4C3F54] text-[#231D27] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white hover:bg-[#143A2A] text-[#1A241E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Mes anterior"
                 aria-label="Mes anterior"
               >
@@ -284,7 +284,7 @@ export const CalendarModule: React.FC = () => {
               </button>
 
               <div className="px-3 sm:px-4 py-1 text-center min-w-[140px] sm:min-w-[160px]">
-                <span className="font-display text-sm sm:text-base font-bold text-[#231D27] capitalize block leading-tight">
+                <span className="font-display text-sm sm:text-base font-bold text-[#1A241E] capitalize block leading-tight">
                   {MONTH_NAMES_ES[currentMonth]} {currentYear}
                 </span>
               </div>
@@ -292,7 +292,7 @@ export const CalendarModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="w-9 h-9 rounded-xl bg-white hover:bg-[#4C3F54] text-[#231D27] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white hover:bg-[#143A2A] text-[#1A241E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Mes siguiente"
                 aria-label="Mes siguiente"
               >
@@ -303,7 +303,7 @@ export const CalendarModule: React.FC = () => {
             <button
               type="button"
               onClick={handleGoToToday}
-              className="px-3.5 py-2.5 rounded-xl bg-[#F2C057] hover:bg-[#E0AD42] text-[#231D27] text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shadow-xs whitespace-nowrap"
+              className="px-3.5 py-2.5 rounded-xl bg-[#E6B84C] hover:bg-[#CFA034] text-[#1A241E] text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 shadow-xs whitespace-nowrap"
               title="Ir al día de hoy"
             >
               <CalendarIcon className="w-3.5 h-3.5" />
@@ -315,8 +315,8 @@ export const CalendarModule: React.FC = () => {
         {/* Filtro de Visualización */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-[#6E6575] font-semibold mr-1 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#6E6575]" />
+            <span className="text-xs text-[#5C6760] font-semibold mr-1 flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5 text-[#5C6760]" />
               Mostrar:
             </span>
             <button
@@ -324,8 +324,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 filterType === 'all'
-                  ? 'bg-[#4C3F54] text-white shadow-xs'
-                  : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#143A2A] text-white shadow-xs'
+                  : 'neo-inset text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               Todos
@@ -335,8 +335,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('incomes')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 filterType === 'incomes'
-                  ? 'bg-[#486824] text-white shadow-xs'
-                  : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#1E5C3E] text-white shadow-xs'
+                  : 'neo-inset text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -347,8 +347,8 @@ export const CalendarModule: React.FC = () => {
               onClick={() => setFilterType('expenses')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 filterType === 'expenses'
-                  ? 'bg-[#D13525] text-white shadow-xs'
-                  : 'neo-inset text-[#6E6575] hover:text-[#231D27]'
+                  ? 'bg-[#B52328] text-white shadow-xs'
+                  : 'neo-inset text-[#5C6760] hover:text-[#1A241E]'
               }`}
             >
               <TrendingDown className="w-3.5 h-3.5" />
@@ -356,17 +356,17 @@ export const CalendarModule: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-[#6E6575] flex-wrap">
+          <div className="flex items-center gap-3 text-[11px] text-[#5C6760] flex-wrap">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md bg-[#486824] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-md bg-[#1E5C3E] inline-block" />
               <span>Ingresos</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md bg-[#D13525] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-md bg-[#B52328] inline-block" />
               <span>Egresos</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-md bg-[#F2C057] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-md bg-[#E6B84C] inline-block" />
               <span>Hoy</span>
             </div>
           </div>
@@ -377,7 +377,7 @@ export const CalendarModule: React.FC = () => {
           {WEEKDAY_NAMES_ES.map((dayName) => (
             <div
               key={dayName}
-              className="py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl bg-[#4C3F54] text-white"
+              className="py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl bg-[#143A2A] text-white"
             >
               {dayName}
             </div>
@@ -406,30 +406,30 @@ export const CalendarModule: React.FC = () => {
                 onClick={() => handleDayClick(dateStr, dayData)}
                 className={`min-h-[84px] sm:min-h-[112px] p-1.5 sm:p-2 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between relative group select-none ${
                   isSelected
-                    ? 'border-[#4C3F54] bg-[#F4F2EE] ring-2 ring-[#4C3F54]/35 z-10'
+                    ? 'border-[#143A2A] bg-[#F4F1EA] ring-2 ring-[#143A2A]/35 z-10'
                     : isCurrentMonth
-                    ? 'border-[#4C3F54]/10 bg-white hover:border-[#4C3F54]/40'
-                    : 'border-[#4C3F54]/5 bg-[#F4F2EE]/55 opacity-45 hover:opacity-80'
-                } ${isToday && !isSelected ? 'ring-2 ring-[#F2C057]' : ''}`}
+                    ? 'border-[#143A2A]/10 bg-white hover:border-[#143A2A]/40'
+                    : 'border-[#143A2A]/5 bg-[#F4F1EA]/55 opacity-45 hover:opacity-80'
+                } ${isToday && !isSelected ? 'ring-2 ring-[#E6B84C]' : ''}`}
               >
                 {/* Cabecera del día */}
                 <div className="flex items-center justify-between gap-1">
                   <span
                     className={`text-xs sm:text-sm font-bold font-mono rounded-lg px-1.5 py-0.5 leading-none ${
                       isToday
-                        ? 'bg-[#F2C057] text-[#231D27] shadow-xs'
+                        ? 'bg-[#E6B84C] text-[#1A241E] shadow-xs'
                         : isSelected
-                        ? 'bg-[#4C3F54] text-white'
+                        ? 'bg-[#143A2A] text-white'
                         : isCurrentMonth
-                        ? 'text-[#231D27]'
-                        : 'text-[#6E6575]'
+                        ? 'text-[#1A241E]'
+                        : 'text-[#5C6760]'
                     }`}
                   >
                     {dayNumber}
                   </span>
 
                   {isToday && (
-                    <span className="hidden sm:inline-block text-[9px] font-bold text-[#C98E1D] uppercase font-mono">
+                    <span className="hidden sm:inline-block text-[9px] font-bold text-[#9E7416] uppercase font-mono">
                       Hoy
                     </span>
                   )}
@@ -439,7 +439,7 @@ export const CalendarModule: React.FC = () => {
                 <div className="space-y-1 my-1">
                   {showIncomes && (
                     <div
-                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#486824]/12 border border-[#486824]/25 text-[#486824] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
+                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#1E5C3E]/12 border border-[#1E5C3E]/25 text-[#1E5C3E] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
                       title={`${dayData?.incomes.length} ingreso(s): +${formatUSD(
                         dayData?.totalIncomeUSD || 0
                       )}`}
@@ -455,7 +455,7 @@ export const CalendarModule: React.FC = () => {
 
                   {showExpenses && (
                     <div
-                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#D13525]/12 border border-[#D13525]/25 text-[#D13525] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
+                      className="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-lg bg-[#B52328]/12 border border-[#B52328]/25 text-[#B52328] text-[10px] sm:text-[11px] font-bold font-mono tracking-tight truncate"
                       title={`${dayData?.expenses.length} egreso(s): -${formatUSD(
                         dayData?.totalExpenseUSD || 0
                       )}`}
@@ -471,18 +471,18 @@ export const CalendarModule: React.FC = () => {
                 </div>
 
                 {/* Pie de Celda */}
-                <div className="flex items-center justify-between text-[9px] text-[#6E6575]">
+                <div className="flex items-center justify-between text-[9px] text-[#5C6760]">
                   {hasActiveMovements ? (
                     <div className="flex items-center gap-1 w-full justify-between">
                       <span className="text-[9px] font-mono truncate">
                         {(dayData?.incomes.length || 0) + (dayData?.expenses.length || 0)} ops
                       </span>
                       {isSelected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#4C3F54]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#143A2A]" />
                       )}
                     </div>
                   ) : (
-                    <span className="text-[#6E6575]/45 text-[10px] leading-none">·</span>
+                    <span className="text-[#5C6760]/45 text-[10px] leading-none">·</span>
                   )}
                 </div>
               </div>
@@ -493,11 +493,11 @@ export const CalendarModule: React.FC = () => {
 
       {/* 2. VISOR MENSUAL INTERACTIVO */}
       <div className="neo-surface rounded-2xl p-4 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-[#4C3F54]/10">
-          <div className="w-9 h-9 rounded-xl bg-[#4C3F54] text-[#F2C057] flex items-center justify-center font-bold">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-[#143A2A]/10">
+          <div className="w-9 h-9 rounded-xl bg-[#143A2A] text-[#E6B84C] flex items-center justify-center font-bold">
             <Wallet className="w-5 h-5" />
           </div>
-          <h3 className="font-display text-lg sm:text-xl font-bold text-[#231D27] tracking-tight">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight">
             Visor Mensual Interactivo
           </h3>
         </div>
@@ -505,55 +505,55 @@ export const CalendarModule: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* 1. Ingresos del Mes */}
           <div className="neo-inset rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
-            <div className="h-1 w-full bg-[#486824] absolute top-0 left-0 right-0" />
-            <div className="flex items-center justify-between text-[11px] text-[#6E6575] mb-1 pt-0.5">
+            <div className="h-1 w-full bg-[#1E5C3E] absolute top-0 left-0 right-0" />
+            <div className="flex items-center justify-between text-[11px] text-[#5C6760] mb-1 pt-0.5">
               <span className="font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-[#486824]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[#1E5C3E]" />
                 Ingresos
               </span>
-              <span className="text-[10px] font-mono text-[#486824] font-bold">
+              <span className="text-[10px] font-mono text-[#1E5C3E] font-bold">
                 {monthStats.incomeCount} ops
               </span>
             </div>
-            <div className="font-display text-lg sm:text-2xl font-bold text-[#486824] tabular-nums">
+            <div className="font-display text-lg sm:text-2xl font-bold text-[#1E5C3E] tabular-nums">
               +{formatUSD(monthStats.totalIncome)}
             </div>
-            <div className="text-[10px] sm:text-xs text-[#6E6575] font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#5C6760] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.totalIncome, bcvRate))}
             </div>
           </div>
 
           {/* 2. Egresos del Mes */}
           <div className="neo-inset rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
-            <div className="h-1 w-full bg-[#D13525] absolute top-0 left-0 right-0" />
-            <div className="flex items-center justify-between text-[11px] text-[#6E6575] mb-1 pt-0.5">
+            <div className="h-1 w-full bg-[#B52328] absolute top-0 left-0 right-0" />
+            <div className="flex items-center justify-between text-[11px] text-[#5C6760] mb-1 pt-0.5">
               <span className="font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <TrendingDown className="w-3.5 h-3.5 text-[#D13525]" />
+                <TrendingDown className="w-3.5 h-3.5 text-[#B52328]" />
                 Egresos
               </span>
-              <span className="text-[10px] font-mono text-[#D13525] font-bold">
+              <span className="text-[10px] font-mono text-[#B52328] font-bold">
                 {monthStats.expenseCount} ops
               </span>
             </div>
-            <div className="font-display text-lg sm:text-2xl font-bold text-[#D13525] tabular-nums">
+            <div className="font-display text-lg sm:text-2xl font-bold text-[#B52328] tabular-nums">
               -{formatUSD(monthStats.totalExpense)}
             </div>
-            <div className="text-[10px] sm:text-xs text-[#6E6575] font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#5C6760] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.totalExpense, bcvRate))}
             </div>
           </div>
 
           {/* 3. Balance Neto del Mes */}
           <div className="neo-inset rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
-            <div className="h-1 w-full bg-[#4C3F54] absolute top-0 left-0 right-0" />
-            <div className="flex items-center justify-between text-[11px] text-[#6E6575] mb-1 pt-0.5">
+            <div className="h-1 w-full bg-[#143A2A] absolute top-0 left-0 right-0" />
+            <div className="flex items-center justify-between text-[11px] text-[#5C6760] mb-1 pt-0.5">
               <span className="font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <Wallet className="w-3.5 h-3.5 text-[#4C3F54]" />
+                <Wallet className="w-3.5 h-3.5 text-[#143A2A]" />
                 Balance Neto
               </span>
               <span
                 className={`text-[10px] font-bold ${
-                  monthStats.netUSD >= 0 ? 'text-[#486824]' : 'text-[#D13525]'
+                  monthStats.netUSD >= 0 ? 'text-[#1E5C3E]' : 'text-[#B52328]'
                 }`}
               >
                 {monthStats.netUSD >= 0 ? 'Superávit' : 'Déficit'}
@@ -561,28 +561,28 @@ export const CalendarModule: React.FC = () => {
             </div>
             <div
               className={`font-display text-lg sm:text-2xl font-bold tabular-nums ${
-                monthStats.netUSD >= 0 ? 'text-[#231D27]' : 'text-[#D13525]'
+                monthStats.netUSD >= 0 ? 'text-[#1A241E]' : 'text-[#B52328]'
               }`}
             >
               {formatUSD(monthStats.netUSD)}
             </div>
-            <div className="text-[10px] sm:text-xs text-[#6E6575] font-mono mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#5C6760] font-mono mt-0.5">
               {formatBs(calcBs(monthStats.netUSD, bcvRate))}
             </div>
           </div>
 
           {/* 4. Tasa BCV & Días Activos */}
           <div className="neo-inset rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
-            <div className="h-1 w-full bg-[#F2C057] absolute top-0 left-0 right-0" />
-            <div className="flex items-center justify-between text-[11px] text-[#6E6575] pt-0.5">
+            <div className="h-1 w-full bg-[#E6B84C] absolute top-0 left-0 right-0" />
+            <div className="flex items-center justify-between text-[11px] text-[#5C6760] pt-0.5">
               <span className="font-bold uppercase tracking-wider">Tasa Oficial BCV</span>
-              <span className="text-[10px] font-mono text-[#C98E1D] font-bold">USD</span>
+              <span className="text-[10px] font-mono text-[#9E7416] font-bold">USD</span>
             </div>
-            <div className="font-display text-base sm:text-xl font-bold text-[#231D27] tabular-nums mt-1">
+            <div className="font-display text-base sm:text-xl font-bold text-[#1A241E] tabular-nums mt-1">
               Bs. {bcvRate.toFixed(2)}
             </div>
-            <div className="text-[10px] sm:text-[11px] text-[#6E6575] mt-1 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#F2C057] shrink-0" />
+            <div className="text-[10px] sm:text-[11px] text-[#5C6760] mt-1 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#E6B84C] shrink-0" />
               <span>{monthStats.activeDaysCount} días activos</span>
             </div>
           </div>
@@ -593,12 +593,12 @@ export const CalendarModule: React.FC = () => {
       {dayDetailsModalDate && modalDayTransactions && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-[#231D27]/65 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#1A241E]/65 backdrop-blur-xs transition-opacity"
             onClick={() => setDayDetailsModalDate(null)}
           />
 
-          <div className="relative bg-white border border-[#4C3F54]/15 rounded-3xl w-full max-w-xl shadow-2xl z-10 max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+          <div className="relative bg-white border border-[#143A2A]/15 rounded-3xl w-full max-w-xl shadow-2xl z-10 max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
               <h4 className="font-display text-base sm:text-lg font-bold text-white capitalize">
                 {formattedModalDate}
               </h4>
@@ -616,19 +616,19 @@ export const CalendarModule: React.FC = () => {
             <div className="p-5 sm:p-6 space-y-4 flex-1 overflow-y-auto flex flex-col">
               {/* Resumen del Día */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#486824]/10 border border-[#486824]/25 text-[#231D27]">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#6E6575] block">
+                <div className="p-3 rounded-xl bg-[#1E5C3E]/10 border border-[#1E5C3E]/25 text-[#1A241E]">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#5C6760] block">
                     Ingresos ({modalDayTransactions.incomes.length})
                   </span>
-                  <span className="text-base sm:text-lg font-bold font-mono text-[#486824] tabular-nums">
+                  <span className="text-base sm:text-lg font-bold font-mono text-[#1E5C3E] tabular-nums">
                     +{formatUSD(modalDayTransactions.totalIncomeUSD)}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#D13525]/10 border border-[#D13525]/25 text-[#231D27]">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#6E6575] block">
+                <div className="p-3 rounded-xl bg-[#B52328]/10 border border-[#B52328]/25 text-[#1A241E]">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#5C6760] block">
                     Egresos ({modalDayTransactions.expenses.length})
                   </span>
-                  <span className="text-base sm:text-lg font-bold font-mono text-[#D13525] tabular-nums">
+                  <span className="text-base sm:text-lg font-bold font-mono text-[#B52328] tabular-nums">
                     -{formatUSD(modalDayTransactions.totalExpenseUSD)}
                   </span>
                 </div>
@@ -638,7 +638,7 @@ export const CalendarModule: React.FC = () => {
               <div className="flex-1 overflow-y-auto space-y-3 pr-1">
                 {modalDayTransactions.incomes.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-[#6E6575] uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-[#5C6760] uppercase tracking-wider block">
                       Ingresos
                     </span>
                     {modalDayTransactions.incomes.map((inc) => {
@@ -649,26 +649,26 @@ export const CalendarModule: React.FC = () => {
                           onClick={() =>
                             setSelectedDetailItem({ type: 'income', item: inc })
                           }
-                          className="p-3 rounded-xl neo-inset hover:border-[#486824] transition-all cursor-pointer flex items-center justify-between gap-3"
+                          className="p-3 rounded-xl neo-inset hover:border-[#1E5C3E] transition-all cursor-pointer flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-[#486824]/15 text-[#486824] flex items-center justify-center shrink-0">
+                            <div className="w-8 h-8 rounded-lg bg-[#1E5C3E]/15 text-[#1E5C3E] flex items-center justify-center shrink-0">
                               <TrendingUp className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-xs sm:text-sm font-bold text-[#231D27] truncate">
+                              <p className="text-xs sm:text-sm font-bold text-[#1A241E] truncate">
                                 {inc.description}
                               </p>
-                              <span className="text-[10px] text-[#6E6575]">
+                              <span className="text-[10px] text-[#5C6760]">
                                 {cat?.name || 'General'} · {inc.status}
                               </span>
                             </div>
                           </div>
                           <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-[#486824] font-mono tabular-nums">
+                            <div className="text-sm font-bold text-[#1E5C3E] font-mono tabular-nums">
                               +{formatUSD(inc.amountUSD)}
                             </div>
-                            <div className="text-[10px] text-[#6E6575] font-mono tabular-nums">
+                            <div className="text-[10px] text-[#5C6760] font-mono tabular-nums">
                               {formatBs(calcBs(inc.amountUSD, bcvRate))}
                             </div>
                           </div>
@@ -680,7 +680,7 @@ export const CalendarModule: React.FC = () => {
 
                 {modalDayTransactions.expenses.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-[#6E6575] uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-[#5C6760] uppercase tracking-wider block">
                       Egresos
                     </span>
                     {modalDayTransactions.expenses.map((exp) => {
@@ -691,26 +691,26 @@ export const CalendarModule: React.FC = () => {
                           onClick={() =>
                             setSelectedDetailItem({ type: 'expense', item: exp })
                           }
-                          className="p-3 rounded-xl neo-inset hover:border-[#D13525] transition-all cursor-pointer flex items-center justify-between gap-3"
+                          className="p-3 rounded-xl neo-inset hover:border-[#B52328] transition-all cursor-pointer flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-[#D13525]/15 text-[#D13525] flex items-center justify-center shrink-0">
+                            <div className="w-8 h-8 rounded-lg bg-[#B52328]/15 text-[#B52328] flex items-center justify-center shrink-0">
                               <TrendingDown className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-xs sm:text-sm font-bold text-[#231D27] truncate">
+                              <p className="text-xs sm:text-sm font-bold text-[#1A241E] truncate">
                                 {exp.description}
                               </p>
-                              <span className="text-[10px] text-[#6E6575]">
+                              <span className="text-[10px] text-[#5C6760]">
                                 {cat?.name || 'General'} · {exp.status}
                               </span>
                             </div>
                           </div>
                           <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-[#D13525] font-mono tabular-nums">
+                            <div className="text-sm font-bold text-[#B52328] font-mono tabular-nums">
                               -{formatUSD(exp.amountUSD)}
                             </div>
-                            <div className="text-[10px] text-[#6E6575] font-mono tabular-nums">
+                            <div className="text-[10px] text-[#5C6760] font-mono tabular-nums">
                               {formatBs(calcBs(exp.amountUSD, bcvRate))}
                             </div>
                           </div>
@@ -721,11 +721,11 @@ export const CalendarModule: React.FC = () => {
                 )}
               </div>
 
-              <div className="pt-2 border-t border-[#4C3F54]/10 flex justify-end">
+              <div className="pt-2 border-t border-[#143A2A]/10 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setDayDetailsModalDate(null)}
-                  className="px-4 py-2 rounded-xl bg-[#4C3F54] hover:bg-[#3B3042] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#143A2A] hover:bg-[#0E291D] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Cerrar
                 </button>
@@ -739,16 +739,16 @@ export const CalendarModule: React.FC = () => {
       {selectedDetailItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-[#231D27]/65 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#1A241E]/65 backdrop-blur-xs transition-opacity"
             onClick={() => setSelectedDetailItem(null)}
           />
 
-          <div className="relative bg-white border border-[#4C3F54]/15 rounded-3xl w-full max-w-lg shadow-2xl z-10 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-[#4C3F54] px-5 py-4 flex items-center justify-between">
+          <div className="relative bg-white border border-[#143A2A]/15 rounded-3xl w-full max-w-lg shadow-2xl z-10 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-[#143A2A] px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3 min-w-0">
                 <div
                   className={`w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0 ${
-                    selectedDetailItem.type === 'income' ? 'bg-[#486824]' : 'bg-[#D13525]'
+                    selectedDetailItem.type === 'income' ? 'bg-[#1E5C3E]' : 'bg-[#B52328]'
                   }`}
                 >
                   {selectedDetailItem.type === 'income' ? (
@@ -776,43 +776,43 @@ export const CalendarModule: React.FC = () => {
               <div className="neo-inset rounded-2xl p-4 text-center">
                 <div
                   className={`font-display text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${
-                    selectedDetailItem.type === 'income' ? 'text-[#486824]' : 'text-[#D13525]'
+                    selectedDetailItem.type === 'income' ? 'text-[#1E5C3E]' : 'text-[#B52328]'
                   }`}
                 >
                   {selectedDetailItem.type === 'income' ? '+' : '-'}
                   {formatUSD(selectedDetailItem.item.amountUSD)}
                 </div>
-                <p className="text-xs sm:text-sm font-mono text-[#6E6575] font-bold mt-1">
+                <p className="text-xs sm:text-sm font-mono text-[#5C6760] font-bold mt-1">
                   {formatBs(calcBs(selectedDetailItem.item.amountUSD, bcvRate))}
                 </p>
               </div>
 
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
-                  <span className="text-[#6E6575] font-medium">Fecha:</span>
-                  <span className="text-[#231D27] font-mono font-bold">
+                  <span className="text-[#5C6760] font-medium">Fecha:</span>
+                  <span className="text-[#1A241E] font-mono font-bold">
                     {selectedDetailItem.item.date}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
-                  <span className="text-[#6E6575] font-medium">Categoría:</span>
-                  <span className="text-[#231D27] font-bold">
+                  <span className="text-[#5C6760] font-medium">Categoría:</span>
+                  <span className="text-[#1A241E] font-bold">
                     {getCategoryById(selectedDetailItem.item.categoryId)?.name || 'General'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
-                  <span className="text-[#6E6575] font-medium">Estado:</span>
-                  <span className="font-bold uppercase text-[11px] text-[#4C3F54]">
+                  <span className="text-[#5C6760] font-medium">Estado:</span>
+                  <span className="font-bold uppercase text-[11px] text-[#143A2A]">
                     {selectedDetailItem.item.status}
                   </span>
                 </div>
 
                 {'bankAccount' in selectedDetailItem.item && selectedDetailItem.item.bankAccount && (
                   <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
-                    <span className="text-[#6E6575] font-medium">Cuenta / Banco:</span>
-                    <span className="text-[#231D27] font-mono font-semibold">
+                    <span className="text-[#5C6760] font-medium">Cuenta / Banco:</span>
+                    <span className="text-[#1A241E] font-mono font-semibold">
                       {selectedDetailItem.item.bankAccount}
                     </span>
                   </div>
@@ -820,8 +820,8 @@ export const CalendarModule: React.FC = () => {
 
                 {'dueDate' in selectedDetailItem.item && selectedDetailItem.item.dueDate && (
                   <div className="flex items-center justify-between p-2.5 rounded-xl neo-inset">
-                    <span className="text-[#6E6575] font-medium">Vencimiento:</span>
-                    <span className="text-[#D13525] font-mono font-bold">
+                    <span className="text-[#5C6760] font-medium">Vencimiento:</span>
+                    <span className="text-[#B52328] font-mono font-bold">
                       {selectedDetailItem.item.dueDate}
                     </span>
                   </div>
@@ -839,8 +839,8 @@ export const CalendarModule: React.FC = () => {
                   }}
                   className={`px-4 py-2 rounded-xl text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     selectedDetailItem.type === 'income'
-                      ? 'bg-[#486824] hover:bg-[#39531C]'
-                      : 'bg-[#D13525] hover:bg-[#B12B1D]'
+                      ? 'bg-[#1E5C3E] hover:bg-[#15452E]'
+                      : 'bg-[#B52328] hover:bg-[#8E1A1E]'
                   }`}
                 >
                   <span>Administrar en {selectedDetailItem.type === 'income' ? 'Ingresos' : 'Egresos'}</span>
@@ -850,7 +850,7 @@ export const CalendarModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedDetailItem(null)}
-                  className="px-4 py-2 rounded-xl neo-circle text-[#6E6575] hover:text-[#231D27] text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl neo-circle text-[#5C6760] hover:text-[#1A241E] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Cerrar
                 </button>

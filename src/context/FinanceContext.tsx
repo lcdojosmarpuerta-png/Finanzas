@@ -27,26 +27,26 @@ export const DEFAULT_PROFILE: UserProfile = {
   title: 'Administrador Financiero',
   avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
   accountType: 'personal',
-  colorTag: '#F2C057',
+  colorTag: '#E6B84C',
   createdAt: '2026-01-01T00:00:00.000Z',
 };
 
 const INITIAL_CATEGORIES: Category[] = [
   // Income categories
-  { id: 'cat-inc-1', name: 'Salario / Nómina', type: 'income', color: '#486824' },
+  { id: 'cat-inc-1', name: 'Salario / Nómina', type: 'income', color: '#1E5C3E' },
   { id: 'cat-inc-2', name: 'Ventas de Negocio', type: 'income', color: '#D99B26' },
-  { id: 'cat-inc-3', name: 'Servicios Profesionales', type: 'income', color: '#4C3F54' },
+  { id: 'cat-inc-3', name: 'Servicios Profesionales', type: 'income', color: '#143A2A' },
   { id: 'cat-inc-4', name: 'Inversiones y Dividendos', type: 'income', color: '#1E6B7B' },
   { id: 'cat-inc-5', name: 'Otros Ingresos', type: 'income', color: '#7A5C3E' },
   // Expense categories (cada categoría con un color claramente distinto)
-  { id: 'cat-exp-1', name: 'Alimentación y Supermercado', type: 'expense', color: '#486824' },
+  { id: 'cat-exp-1', name: 'Alimentación y Supermercado', type: 'expense', color: '#1E5C3E' },
   { id: 'cat-exp-2', name: 'Servicios Públicos e Internet', type: 'expense', color: '#1E6B7B' },
-  { id: 'cat-exp-3', name: 'Vivienda / Alquiler', type: 'expense', color: '#D13525' },
+  { id: 'cat-exp-3', name: 'Vivienda / Alquiler', type: 'expense', color: '#B52328' },
   { id: 'cat-exp-4', name: 'Transporte y Combustible', type: 'expense', color: '#D4941E' },
   { id: 'cat-exp-5', name: 'Salud y Farmacia', type: 'expense', color: '#9E3656' },
-  { id: 'cat-exp-6', name: 'Educación y Capacitación', type: 'expense', color: '#4C3F54' },
+  { id: 'cat-exp-6', name: 'Educación y Capacitación', type: 'expense', color: '#143A2A' },
   { id: 'cat-exp-7', name: 'Proveedores e Inventario', type: 'expense', color: '#B85A28' },
-  { id: 'cat-exp-8', name: 'Otros Gastos', type: 'expense', color: '#6E6575' },
+  { id: 'cat-exp-8', name: 'Otros Gastos', type: 'expense', color: '#5C6760' },
 ];
 
 const INITIAL_DATA: FinanceData = {

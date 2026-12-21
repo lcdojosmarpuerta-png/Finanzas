@@ -91,8 +91,8 @@ const AppContent: React.FC = () => {
   const activeDebtsCount = data.debts.filter((d) => d.status === 'activa').length;
 
   return (
-    <div className="min-h-screen bg-[#F7F6F3] text-[#231D27] flex flex-col selection:bg-[#4C3F54] selection:text-white font-sans">
-      {/* Header corporativo con color Fig (#4C3F54) */}
+    <div className="min-h-screen bg-[#F8F6F2] text-[#1A241E] flex flex-col selection:bg-[#143A2A] selection:text-white font-sans">
+      {/* Header corporativo con color Fig (#143A2A) */}
       <Header
         onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
         onGoToInicio={() => setActiveModule('ingresos')}
@@ -113,14 +113,14 @@ const AppContent: React.FC = () => {
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     onClick={() => setActiveModule('ingresos')}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4C3F54] hover:bg-[#3B3042] text-white text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#143A2A] hover:bg-[#0E291D] text-white text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95"
                     title="Regresar a Ingresos"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Volver</span>
                   </button>
-                  <div className="h-4 w-px bg-[#4C3F54]/15 hidden sm:block" />
-                  <span className="font-display text-sm sm:text-base font-bold text-[#231D27] tracking-tight truncate">
+                  <div className="h-4 w-px bg-[#143A2A]/15 hidden sm:block" />
+                  <span className="font-display text-sm sm:text-base font-bold text-[#1A241E] tracking-tight truncate">
                     {getModuleTitle()}
                   </span>
                 </div>

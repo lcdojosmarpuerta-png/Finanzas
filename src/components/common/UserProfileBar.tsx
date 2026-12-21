@@ -32,7 +32,7 @@ export const UserProfileBar: React.FC<UserProfileBarProps> = ({ onOpenProfile })
         <button
           type="button"
           onClick={onOpenProfile}
-          className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#F4F2EE] border border-[#4C3F54]/20 flex items-center justify-center shrink-0 transition-transform duration-150 hover:scale-105 cursor-pointer"
+          className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#F4F1EA] border border-[#143A2A]/20 flex items-center justify-center shrink-0 transition-transform duration-150 hover:scale-105 cursor-pointer"
           title="Ver o modificar foto y perfil de usuario"
         >
           {data.profile.avatarUrl ? (
@@ -43,21 +43,21 @@ export const UserProfileBar: React.FC<UserProfileBarProps> = ({ onOpenProfile })
               className="w-full h-full object-cover"
             />
           ) : (
-            <User className="w-5 h-5 text-[#4C3F54]" />
+            <User className="w-5 h-5 text-[#143A2A]" />
           )}
         </button>
 
         <div className="min-w-0 text-left">
-          <h2 className="font-display text-sm sm:text-base font-bold text-[#231D27] tracking-tight truncate">
+          <h2 className="font-display text-sm sm:text-base font-bold text-[#1A241E] tracking-tight truncate">
             Hola, {activeUserName}
           </h2>
 
-          <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[#6E6575]">
-            <span className="text-[#486824] font-semibold">
+          <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[#5C6760]">
+            <span className="text-[#1E5C3E] font-semibold">
               {data.profile.title || 'Administrador'}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono text-[#6E6575] truncate tabular-nums">
+            <span className="font-mono text-[#5C6760] truncate tabular-nums">
               Acceso: {lastLoginDate}
             </span>
           </div>
@@ -67,11 +67,11 @@ export const UserProfileBar: React.FC<UserProfileBarProps> = ({ onOpenProfile })
       <button
         type="button"
         onClick={onOpenProfile}
-        className="px-4 py-2 rounded-xl bg-[#4C3F54] hover:bg-[#3B3042] flex items-center gap-1.5 text-xs font-semibold text-white cursor-pointer shrink-0 transition-all active:scale-95 whitespace-nowrap shadow-xs"
+        className="px-4 py-2 rounded-xl bg-[#143A2A] hover:bg-[#0E291D] flex items-center gap-1.5 text-xs font-semibold text-white cursor-pointer shrink-0 transition-all active:scale-95 whitespace-nowrap shadow-xs"
         title="Cambiar o gestionar perfil de usuario"
         aria-label="Cambiar de perfil"
       >
-        <Users className="w-3.5 h-3.5 text-[#F2C057]" />
+        <Users className="w-3.5 h-3.5 text-[#E6B84C]" />
         <span className="hidden xs:inline">Perfil</span>
       </button>
     </div>
