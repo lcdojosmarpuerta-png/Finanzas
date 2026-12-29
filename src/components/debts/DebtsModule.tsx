@@ -11,14 +11,13 @@ import {
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
-import { UserProfileBar } from '../common/UserProfileBar.tsx';
 import { HollyCornerAccent } from '../common/ChristmasDecor.tsx';
 
 interface DebtsModuleProps {
   onOpenProfile?: () => void;
 }
 
-export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
+export const DebtsModule: React.FC<DebtsModuleProps> = () => {
   const {
     data,
     bcvRate,
@@ -28,6 +27,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
     payDebtFull,
     clearDebts,
     totalDebtsRemainingUSD,
+    sortOrder,
   } = useFinance();
 
   // Toggle form state
@@ -98,10 +98,14 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
       selectedDebtForAbono.payments.reduce((acc, p) => acc + p.amountUSD, 0)
     : 0;
 
+  const sortedDebts = [...data.debts].sort((a, b) => {
+    const timeA = new Date(a.date || a.createdAt || 0).getTime() || 0;
+    const timeB = new Date(b.date || b.createdAt || 0).getTime() || 0;
+    return sortOrder === 'asc' ? timeA - timeB : timeB - timeA;
+  });
+
   return (
     <div className="space-y-5">
-      {onOpenProfile && <UserProfileBar onOpenProfile={onOpenProfile} />}
-
       {/* Banner Navideño: Total Deudas Acumuladas */}
       <div className="rounded-3xl bg-[#143A2A] text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
         <div className="h-1 w-full bg-gradient-to-r from-[#B52328] via-[#E6B84C] to-[#1E5C3E] absolute top-0 left-0 right-0" />
@@ -285,7 +289,7 @@ export const DebtsModule: React.FC<DebtsModuleProps> = ({ onOpenProfile }) => {
           </div>
         ) : (
           <div className="divide-y divide-[#143A2A]/8">
-            {data.debts.map((debt) => {
+            {sortedDebts.map((debt) => {
               const paidSoFar = debt.payments.reduce((acc, p) => acc + p.amountUSD, 0);
               const remainingUSD = Math.max(0, debt.totalAmountUSD - paidSoFar);
               const percentPaid = Math.min(

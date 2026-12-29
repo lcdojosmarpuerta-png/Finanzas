@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Plus,
   Trash2,
@@ -18,7 +18,6 @@ import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { IncomeItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
-import { UserProfileBar } from '../common/UserProfileBar.tsx';
 import { HollyCornerAccent } from '../common/ChristmasDecor.tsx';
 
 interface IncomeModuleProps {
@@ -28,7 +27,6 @@ interface IncomeModuleProps {
 
 export const IncomeModule: React.FC<IncomeModuleProps> = ({
   onOpenCategories,
-  onOpenProfile,
 }) => {
   const {
     data,
@@ -42,6 +40,10 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     markAllIncomesAsDeposited,
     totalIncomePendingUSD,
     getCategoryById,
+    sortOrder,
+    toggleSortOrder,
+    quickAddRequest,
+    clearQuickAddRequest,
   } = useFinance();
 
   // Modal de nuevo ingreso (ventana emergente)
@@ -190,7 +192,12 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
     return { dayNumber: '01', monthStr: '' };
   };
 
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  useEffect(() => {
+    if (quickAddRequest === 'income') {
+      setIsFormOpen(true);
+      clearQuickAddRequest();
+    }
+  }, [quickAddRequest, clearQuickAddRequest]);
 
   const sortedIncomes = useMemo(() => {
     const parseDateMs = (dStr?: string) => {
@@ -221,8 +228,6 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
 
   return (
     <div className="space-y-5">
-      <UserProfileBar onOpenProfile={onOpenProfile} />
-
       {/* 1. Barra de acciones */}
       <div className="flex items-center justify-between gap-2.5 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
@@ -237,7 +242,7 @@ export const IncomeModule: React.FC<IncomeModuleProps> = ({
 
           <button
             type="button"
-            onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+            onClick={toggleSortOrder}
             className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#143A2A]/12 text-[#1A241E] hover:border-[#1E5C3E]/50 font-medium text-xs transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
             title={`Cambiar orden cronológico (${sortOrder === 'asc' ? 'Ascendente' : 'Descendente'})`}
           >

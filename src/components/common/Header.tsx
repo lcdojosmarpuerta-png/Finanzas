@@ -10,11 +10,13 @@ interface HeaderProps {
   onOpenMenuCompleto?: () => void;
   onGoToInicio?: () => void;
   onReturnToPortal?: () => void;
+  onOpenProfileModal: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onGoToInicio,
   onReturnToPortal,
+  onOpenProfileModal,
 }) => {
   const {
     effectiveIsOnline,
@@ -101,6 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
         isOpen={leftDrawerOpen}
         onClose={() => setLeftDrawerOpen(false)}
         onOpenInfoModal={() => setInfoModalOpen(true)}
+        onOpenProfileModal={onOpenProfileModal}
         onLogout={() => {
           if (onReturnToPortal) {
             onReturnToPortal();

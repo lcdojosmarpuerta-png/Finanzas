@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Plus,
   Trash2,
@@ -19,7 +19,6 @@ import { useFinance } from '../../context/FinanceContext.tsx';
 import { formatUSD, formatBs, calcBs } from '../../services/bcvService.ts';
 import { ExpenseItem } from '../../types/finance.ts';
 import { ConfirmModal } from '../common/ConfirmModal.tsx';
-import { UserProfileBar } from '../common/UserProfileBar.tsx';
 import { HollyCornerAccent } from '../common/ChristmasDecor.tsx';
 
 interface ExpenseModuleProps {
@@ -55,7 +54,6 @@ const parseDateMs = (dStr?: string) => {
 
 export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
   onOpenCategories,
-  onOpenProfile,
 }) => {
   const {
     data,
@@ -69,6 +67,10 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
     addDebt,
     clearExpenses,
     getCategoryById,
+    sortOrder,
+    toggleSortOrder,
+    quickAddRequest,
+    clearQuickAddRequest,
   } = useFinance();
 
   // Modal de nuevo egreso (ventana emergente)
@@ -79,8 +81,12 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
   const [dueDate, setDueDate] = useState('');
   const [categoryId, setCategoryId] = useState('');
 
-  // Orden cronológico Ascendente / Descendente
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  useEffect(() => {
+    if (quickAddRequest === 'expense') {
+      setIsFormOpen(true);
+      clearQuickAddRequest();
+    }
+  }, [quickAddRequest, clearQuickAddRequest]);
 
   // Pantalla emergente de detalle y gestión de un egreso seleccionado
   const [selectedExpenseId, setSelectedExpenseId] = useState<string | null>(null);
@@ -371,8 +377,6 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
 
   return (
     <div className="space-y-6">
-      <UserProfileBar onOpenProfile={onOpenProfile} />
-
       {/* 1. Barra de acciones (sin botón de filtros, manteniendo orden Asc/Desc) */}
       <div className="flex items-center justify-between gap-2.5 flex-wrap">
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -387,7 +391,7 @@ export const ExpenseModule: React.FC<ExpenseModuleProps> = ({
 
           <button
             type="button"
-            onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+            onClick={toggleSortOrder}
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#143A2A]/15 text-[#1A241E] hover:border-[#143A2A]/40 font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-xs whitespace-nowrap"
             title={`Cambiar orden por fechas (${sortOrder === 'asc' ? 'Descendente' : 'Ascendente'})`}
           >

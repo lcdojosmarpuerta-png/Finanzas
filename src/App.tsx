@@ -11,6 +11,8 @@ import { OfflineBanner } from './components/common/OfflineBanner.tsx';
 import { OfflineStatusModal } from './components/common/OfflineStatusModal.tsx';
 import { BackupModal } from './components/common/BackupModal.tsx';
 import { MobileBottomNav } from './components/common/MobileBottomNav.tsx';
+import { UserProfileBar } from './components/common/UserProfileBar.tsx';
+import { QuickAddFAB } from './components/common/QuickAddFAB.tsx';
 import { ArrowLeft } from 'lucide-react';
 
 // Modules
@@ -22,7 +24,14 @@ import { ReceivablesModule } from './components/receivables/ReceivablesModule.ts
 import { CalendarModule } from './components/calendar/CalendarModule.tsx';
 
 const AppContent: React.FC = () => {
-  const { data, activeModule, setActiveModule, resetAllData } = useFinance();
+  const {
+    data,
+    activeModule,
+    setActiveModule,
+    resetAllData,
+    sortOrder,
+    toggleSortOrder,
+  } = useFinance();
 
   // Estado del módulo previo de bienvenida antes de ingresar al sitio app
   const [hasEnteredApp, setHasEnteredApp] = useState(false);
@@ -92,11 +101,12 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F6F2] text-[#1A241E] flex flex-col selection:bg-[#143A2A] selection:text-white font-sans">
-      {/* Header corporativo con color Fig (#143A2A) */}
+      {/* Header corporativo navideño */}
       <Header
         onOpenMenuCompleto={() => setMenuCompletoOpen(true)}
         onGoToInicio={() => setActiveModule('ingresos')}
         onReturnToPortal={() => setHasEnteredApp(false)}
+        onOpenProfileModal={() => setProfileModalOpen(true)}
       />
 
       {/* Indicador visual cuando no hay conexión */}
@@ -104,12 +114,15 @@ const AppContent: React.FC = () => {
 
       {/* Main Content Layout */}
       <div className="flex-1 flex flex-col w-full">
-        <main className="flex-1 p-3.5 sm:p-6 max-w-5xl w-full mx-auto pb-28 sm:pb-32">
+        <main className="flex-1 p-3.5 sm:p-6 max-w-5xl w-full mx-auto pb-28 sm:pb-32 space-y-5">
+          {/* Pestaña de usuario unificada en todos los módulos */}
+          <UserProfileBar />
+
           {/* Submodule Header moderno (oculto en ingresos, egresos y control de deudas) */}
           {activeModule !== 'ingresos' &&
             activeModule !== 'egresos' &&
             activeModule !== 'deudas' && (
-              <div className="mb-5 flex items-center justify-between gap-3 neo-surface rounded-2xl px-4 py-3">
+              <div className="flex items-center justify-between gap-3 neo-surface rounded-2xl px-4 py-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     onClick={() => setActiveModule('ingresos')}
@@ -131,11 +144,16 @@ const AppContent: React.FC = () => {
         </main>
       </div>
 
-      {/* Barra de Navegación Inferior Flotante (Ingresos, Botón Central Deudas, Egresos) */}
+      {/* Botón flotante persistente para agregar Ingresos y Egresos */}
+      <QuickAddFAB />
+
+      {/* Barra de Navegación Inferior Flotante (Ordenar centrado + Deudas como opción) */}
       <MobileBottomNav
         activeModule={activeModule}
         onChangeModule={setActiveModule}
         activeDebtsCount={activeDebtsCount}
+        sortOrder={sortOrder}
+        onToggleSortOrder={toggleSortOrder}
       />
 
       {/* Shared Modals */}

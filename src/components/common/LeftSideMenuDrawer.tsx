@@ -8,6 +8,7 @@ import {
   LogOut,
   X,
   ChevronRight,
+  UserCog,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext.tsx';
 import { ActiveModule } from '../../types/finance.ts';
@@ -17,6 +18,7 @@ interface LeftSideMenuDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenInfoModal: () => void;
+  onOpenProfileModal: () => void;
   onLogout: () => void;
 }
 
@@ -24,6 +26,7 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
   isOpen,
   onClose,
   onOpenInfoModal,
+  onOpenProfileModal,
   onLogout,
 }) => {
   const { activeModule, setActiveModule, setIsBackupModalOpen, data } = useFinance();
@@ -161,7 +164,23 @@ export const LeftSideMenuDrawer: React.FC<LeftSideMenuDrawerProps> = ({
 
             <div className="my-3 border-t border-white/12" />
 
-            {/* 4. Copia de seguridad */}
+            {/* 4. Editar usuario (único acceso a edición y creación de perfiles) */}
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenProfileModal();
+              }}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer group"
+            >
+              <div className="flex items-center gap-3">
+                <UserCog className="w-4 h-4 text-[#E6B84C]" />
+                <span>Editar usuario</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
+            </button>
+
+            {/* 5. Copia de seguridad */}
             <button
               type="button"
               onClick={() => {

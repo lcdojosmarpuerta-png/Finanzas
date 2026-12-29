@@ -24,6 +24,7 @@ export const ReceivablesModule: React.FC = () => {
     markReceivableAsPaid,
     clearReceivables,
     totalReceivablesPendingUSD,
+    sortOrder,
   } = useFinance();
 
   // Toggle form state
@@ -115,9 +116,11 @@ export const ReceivablesModule: React.FC = () => {
     link.click();
   };
 
-  const sortedReceivables = [...data.receivables].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  const sortedReceivables = [...data.receivables].sort((a, b) => {
+    const timeA = new Date(a.date).getTime() || 0;
+    const timeB = new Date(b.date).getTime() || 0;
+    return sortOrder === 'asc' ? timeA - timeB : timeB - timeA;
+  });
 
   return (
     <div className="space-y-5">

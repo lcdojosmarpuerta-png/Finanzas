@@ -187,6 +187,13 @@ interface FinanceContextType {
   data: FinanceData;
   activeModule: ActiveModule;
   setActiveModule: (module: ActiveModule) => void;
+  // Shared Sort Order & Quick Add Trigger
+  sortOrder: 'asc' | 'desc';
+  setSortOrder: (order: 'asc' | 'desc') => void;
+  toggleSortOrder: () => void;
+  quickAddRequest: 'income' | 'expense' | null;
+  requestQuickAdd: (type: 'income' | 'expense') => void;
+  clearQuickAddRequest: () => void;
   // BCV Rate
   bcvRate: number;
   setBcvRate: (rate: number) => void;
@@ -384,6 +391,22 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
   });
 
   const [activeModule, setActiveModule] = useState<ActiveModule>('ingresos');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [quickAddRequest, setQuickAddRequest] = useState<'income' | 'expense' | null>(null);
+
+  const toggleSortOrder = () => {
+    setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+  };
+
+  const requestQuickAdd = (type: 'income' | 'expense') => {
+    setActiveModule(type === 'income' ? 'ingresos' : 'egresos');
+    setQuickAddRequest(type);
+  };
+
+  const clearQuickAddRequest = () => {
+    setQuickAddRequest(null);
+  };
+
   const [isSyncingBcv, setIsSyncingBcv] = useState<boolean>(false);
   const [bcvStatusMessage, setBcvStatusMessage] = useState<string | null>(null);
 
@@ -1471,6 +1494,12 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
         data,
         activeModule,
         setActiveModule,
+        sortOrder,
+        setSortOrder,
+        toggleSortOrder,
+        quickAddRequest,
+        requestQuickAdd,
+        clearQuickAddRequest,
         bcvRate: data.bcvRate,
         setBcvRate,
         refreshBcvRate,
